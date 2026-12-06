@@ -31,8 +31,9 @@ The mono runs use the same brief, model (Sonnet 5.5), tools and run rules as the
 runs, plus one instruction: launch no sub-agent and do everything in one session. All six
 mono runs launched 0 sub-agents. The table generated below gives the numbers.
 
-- **Score: a tie.** 86/103 for the single agent, 85/103 for the orchestration. Per
-  scenario the gaps are one or two checks either way, within the noise of one run each.
+- **Score: a tie.** 88/103 for the single agent, 85/103 for the orchestration (grid
+  v2). Per scenario the gaps are one or two checks either way, within the noise of one
+  run each.
 - **Cost: the orchestration is about 3 times dearer.** It used about 3 times the tokens
   ($15.80 against $4.78 at API list price), mostly cache reads: every sub-agent
   re-reads the skills and shared references.
@@ -81,3 +82,22 @@ Effect on the same six plans (checks passed):
 | **All** | **66/103** | **85/103** |
 
 The 19-check difference measures the grader, not the agents.
+
+## Grid v2 (2026-12-06, before the step 5 fixes)
+
+Sorting the baseline failures by cause turned up three more misreadings by the grader.
+Two were fixed; the baselines were re-scored with the same grid v2, so every
+before/after comparison is like for like.
+
+| Fix | Why v1 was wrong |
+|---|---|
+| `Jour 1..3` sub-items inside a dated day (the days of a tour) no longer replace the date headings: the structure that covers more days wins | Mono Bolivia covered all 10 days but was read as 3 |
+| Dated heading ranges (`**Mardi 6 au jeudi 8 juillet**`) cover every day in the range | Same plan |
+| A single-value total may equal the sum of the rows' central values (`900 à 1 400 (central 1 200)`, else the midpoint) | Mono Senegal's totals were right |
+
+Left as is: the price check also flags lines that restate the user's budget or a
+threshold ("si le vol reste sous 1 100 €"). The step 5 template fix asks for a status on
+every amount, which settles those lines without loosening the check.
+
+Effect (checks passed, all six working scenarios): single agent 86 → 88/103, multi-agent
+85 → 85/103.

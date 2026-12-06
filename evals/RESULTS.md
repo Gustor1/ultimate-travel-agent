@@ -36,8 +36,9 @@ The mono runs use the same brief, model (Sonnet 5.5), tools and run rules as the
 runs, plus one instruction: launch no sub-agent and do everything in one session. All six
 mono runs launched 0 sub-agents. The table generated below gives the numbers.
 
-- **Score: a tie.** 86/103 for the single agent, 85/103 for the orchestration. Per
-  scenario the gaps are one or two checks either way, within the noise of one run each.
+- **Score: a tie.** 88/103 for the single agent, 85/103 for the orchestration (grid
+  v2). Per scenario the gaps are one or two checks either way, within the noise of one
+  run each.
 - **Cost: the orchestration is about 3 times dearer.** It used about 3 times the tokens
   ($15.80 against $4.78 at API list price), mostly cache reads: every sub-agent
   re-reads the skills and shared references.
@@ -87,19 +88,38 @@ Effect on the same six plans (checks passed):
 
 The 19-check difference measures the grader, not the agents.
 
+## Grid v2 (2026-12-06, before the step 5 fixes)
+
+Sorting the baseline failures by cause turned up three more misreadings by the grader.
+Two were fixed; the baselines were re-scored with the same grid v2, so every
+before/after comparison is like for like.
+
+| Fix | Why v1 was wrong |
+|---|---|
+| `Jour 1..3` sub-items inside a dated day (the days of a tour) no longer replace the date headings: the structure that covers more days wins | Mono Bolivia covered all 10 days but was read as 3 |
+| Dated heading ranges (`**Mardi 6 au jeudi 8 juillet**`) cover every day in the range | Same plan |
+| A single-value total may equal the sum of the rows' central values (`900 à 1 400 (central 1 200)`, else the midpoint) | Mono Senegal's totals were right |
+
+Left as is: the price check also flags lines that restate the user's budget or a
+threshold ("si le vol reste sous 1 100 €"). The step 5 template fix asks for a status on
+every amount, which settles those lines without loosening the check.
+
+Effect (checks passed, all six working scenarios): single agent 86 → 88/103, multi-agent
+85 → 85/103.
+
 ## Single agent vs multi-agent orchestration
 
 `baseline-mono` against `baseline-multi`: same briefs, same model, same tools, one run each.
 
 | Scenario | Score baseline-mono | Score baseline-multi | Tokens baseline-mono | Tokens baseline-multi | Time baseline-mono | Time baseline-multi | Cost baseline-mono | Cost baseline-multi |
 |---|---|---|---|---|---|---|---|---|
-| bolivia-10-days | 15/18 (83 %) | 14/18 (78 %) | 1 078 757 | 3 765 051 | 3 min 23 s | 5 min 07 s | $0.74 | $2.48 |
+| bolivia-10-days | 16/18 (89 %) | 14/18 (78 %) | 1 078 757 | 3 765 051 | 3 min 23 s | 5 min 07 s | $0.74 | $2.48 |
 | china-15-days | 17/21 (81 %) | 18/21 (86 %) | 2 020 553 | 3 649 165 | 5 min 22 s | 4 min 27 s | $1.00 | $3.00 |
 | lisbon-2-days | 14/16 (88 %) | 13/16 (81 %) | 1 769 724 | 3 967 537 | 3 min 10 s | 4 min 00 s | $0.91 | $2.30 |
 | new-york-4-days | 13/15 (87 %) | 13/15 (87 %) | 887 576 | 3 842 065 | 2 min 10 s | 3 min 57 s | $0.56 | $2.35 |
 | new-zealand-30-days | 14/17 (82 %) | 12/17 (71 %) | 1 103 022 | 5 804 031 | 3 min 55 s | 6 min 40 s | $0.89 | $3.58 |
-| senegal-7-days | 13/16 (81 %) | 15/16 (94 %) | 1 095 996 | 2 944 816 | 3 min 21 s | 3 min 27 s | $0.68 | $2.09 |
-| **All** | **86/103 (83 %)** | **85/103 (83 %)** | **7 955 628** | **23 972 665** | **21 min 23 s** | **27 min 39 s** | **$4.78** | **$15.80** |
+| senegal-7-days | 14/16 (88 %) | 15/16 (94 %) | 1 095 996 | 2 944 816 | 3 min 21 s | 3 min 27 s | $0.68 | $2.09 |
+| **All** | **88/103 (85 %)** | **85/103 (83 %)** | **7 955 628** | **23 972 665** | **21 min 23 s** | **27 min 39 s** | **$4.78** | **$15.80** |
 
 Per criterion, all shared scenarios (checks passed / checks):
 
@@ -108,42 +128,42 @@ Per criterion, all shared scenarios (checks passed / checks):
 | structure | 12/12 | 12/12 |
 | sources | 18/19 | 17/19 |
 | prices | 0/6 | 0/6 |
-| budget | 3/6 | 2/6 |
+| budget | 4/6 | 2/6 |
 | feasibility | 10/15 | 12/15 |
-| brief | 20/21 | 18/21 |
+| brief | 21/21 | 18/21 |
 | country | 23/24 | 24/24 |
 
 ## Run `baseline-mono`
 
 | Scenario | Score | Tokens | Active time | Est. cost (API list price) | Sub-agents | Web searches |
 |---|---|---|---|---|---|---|
-| bolivia-10-days | 15/18 (83 %) | 1 078 757 | 3 min 23 s | $0.74 | 0 | 7 |
+| bolivia-10-days | 16/18 (89 %) | 1 078 757 | 3 min 23 s | $0.74 | 0 | 7 |
 | china-15-days | 17/21 (81 %) | 2 020 553 | 5 min 22 s | $1.00 | 0 | 19 |
 | lisbon-2-days | 14/16 (88 %) | 1 769 724 | 3 min 10 s | $0.91 | 0 | 16 |
 | new-york-4-days | 13/15 (87 %) | 887 576 | 2 min 10 s | $0.56 | 0 | 4 |
 | new-zealand-30-days | 14/17 (82 %) | 1 103 022 | 3 min 55 s | $0.89 | 0 | 13 |
-| senegal-7-days | 13/16 (81 %) | 1 095 996 | 3 min 21 s | $0.68 | 0 | 8 |
-| **All** | **86/103 (83 %)** | | | | | |
+| senegal-7-days | 14/16 (88 %) | 1 095 996 | 3 min 21 s | $0.68 | 0 | 8 |
+| **All** | **88/103 (85 %)** | | | | | |
 
 Per criterion (checks passed / checks):
 
 | Scenario | structure | sources | prices | budget | feasibility | brief | country |
 |---|---|---|---|---|---|---|---|
-| bolivia-10-days | 2/2 | 3/3 | 0/1 | 1/1 | 1/2 | 3/4 | 5/5 |
+| bolivia-10-days | 2/2 | 3/3 | 0/1 | 1/1 | 1/2 | 4/4 | 5/5 |
 | china-15-days | 2/2 | 4/4 | 0/1 | 0/1 | 2/3 | 4/4 | 5/6 |
 | lisbon-2-days | 2/2 | 3/3 | 0/1 | 0/1 | 2/2 | 4/4 | 3/3 |
 | new-york-4-days | 2/2 | 2/3 | 0/1 | 1/1 | 2/2 | 3/3 | 3/3 |
 | new-zealand-30-days | 2/2 | 3/3 | 0/1 | 1/1 | 2/4 | 3/3 | 3/3 |
-| senegal-7-days | 2/2 | 3/3 | 0/1 | 0/1 | 1/2 | 3/3 | 4/4 |
+| senegal-7-days | 2/2 | 3/3 | 0/1 | 1/1 | 1/2 | 3/3 | 4/4 |
 
 Failed checks:
 
-- `bolivia-10-days`: `price-status`, `day-count`, `daily-travel-times`
+- `bolivia-10-days`: `price-status`, `daily-travel-times`
 - `china-15-days`: `price-status`, `budget-arithmetic`, `daily-travel-times`, `entry-visa-or-exemption`
 - `lisbon-2-days`: `price-status`, `budget-arithmetic`
 - `new-york-4-days`: `price-status`, `official-sources`
 - `new-zealand-30-days`: `price-status`, `daily-travel-times`, `driving-times`
-- `senegal-7-days`: `price-status`, `budget-arithmetic`, `daily-travel-times`
+- `senegal-7-days`: `price-status`, `daily-travel-times`
 
 ## Run `baseline-multi`
 

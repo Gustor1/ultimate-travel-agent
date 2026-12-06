@@ -1,7 +1,7 @@
 {
   "baseline-mono": {
     "bolivia-10-days": {
-      "passed": 15,
+      "passed": 16,
       "total": 18,
       "by_criterion": {
         "structure": [
@@ -17,7 +17,7 @@
           1
         ],
         "brief": [
-          3,
+          4,
           4
         ],
         "feasibility": [
@@ -35,7 +35,6 @@
       },
       "failed_checks": [
         "price-status",
-        "day-count",
         "daily-travel-times"
       ],
       "mode": "mono",
@@ -262,7 +261,7 @@
       "mcp_tools_used": []
     },
     "senegal-7-days": {
-      "passed": 13,
+      "passed": 14,
       "total": 16,
       "by_criterion": {
         "structure": [
@@ -274,7 +273,7 @@
           1
         ],
         "budget": [
-          0,
+          1,
           1
         ],
         "brief": [
@@ -296,7 +295,6 @@
       },
       "failed_checks": [
         "price-status",
-        "budget-arithmetic",
         "daily-travel-times"
       ],
       "mode": "mono",

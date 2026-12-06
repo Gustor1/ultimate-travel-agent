@@ -257,15 +257,24 @@ def day_blocks(plan: str, start: dt.date | None = None) -> list[tuple[int, int, 
     if section is None:
         return []
     markers = list(_DAY_MARKER.finditer(section))
+    dated = _dated_day_blocks(section, start)
     if not markers:
-        return _dated_day_blocks(section, start)
+        return dated
     blocks: list[tuple[int, int, str]] = []
     for index, marker in enumerate(markers):
         end = markers[index + 1].start() if index + 1 < len(markers) else len(section)
         first = int(marker.group(1))
         last = int(marker.group(2)) if marker.group(2) else first
         blocks.append((first, last, section[marker.start() : end]))
+    # "Jour 1..3" sub-items inside dated days (the days of a tour) must not replace the
+    # date headings (grid v2): keep whichever structure covers more days.
+    if _covered_days(dated) > _covered_days(blocks):
+        return dated
     return blocks
+
+
+def _covered_days(blocks: list[tuple[int, int, str]]) -> int:
+    return len({d for first, last, _ in blocks for d in range(first, last + 1)})
 
 
 _MONTHS = {
@@ -277,8 +286,17 @@ _MONTHS = {
 _DATED_DAY_MARKER = re.compile(
     r"(?im)^[ \t]*(?:#{1,6}[ \t]*|[-*][ \t]*|\|[ \t]*)?(?:\*\*)?[ \t]*"
     r"(?:lun|mar|mer|jeu|ven|sam|dim|mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?[ \t]+"
-    r"(\d{1,2})(?:er)?\b(?:[ \t]+([a-zéû]+))?"
+    r"(\d{1,2})(?:er)?\b(?:[ \t]+(?!au\b|to\b)([a-zéû]+))?"
+    # optional range: "Mardi 6 au jeudi 8 juillet" (grid v2)
+    r"(?:[ \t]+(?:au|à|to|[-–])[ \t]+"
+    r"(?:lun|mar|mer|jeu|ven|sam|dim|mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?[ \t]+"
+    r"(\d{1,2})(?:er)?\b(?:[ \t]+([a-zéû]+))?)?"
 )
+
+
+def _month_of(word: str | None) -> int | None:
+    word = (word or "").lower()
+    return next((m for k, m in _MONTHS.items() if word.startswith(k)), None) if word else None
 
 
 def _dated_day_blocks(
@@ -286,15 +304,20 @@ def _dated_day_blocks(
 ) -> list[tuple[int, int, str]]:
     """Day blocks headed by a weekday and a date (``**Sam. 10 avril**``, ``| Mer 3 mars |``,
     ``**Jeudi 7 :**``), numbered so that day 1 is the brief's first day."""
-    markers: list[tuple[re.Match[str], int]] = []
+    markers: list[tuple[re.Match[str], int, int]] = []
     # (month, day) of the last heading; a month-less first heading takes the brief's month.
     previous: tuple[int, int] | None = (
         (start_date.month, start_date.day) if start_date else None
     )
     for marker in _DATED_DAY_MARKER.finditer(section):
         day_of_month = int(marker.group(1))
-        month_word = (marker.group(2) or "").lower()
-        month = next((m for k, m in _MONTHS.items() if month_word.startswith(k)), None)
+        month = _month_of(marker.group(2))
+        end_day = int(marker.group(3)) if marker.group(3) else None
+        end_month = _month_of(marker.group(4))
+        if month is None and end_day is not None and end_month is not None:
+            # "Mardi 6 au jeudi 8 juillet": the first day shares the range's month,
+            # or the month before when its number is larger.
+            month = end_month if day_of_month <= end_day else (end_month - 2) % 12 + 1
         if month is None:
             # "Jeudi 7 :" without a month: same month as the previous heading, the next
             # month when the day number goes down.
@@ -305,10 +328,18 @@ def _dated_day_blocks(
                 month = month if month <= 12 else 1
         try:
             ordinal = dt.date(2001, month, day_of_month).toordinal()
+            last_ordinal = ordinal
+            if end_day is not None:
+                last_month = end_month or (month if end_day >= day_of_month else month % 12 + 1)
+                last_ordinal = dt.date(2001, last_month, end_day).toordinal()
+                if last_ordinal < ordinal:
+                    last_ordinal += 365
         except ValueError:
             continue
-        previous = (month, day_of_month)
-        markers.append((marker, ordinal))
+        previous = (month, day_of_month) if end_day is None else (
+            end_month or month, end_day
+        )
+        markers.append((marker, ordinal, last_ordinal))
     if not markers:
         return []
     start = (
@@ -317,12 +348,14 @@ def _dated_day_blocks(
         else markers[0][1]
     )
     blocks: list[tuple[int, int, str]] = []
-    for index, (marker, ordinal) in enumerate(markers):
+    for index, (marker, ordinal, last_ordinal) in enumerate(markers):
         if ordinal < start:  # the trip crosses New Year
             ordinal += 365
+            last_ordinal += 365
         end = markers[index + 1][0].start() if index + 1 < len(markers) else len(section)
-        day = ordinal - start + 1
-        blocks.append((day, day, section[marker.start() : end]))
+        blocks.append(
+            (ordinal - start + 1, last_ordinal - start + 1, section[marker.start() : end])
+        )
     return blocks
 
 
@@ -485,6 +518,9 @@ def _check_day_count(rule: dict[str, Any], plan: str) -> tuple[bool, str]:
     return True, f"{expected} days"
 
 
+_CENTRAL = re.compile(rf"(?i)\b(?:central[e]?|médian[e]?|median)\s*:?\s*({_NUMBER})")
+
+
 def _check_budget_arithmetic(rule: dict[str, Any], plan: str) -> tuple[bool, str]:
     currency = str(rule.get("currency", "€|\\bEUR\\b"))
     tolerance = float(rule.get("tolerance", 0.02))
@@ -492,20 +528,32 @@ def _check_budget_arithmetic(rule: dict[str, Any], plan: str) -> tuple[bool, str
     if not rows:
         return False, "no budget table"
     bare = budget_currency_declared(plan, currency)
-    low_sum = high_sum = 0.0
+    low_sum = high_sum = central_sum = 0.0
     totals = 0
+
+    def close(got: float, expected: float) -> bool:
+        return abs(got - expected) <= max(5.0, tolerance * max(got, expected))
+
     for first_cell, row in rows:
         value = row_amount(row, currency, bare)
         if value is None or _SKIP_ROW.search(first_cell):
             continue
         if _TOTAL_ROW.search(first_cell):
             totals += 1
+            # A single-value total may add up the rows' central values ("900 à 1 400
+            # (central 1 200)") rather than their low or high ends (grid v2).
+            if value[0] == value[1] and close(value[0], central_sum):
+                continue
             for label, got, expected in (("low", value[0], low_sum), ("high", value[1], high_sum)):
-                if abs(got - expected) > max(5.0, tolerance * max(got, expected)):
+                if not close(got, expected):
                     return False, f"{first_cell}: {label} {got:g} but rows sum to {expected:g}"
             continue
         low_sum += value[0]
         high_sum += value[1]
+        stated = _CENTRAL.search(" ".join(row))
+        central_sum += (
+            parse_number(stated.group(1)) if stated else (value[0] + value[1]) / 2
+        )
     if totals == 0:
         return False, "budget table has no Total row"
     return True, f"{totals} total row(s) consistent"

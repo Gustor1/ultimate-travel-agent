@@ -341,3 +341,42 @@ def test_days_are_counted_from_the_brief_start_date() -> None:
     late_start = plan.replace("**Jeudi 7 :**", "**Note :**")
     result = {r.check_id: r.detail for r in score_plan(NEW_YORK, late_start).results}
     assert "missing days [1]" in result["day-count"]
+
+
+# --------------------------------------------------------------------------- grid v2
+
+
+def _dated_new_york_plan() -> str:
+    plan = build_plan(NEW_YORK)
+    for day, name in enumerate(["Jeudi 7", "Vendredi 8", "Samedi 9", "Dimanche 10"], start=1):
+        plan = plan.replace(f"### Jour {day}\n", f"**{name} octobre :**\n", 1)
+    return plan
+
+
+def test_tour_sub_items_numbered_jour_do_not_replace_date_headings() -> None:
+    plan = _dated_new_york_plan().replace(
+        "**Samedi 9 octobre :**\n",
+        "**Samedi 9 octobre :**\n- **Jour 1** : excursion.\n- **Jour 2** : retour.\n",
+        1,
+    )
+    assert failed_ids(NEW_YORK, plan) == set()
+
+
+def test_dated_heading_ranges_cover_every_day() -> None:
+    plan = _dated_new_york_plan()
+    saturday = plan.index("**Samedi 9 octobre :**")
+    plan = plan[:saturday] + plan[plan.index("**Dimanche 10 octobre :**") :]
+    plan = plan.replace("**Vendredi 8 octobre :**", "**Vendredi 8 au samedi 9 octobre :**", 1)
+    assert failed_ids(NEW_YORK, plan) == set()
+    gap = plan.replace("**Vendredi 8 au samedi 9 octobre :**", "**Vendredi 8 octobre :**", 1)
+    result = {r.check_id: r.detail for r in score_plan(NEW_YORK, gap).results}
+    assert "missing days [3]" in result["day-count"]
+
+
+def test_single_total_may_add_up_central_values() -> None:
+    plan = build_plan(SENEGAL).replace(
+        "| 1080 € (relevé le 2026-12-01) |", "| 900 à 1 260 € (central 1 080, estimation) |"
+    )
+    assert failed_ids(SENEGAL, plan) == set()
+    wrong = plan.replace("| Total | 2880 € (estimation) |", "| Total | 3100 € (estimation) |")
+    assert failed_ids(SENEGAL, wrong) == {"budget-arithmetic"}
