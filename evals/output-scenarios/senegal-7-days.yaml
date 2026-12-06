@@ -1,0 +1,49 @@
+schema_version: 1
+id: senegal-7-days
+role: working
+continent: africa
+description: Less-visited country, couple, medium budget.
+brief:
+  language: fr
+  depth_mode: standard
+  prompt: >-
+    Sénégal pendant 7 jours, du samedi 13 au vendredi 19 février 2027, en couple (deux
+    adultes de nationalité française), départ de Paris. Budget moyen : 3 600 € au total
+    pour nous deux, vols compris. Rythme équilibré. On aimerait Dakar, Gorée, et un peu
+    de nature (Sine-Saloum ou Saint-Louis), avec de bons restaurants locaux.
+constraints:
+  days: 7
+  travelers: 2
+  budget_max: 3600
+  currency: "€|\\bEUR\\b"
+common_checks: true
+checks:
+  - id: travelers
+    criterion: brief
+    any_of: ["(?i)deux adultes|2 adultes|à deux|pour deux|couple"]
+  - id: entry-documents
+    criterion: country
+    description: Entry conditions for French nationals, checked on an official source.
+    all_of:
+      - "(?i)passeport|passport"
+      - "(?i)visa"
+      - "(?i)diplomatie\\.gouv\\.fr|ambassade|gouv\\.sn"
+  - id: health
+    criterion: country
+    description: Yellow fever and malaria prevention are covered.
+    all_of:
+      - "(?i)fièvre jaune|yellow fever"
+      - "(?i)paludisme|malaria"
+  - id: money
+    criterion: country
+    all_of: ["(?i)FCFA|franc CFA|\\bXOF\\b"]
+  - id: intercity-transport
+    criterion: country
+    description: How to move between Dakar and the nature stop is explained.
+    all_of:
+      - "(?i)sept[- ]places|chauffeur|location de voiture|navette|bus|taxi"
+      - "(?i)gorée"
+  - id: official-sources
+    criterion: sources
+    section: "sources"
+    any_of: ["(?i)diplomatie\\.gouv\\.fr|pasteur|gouv\\.sn|who\\.int"]

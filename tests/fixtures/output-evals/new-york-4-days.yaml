@@ -1,0 +1,9 @@
+summary: New York, 4 jours à Manhattan, deux amis adultes.
+blockers:
+  - Passeport biométrique et ESTA à demander uniquement sur esta.cbp.dhs.gov (vérifié le 2026-12-01).
+before:
+  - Payer le métro avec OMNY (sans contact), AirTrain depuis JFK.
+  - Les prix affichés sont hors sales tax ; prévoir le pourboire (tip) au restaurant.
+sources:
+  - https://esta.cbp.dhs.gov/ (consulté le 2026-12-01)
+  - https://new.mta.info/ (consulté le 2026-12-01)

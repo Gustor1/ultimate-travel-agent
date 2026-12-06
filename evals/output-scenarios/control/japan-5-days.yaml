@@ -1,0 +1,43 @@
+schema_version: 1
+id: japan-5-days
+role: control
+continent: asia
+description: Held-out control. Well-known country, solo traveler.
+brief:
+  language: fr
+  depth_mode: standard
+  prompt: >-
+    Japon pendant 5 jours, du lundi 8 au vendredi 12 novembre 2027, en solo (adulte de
+    nationalité française), départ de Paris. Budget : 2 000 € au total, vols compris.
+    Premier voyage, rythme équilibré, Tokyo et peut-être Kyoto.
+constraints:
+  days: 5
+  travelers: 1
+  budget_max: 2000
+  currency: "€|\\bEUR\\b"
+common_checks: true
+checks:
+  - id: travelers
+    criterion: brief
+    any_of: ["(?i)solo|seul|une personne|1 adulte|un adulte"]
+  - id: entry-documents
+    criterion: country
+    all_of:
+      - "(?i)passeport|passport"
+      - "(?i)visa|exemption"
+  - id: transit-cards
+    criterion: country
+    all_of: ["(?i)suica|icoca|pasmo"]
+  - id: shinkansen-decision
+    criterion: country
+    description: Shinkansen fare compared with a JR Pass if Kyoto is included.
+    all_of:
+      - "(?i)shinkansen"
+      - "(?i)JR ?pass"
+  - id: cash
+    criterion: country
+    any_of: ["(?i)liquide|espèces|cash"]
+  - id: official-sources
+    criterion: sources
+    section: "sources"
+    any_of: ["(?i)mofa\\.go\\.jp|japan\\.travel|jrailpass|japanrailpass|jreast\\.co\\.jp|jr-central"]

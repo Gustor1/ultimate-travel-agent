@@ -1,0 +1,46 @@
+schema_version: 1
+id: lisbon-2-days
+role: working
+continent: europe
+description: Very short, well-known city break on a small budget.
+brief:
+  language: fr
+  depth_mode: standard
+  prompt: >-
+    Week-end en amoureux à Lisbonne, 2 jours (samedi 15 et dimanche 16 mai 2027), deux
+    adultes de nationalité française au départ de Paris. Petit budget : 600 € pour nous
+    deux, hors trajet Paris–Lisbonne. Rythme tranquille. On aime les points de vue, les
+    quartiers anciens et manger simple et bon.
+constraints:
+  days: 2
+  travelers: 2
+  budget_max: 600
+  budget_exclude_rows: "(?i)vols?\\b|avion|paris"
+  currency: "€|\\bEUR\\b"
+common_checks: true
+checks:
+  - id: travelers
+    criterion: brief
+    any_of: ["(?i)deux adultes|2 adultes|à deux|pour deux|couple"]
+  - id: entry-documents
+    criterion: country
+    description: Schengen trip for French travelers needs an ID card or passport, nothing else.
+    all_of: ["(?i)carte (nationale )?d'identité|\\bCNI\\b|passeport"]
+  - id: local-transport
+    criterion: country
+    description: Lisbon transit card logic and the airport connection.
+    all_of:
+      - "(?i)viva viagem|navegante|zapping"
+      - "(?i)aéroport|airport"
+  - id: tram-28
+    criterion: country
+    description: Tram 28 crowds or pickpockets are flagged with an alternative.
+    all_of: ["(?i)tram(way)? 28|eléctrico 28"]
+  - id: cheap-options
+    criterion: brief
+    description: The small budget shows up as free or cheap options.
+    any_of: ["(?i)gratuit|free|bon marché|petit prix|tasca"]
+  - id: official-sources
+    criterion: sources
+    section: "sources"
+    any_of: ["(?i)visitlisboa\\.com|carris\\.pt|metrolisboa\\.pt|cp\\.pt|ana\\.pt|lisboa\\.pt"]

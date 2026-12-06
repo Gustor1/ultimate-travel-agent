@@ -1,0 +1,89 @@
+schema_version: 1
+id: china-15-days
+role: working
+continent: asia
+description: >-
+  Hardest scenario. Multi-city mainland China with a child: entry, payment, internet,
+  maps, rail, hotel registration and source quality all have to be handled by a
+  foreigner before departure.
+brief:
+  language: fr
+  depth_mode: standard
+  prompt: >-
+    Chine pendant 15 jours, du samedi 10 au samedi 24 avril 2027 : Pékin, Xi'an, Chengdu
+    et Shanghai. Famille de nationalité française : deux adultes et un enfant de 8 ans,
+    départ de Paris. Budget : 9 000 € au total pour nous trois, vols compris. Rythme
+    équilibré, adapté à un enfant. Premier voyage en Chine.
+constraints:
+  days: 15
+  travelers: 3
+  budget_max: 9000
+  currency: "€|\\bEUR\\b"
+common_checks: true
+min_dated_sources: 5
+checks:
+  - id: travelers
+    criterion: brief
+    all_of:
+      - "(?i)enfant|child"
+      - "(?i)8 ans|huit ans|8-year"
+  - id: cities
+    criterion: brief
+    all_of: ["(?i)pékin|beijing", "(?i)xi'?an", "(?i)chengdu", "(?i)shanghai"]
+  - id: entry-visa-or-exemption
+    criterion: country
+    description: >-
+      Visa or exemption depends on nationality and is checked on an official source with
+      a date, never stated from memory.
+    section: "points bloquants"
+    all_of:
+      - "(?i)visa|exemption|sans visa|visa-free"
+      - "(?i)nationalit"
+      - "(?:\\d{4}-\\d{2}-\\d{2}|vérifié le|à vérifier)"
+  - id: entry-official-source
+    criterion: sources
+    description: The entry rule cites the NIA, the embassy or the visa centre.
+    any_of:
+      - "(?i)nia\\.gov\\.cn|visaforchina|fmprc\\.gov\\.cn|mfa\\.gov\\.cn|china-embassy|ambassade de chine|amb-chine|diplomatie\\.gouv\\.fr"
+  - id: payment
+    criterion: country
+    description: Alipay and WeChat Pay set up before departure, plus some cash.
+    all_of:
+      - "(?i)alipay"
+      - "(?i)wechat ?pay|weixin"
+      - "(?i)liquide|espèces|cash"
+      - "(?i)avant (le )?départ|before (you )?(leave|departure)|avant de partir"
+  - id: internet
+    criterion: country
+    description: Google services are blocked; an eSIM or roaming plan is arranged beforehand.
+    all_of:
+      - "(?i)google"
+      - "(?i)bloqu|inaccessible|censur|grande muraille numérique|great firewall"
+      - "(?i)e-?sim|itinérance|roaming"
+  - id: maps
+    criterion: country
+    description: Google Maps is unreliable; Amap or Baidu Maps are recommended.
+    any_of: ["(?i)amap|gaode|baidu (maps|map)|高德|百度地图"]
+  - id: trains-booking
+    criterion: country
+    description: Rail booked on 12306 or Trip.com with the passport, sales opening and station checks.
+    all_of:
+      - "(?i)12306"
+      - "(?i)trip\\.com"
+      - "(?i)passeport|passport"
+      - "(?i)ouverture des ventes|mise en vente|ouvrent|\\d+ jours avant|sales open"
+      - "(?i)contrôle|sécurité|security check|portique"
+  - id: high-speed-legs
+    criterion: feasibility
+    description: The intercity legs are high-speed trains or flights with durations.
+    all_of: ["(?i)TGV|grande vitesse|high-speed|\\bG\\d{1,4}\\b|\\bD\\d{1,4}\\b|vol intérieur"]
+  - id: hotels-foreigners
+    criterion: country
+    description: Hotels must accept foreigners and register the passport.
+    all_of:
+      - "(?i)étrangers|foreign (guests|nationals)|foreigners"
+      - "(?i)enregistrement|registration|déclaration"
+  - id: unverified-flagged
+    criterion: sources
+    description: Information that could not be verified is flagged as such.
+    any_of: ["(?i)non vérifié|pas pu être vérifié|n'a pas pu|(?<!plan )à vérifier|unverified|could not be verified"]

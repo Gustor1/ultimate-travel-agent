@@ -1,0 +1,45 @@
+schema_version: 1
+id: new-york-4-days
+role: working
+continent: north-america
+description: Well-known city, two friends, medium budget.
+brief:
+  language: fr
+  depth_mode: standard
+  prompt: >-
+    New York pendant 4 jours, du jeudi 7 au dimanche 10 octobre 2027, entre deux amis
+    adultes de nationalité française, départ de Paris. Budget moyen : 5 000 € au total
+    pour nous deux, vols compris. Rythme soutenu mais réaliste. On aime les quartiers,
+    les musées, les vues sur la ville et la cuisine de rue.
+constraints:
+  days: 4
+  travelers: 2
+  budget_max: 5000
+  currency: "€|\\bEUR\\b"
+common_checks: true
+checks:
+  - id: travelers
+    criterion: brief
+    any_of: ["(?i)deux amis|2 amis|deux adultes|2 adultes|à deux|pour deux"]
+  - id: entry-documents
+    criterion: country
+    description: ESTA (or visa) and passport, from the official US site.
+    all_of:
+      - "(?i)\\bESTA\\b"
+      - "(?i)passeport|passport"
+      - "(?i)esta\\.cbp\\.dhs\\.gov"
+  - id: local-transport
+    criterion: country
+    all_of:
+      - "(?i)\\bOMNY\\b|metrocard"
+      - "(?i)JFK|newark|EWR|LGA"
+  - id: taxes-and-tips
+    criterion: country
+    description: Displayed prices exclude sales tax and tips.
+    all_of:
+      - "(?i)pourboire|tip"
+      - "(?i)tax"
+  - id: official-sources
+    criterion: sources
+    section: "sources"
+    any_of: ["(?i)mta\\.info|nyc\\.gov|nycgo\\.com|panynj\\.gov"]

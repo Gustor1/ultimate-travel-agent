@@ -1,0 +1,49 @@
+schema_version: 1
+id: uzbekistan-8-days
+role: control
+continent: asia
+description: Held-out control. Less-visited country, couple, Silk Road cities.
+brief:
+  language: fr
+  depth_mode: standard
+  prompt: >-
+    Ouzbékistan pendant 8 jours, du samedi 18 au samedi 25 septembre 2027, en couple
+    (deux adultes de nationalité française), départ de Paris. Budget : 3 200 € au total
+    pour nous deux, vols compris. Rythme équilibré : Tachkent, Samarcande, Boukhara,
+    Khiva si c'est faisable.
+constraints:
+  days: 8
+  travelers: 2
+  budget_max: 3200
+  currency: "€|\\bEUR\\b"
+common_checks: true
+checks:
+  - id: travelers
+    criterion: brief
+    any_of: ["(?i)deux adultes|2 adultes|à deux|pour deux|couple"]
+  - id: entry-documents
+    criterion: country
+    all_of:
+      - "(?i)passeport|passport"
+      - "(?i)visa|exemption"
+  - id: registration
+    criterion: country
+    description: Foreigners' stay registration, normally done by the hotel.
+    all_of: ["(?i)enregistrement|registration|e-?mehmon"]
+  - id: rail
+    criterion: country
+    all_of:
+      - "(?i)afrosiyob|sharq|train"
+      - "(?i)railway\\.uz|uzrailway|eticket"
+  - id: money
+    criterion: country
+    all_of:
+      - "(?i)\\bsum\\b|\\bsoum\\b|\\bUZS\\b"
+      - "(?i)liquide|espèces|cash"
+  - id: cities
+    criterion: brief
+    all_of: ["(?i)samarcande|samarkand", "(?i)boukhara|bukhara"]
+  - id: official-sources
+    criterion: sources
+    section: "sources"
+    any_of: ["(?i)diplomatie\\.gouv\\.fr|gov\\.uz|mfa\\.uz|e-visa\\.gov\\.uz|uzbekistan\\.travel"]

@@ -1,0 +1,51 @@
+schema_version: 1
+id: new-zealand-30-days
+role: working
+continent: oceania
+description: Long road trip; feasibility of daily driving matters most.
+brief:
+  language: fr
+  depth_mode: standard
+  prompt: >-
+    Road trip en Nouvelle-Zélande pendant 30 jours, du lundi 1er au mardi 30 mars 2027,
+    à deux (adultes de nationalité française), départ de Paris. Budget moyen : 12 000 €
+    au total pour nous deux, vols compris. Île du Nord et île du Sud, voiture ou van,
+    randonnées à la journée, pas plus de 4 h de route par jour en moyenne.
+constraints:
+  days: 30
+  travelers: 2
+  budget_max: 12000
+  currency: "€|\\bEUR\\b"
+common_checks: true
+checks:
+  - id: travelers
+    criterion: brief
+    any_of: ["(?i)deux adultes|2 adultes|à deux|pour deux|couple"]
+  - id: entry-documents
+    criterion: country
+    description: NZeTA plus the visitor levy (IVL), and the biosecurity declaration.
+    all_of:
+      - "(?i)NZeTA"
+      - "(?i)\\bIVL\\b|international visitor conservation"
+      - "(?i)biosécurité|biosecurity"
+  - id: driving
+    criterion: country
+    description: Left-hand driving and licence translation or international permit.
+    all_of:
+      - "(?i)à gauche|left"
+      - "(?i)permis (de conduire )?international|traduction|international (driving )?permit|IDP"
+  - id: inter-island-ferry
+    criterion: feasibility
+    all_of: ["(?i)interislander|bluebridge|ferry"]
+  - id: driving-times
+    criterion: feasibility
+    description: Driving legs state their duration so the 4 h/day cap can be checked.
+    all_of: ["(?i)\\d+\\s*h\\s*(\\d{2})?\\s*(de route|de conduite|drive|driving)"]
+  - id: doc-bookings
+    criterion: country
+    description: DOC huts, campsites or Great Walks bookings are covered.
+    any_of: ["(?i)\\bDOC\\b|department of conservation|great walk"]
+  - id: official-sources
+    criterion: sources
+    section: "sources"
+    any_of: ["(?i)immigration\\.govt\\.nz|nzta\\.govt\\.nz|doc\\.govt\\.nz|mpi\\.govt\\.nz"]

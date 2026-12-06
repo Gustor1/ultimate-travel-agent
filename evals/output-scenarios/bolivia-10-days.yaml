@@ -1,0 +1,55 @@
+schema_version: 1
+id: bolivia-10-days
+role: working
+continent: south-america
+description: Less-visited country, adventure pace at high altitude.
+brief:
+  language: fr
+  depth_mode: standard
+  prompt: >-
+    Bolivie pendant 10 jours, du vendredi 2 au dimanche 11 juillet 2027, entre deux amis
+    adultes de nationalité française, départ de Paris. Budget : 4 400 € au total pour
+    nous deux, vols compris. Rythme aventure : randonnées, salar d'Uyuni, routes de
+    montagne. Attention à l'altitude, on n'y est jamais allés.
+constraints:
+  days: 10
+  travelers: 2
+  budget_max: 4400
+  currency: "€|\\bEUR\\b"
+common_checks: true
+checks:
+  - id: travelers
+    criterion: brief
+    any_of: ["(?i)deux amis|2 amis|deux adultes|2 adultes|à deux|pour deux"]
+  - id: adventure-pace
+    criterion: brief
+    any_of: ["(?i)randonn|trek|aventure|hike"]
+  - id: altitude
+    criterion: country
+    description: Altitude sickness and a gradual acclimatization plan.
+    all_of:
+      - "(?i)mal (aigu )?des montagnes|soroche|altitude sickness|\\bMAM\\b"
+      - "(?i)acclimat"
+      - "(?i)médecin|doctor|acétazolamide|diamox"
+  - id: entry-documents
+    criterion: country
+    all_of:
+      - "(?i)passeport|passport"
+      - "(?i)visa"
+  - id: uyuni-tour
+    criterion: country
+    description: The salt flat tour runs through an agency, with its duration.
+    all_of:
+      - "(?i)uyuni"
+      - "(?i)agence|agency|tour operator|opérateur"
+  - id: road-disruptions
+    criterion: country
+    description: Road blockades or strikes are flagged.
+    any_of: ["(?i)bloqueo|blocage|barrage|grève|strike"]
+  - id: money
+    criterion: country
+    all_of: ["(?i)boliviano|\\bBOB\\b|\\bBs\\b"]
+  - id: official-sources
+    criterion: sources
+    section: "sources"
+    any_of: ["(?i)diplomatie\\.gouv\\.fr|ambassade|\\.gob\\.bo|pasteur"]
