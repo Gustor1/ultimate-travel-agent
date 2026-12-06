@@ -12,6 +12,7 @@ brief:
     pour nous deux, vols compris. Rythme soutenu mais réaliste. On aime les quartiers,
     les musées, les vues sur la ville et la cuisine de rue.
 constraints:
+  start_date: 2027-10-07
   days: 4
   travelers: 2
   budget_max: 5000

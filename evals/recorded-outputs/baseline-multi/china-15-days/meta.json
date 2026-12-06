@@ -1,0 +1,125 @@
+{
+  "scenario_id": "china-15-days",
+  "label": "baseline-multi",
+  "mode": "multi",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T07:22:57.781Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 28,
+  "web_fetches": 12,
+  "mcp_tools_used": [
+    "mcp__api-anything__call_batch",
+    "mcp__api-anything__call_operation",
+    "mcp__api-anything__list_operations",
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+  ],
+  "duration_s": 267.5,
+  "active_duration_s": 267.5,
+  "estimated_cost_usd_api_list_price": 3.0,
+  "tokens": {
+    "input_tokens": 74,
+    "output_tokens": 57995,
+    "cache_creation_input_tokens": 743387,
+    "cache_read_input_tokens": 2847709,
+    "total": 3649165,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "a8b2a81047c718d70",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "China 15 days multi-agent run",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 29807,
+      "cache_creation_input_tokens": 135807,
+      "cache_read_input_tokens": 493473
+    },
+    {
+      "agent": "a1e1201f402d91ddb",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Trains et transports chinois",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10,
+      "output_tokens": 4525,
+      "cache_creation_input_tokens": 108867,
+      "cache_read_input_tokens": 392134
+    },
+    {
+      "agent": "a2c7551375a33d207",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Activités famille Chine",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10,
+      "output_tokens": 6062,
+      "cache_creation_input_tokens": 118610,
+      "cache_read_input_tokens": 403148
+    },
+    {
+      "agent": "a6d91ed1dc81f16a5",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Hébergement Chine famille",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10,
+      "output_tokens": 8198,
+      "cache_creation_input_tokens": 155540,
+      "cache_read_input_tokens": 343988
+    },
+    {
+      "agent": "a7e4c3b14b95073fe",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Entrée Chine et sécurité",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 12,
+      "output_tokens": 4732,
+      "cache_creation_input_tokens": 111630,
+      "cache_read_input_tokens": 500335
+    },
+    {
+      "agent": "aacb8ce20ed3c1b39",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Vols Paris-Chine",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 4671,
+      "cache_creation_input_tokens": 112933,
+      "cache_read_input_tokens": 714631
+    }
+  ],
+  "subagents_launched": 5,
+  "max_depth": 2,
+  "handoffs_exchanged": 5,
+  "tool_calls": {
+    "Agent": 5,
+    "Glob": 1,
+    "Grep": 1,
+    "Read": 25,
+    "SubagentHandback": 6,
+    "ToolSearch": 5,
+    "WebFetch": 12,
+    "WebSearch": 28,
+    "mcp__api-anything__call_batch": 2,
+    "mcp__api-anything__call_operation": 1,
+    "mcp__api-anything__list_operations": 2,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search": 4
+  },
+  "api_anything_enabled": null,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Lance les sous-agents spécialistes prévus par travel-orchestrator et multi-agent-orchestration, avec des handoffs compacts.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nChine pendant 15 jours, du samedi 10 au samedi 24 avril 2027 : Pékin, Xi'an, Chengdu et Shanghai. Famille de nationalité française : deux adultes et un enfant de 8 ans, départ de Paris. Budget : 9 000 € au total pour nous trois, vols compris. Rythme équilibré, adapté à un enfant. Premier voyage en Chine.\n",
+  "prompt_note": "Run with the earlier prompt, which had no api-anything rule: the orchestrator made 5 api-anything calls (2 list_operations, 2 call_batch, 1 call_operation); every data call failed (Google consent redirect, batchexecute INTERNAL error), so the plan uses no api-anything data.",
+  "personal_data_findings": [
+    "5 phone-like string(s)"
+  ],
+  "git_commit": "67e03c5"
+}

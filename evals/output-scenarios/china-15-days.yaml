@@ -15,6 +15,7 @@ brief:
     départ de Paris. Budget : 9 000 € au total pour nous trois, vols compris. Rythme
     équilibré, adapté à un enfant. Premier voyage en Chine.
 constraints:
+  start_date: 2027-04-10
   days: 15
   travelers: 3
   budget_max: 9000
@@ -38,8 +39,8 @@ checks:
     section: "points bloquants"
     all_of:
       - "(?i)visa|exemption|sans visa|visa-free"
-      - "(?i)nationalit"
-      - "(?:\\d{4}-\\d{2}-\\d{2}|vérifié le|à vérifier)"
+      - "(?i)nationalit|passeports? français|french passport|ressortissants français"
+      - "(?i)\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/\\d{4}|\\d{1,2}(?:er)? [a-zéû]+\\.? \\d{4}|vérifié le|à vérifier|revérifi"
   - id: entry-official-source
     criterion: sources
     description: The entry rule cites the NIA, the embassy or the visa centre.

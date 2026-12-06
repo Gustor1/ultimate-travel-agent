@@ -12,6 +12,7 @@ brief:
     deux, hors trajet Paris–Lisbonne. Rythme tranquille. On aime les points de vue, les
     quartiers anciens et manger simple et bon.
 constraints:
+  start_date: 2027-05-15
   days: 2
   travelers: 2
   budget_max: 600
@@ -35,7 +36,7 @@ checks:
   - id: tram-28
     criterion: country
     description: Tram 28 crowds or pickpockets are flagged with an alternative.
-    all_of: ["(?i)tram(way)? 28|eléctrico 28"]
+    all_of: ["(?i)trams?(way)?[^.\\n]{0,15}\\b28\\b|eléctrico 28"]
   - id: cheap-options
     criterion: brief
     description: The small budget shows up as free or cheap options.

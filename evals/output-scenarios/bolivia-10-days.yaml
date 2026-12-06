@@ -12,6 +12,7 @@ brief:
     nous deux, vols compris. Rythme aventure : randonnées, salar d'Uyuni, routes de
     montagne. Attention à l'altitude, on n'y est jamais allés.
 constraints:
+  start_date: 2027-07-02
   days: 10
   travelers: 2
   budget_max: 4400

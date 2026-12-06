@@ -1,0 +1,118 @@
+{
+  "scenario_id": "senegal-7-days",
+  "label": "baseline-multi",
+  "mode": "multi",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T07:34:54.903Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 20,
+  "web_fetches": 11,
+  "mcp_tools_used": [
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+  ],
+  "duration_s": 207.1,
+  "active_duration_s": 207.1,
+  "estimated_cost_usd_api_list_price": 2.09,
+  "tokens": {
+    "input_tokens": 62,
+    "output_tokens": 40388,
+    "cache_creation_input_tokens": 497192,
+    "cache_read_input_tokens": 2407174,
+    "total": 2944816,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "a2c2faa54b8146d94",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "Senegal 7 days multi-agent run",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 23533,
+      "cache_creation_input_tokens": 126779,
+      "cache_read_input_tokens": 485199
+    },
+    {
+      "agent": "a24c25767622a0ea0",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Entry and safety Senegal",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10,
+      "output_tokens": 2696,
+      "cache_creation_input_tokens": 66215,
+      "cache_read_input_tokens": 416765
+    },
+    {
+      "agent": "a2ecb2a19be35754f",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Destination and activities research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10,
+      "output_tokens": 4038,
+      "cache_creation_input_tokens": 76803,
+      "cache_read_input_tokens": 430530
+    },
+    {
+      "agent": "a418861df0b1dc1b4",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Local food discovery Senegal",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 8,
+      "output_tokens": 3574,
+      "cache_creation_input_tokens": 70904,
+      "cache_read_input_tokens": 318730
+    },
+    {
+      "agent": "a4f0e6f8ecf342659",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Flights Paris-Dakar Feb 2027",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10,
+      "output_tokens": 2947,
+      "cache_creation_input_tokens": 65216,
+      "cache_read_input_tokens": 415863
+    },
+    {
+      "agent": "a5538ef9ea4ba14b2",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Lodging research Senegal",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 8,
+      "output_tokens": 3600,
+      "cache_creation_input_tokens": 91275,
+      "cache_read_input_tokens": 340087
+    }
+  ],
+  "subagents_launched": 5,
+  "max_depth": 2,
+  "handoffs_exchanged": 5,
+  "tool_calls": {
+    "Agent": 5,
+    "Glob": 2,
+    "Read": 10,
+    "SubagentHandback": 6,
+    "ToolSearch": 5,
+    "WebFetch": 11,
+    "WebSearch": 20,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search": 4
+  },
+  "api_anything_enabled": false,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Lance les sous-agents spécialistes prévus par travel-orchestrator et multi-agent-orchestration, avec des handoffs compacts.\n- N'utilise pas le serveur MCP api-anything : cette source optionnelle est désactivée par défaut dans ce projet.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nSénégal pendant 7 jours, du samedi 13 au vendredi 19 février 2027, en couple (deux adultes de nationalité française), départ de Paris. Budget moyen : 3 600 € au total pour nous deux, vols compris. Rythme équilibré. On aimerait Dakar, Gorée, et un peu de nature (Sine-Saloum ou Saint-Louis), avec de bons restaurants locaux.\n",
+  "prompt_note": null,
+  "personal_data_findings": [
+    "7 phone-like string(s)"
+  ],
+  "git_commit": "67e03c5"
+}

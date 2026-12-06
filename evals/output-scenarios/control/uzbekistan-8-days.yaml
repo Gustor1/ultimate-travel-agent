@@ -12,6 +12,7 @@ brief:
     pour nous deux, vols compris. Rythme équilibré : Tachkent, Samarcande, Boukhara,
     Khiva si c'est faisable.
 constraints:
+  start_date: 2027-09-18
   days: 8
   travelers: 2
   budget_max: 3200

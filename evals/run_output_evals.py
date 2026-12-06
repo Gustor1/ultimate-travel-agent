@@ -33,6 +33,7 @@ Each check names a ``criterion``; the score is reported per criterion and overal
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
@@ -179,7 +180,7 @@ def common_checks(scenario: dict[str, Any]) -> list[dict[str, Any]]:
             "id": "day-count",
             "criterion": "brief",
             "description": f"The day-by-day section covers exactly {days} days.",
-            "day_count": {"expected": days},
+            "day_count": {"expected": days, "start_date": constraints.get("start_date")},
         },
         {
             "id": "time-order",
@@ -247,18 +248,81 @@ def extract_section(plan: str, heading_regex: str) -> str | None:
     return None
 
 
-def day_blocks(plan: str) -> list[tuple[int, int, str]]:
-    """Split the day-by-day section into ``(first_day, last_day, text)`` blocks."""
+def day_blocks(plan: str, start: dt.date | None = None) -> list[tuple[int, int, str]]:
+    """Split the day-by-day section into ``(first_day, last_day, text)`` blocks.
+
+    ``Jour N`` headings carry their number. Date headings are numbered from ``start``
+    (the brief's first day) when known, else from the first heading."""
     section = extract_section(plan, r"jour par jour|day by day")
     if section is None:
         return []
     markers = list(_DAY_MARKER.finditer(section))
+    if not markers:
+        return _dated_day_blocks(section, start)
     blocks: list[tuple[int, int, str]] = []
     for index, marker in enumerate(markers):
         end = markers[index + 1].start() if index + 1 < len(markers) else len(section)
         first = int(marker.group(1))
         last = int(marker.group(2)) if marker.group(2) else first
         blocks.append((first, last, section[marker.start() : end]))
+    return blocks
+
+
+_MONTHS = {
+    "janv": 1, "jan": 1, "févr": 2, "fevr": 2, "fév": 2, "fev": 2, "feb": 2, "mars": 3, "mar": 3,
+    "avr": 4, "apr": 4, "mai": 5, "may": 5, "juin": 6, "jun": 6, "juil": 7, "jul": 7,
+    "août": 8, "aout": 8, "aug": 8, "sept": 9, "sep": 9, "oct": 10, "nov": 11,
+    "déc": 12, "dec": 12,
+}  # fmt: skip
+_DATED_DAY_MARKER = re.compile(
+    r"(?im)^[ \t]*(?:#{1,6}[ \t]*|[-*][ \t]*|\|[ \t]*)?(?:\*\*)?[ \t]*"
+    r"(?:lun|mar|mer|jeu|ven|sam|dim|mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?[ \t]+"
+    r"(\d{1,2})(?:er)?\b(?:[ \t]+([a-zéû]+))?"
+)
+
+
+def _dated_day_blocks(
+    section: str, start_date: dt.date | None = None
+) -> list[tuple[int, int, str]]:
+    """Day blocks headed by a weekday and a date (``**Sam. 10 avril**``, ``| Mer 3 mars |``,
+    ``**Jeudi 7 :**``), numbered so that day 1 is the brief's first day."""
+    markers: list[tuple[re.Match[str], int]] = []
+    # (month, day) of the last heading; a month-less first heading takes the brief's month.
+    previous: tuple[int, int] | None = (
+        (start_date.month, start_date.day) if start_date else None
+    )
+    for marker in _DATED_DAY_MARKER.finditer(section):
+        day_of_month = int(marker.group(1))
+        month_word = (marker.group(2) or "").lower()
+        month = next((m for k, m in _MONTHS.items() if month_word.startswith(k)), None)
+        if month is None:
+            # "Jeudi 7 :" without a month: same month as the previous heading, the next
+            # month when the day number goes down.
+            if previous is None:
+                month = 1
+            else:
+                month = previous[0] + (1 if day_of_month < previous[1] else 0)
+                month = month if month <= 12 else 1
+        try:
+            ordinal = dt.date(2001, month, day_of_month).toordinal()
+        except ValueError:
+            continue
+        previous = (month, day_of_month)
+        markers.append((marker, ordinal))
+    if not markers:
+        return []
+    start = (
+        dt.date(2001, start_date.month, start_date.day).toordinal()
+        if start_date
+        else markers[0][1]
+    )
+    blocks: list[tuple[int, int, str]] = []
+    for index, (marker, ordinal) in enumerate(markers):
+        if ordinal < start:  # the trip crosses New Year
+            ordinal += 365
+        end = markers[index + 1][0].start() if index + 1 < len(markers) else len(section)
+        day = ordinal - start + 1
+        blocks.append((day, day, section[marker.start() : end]))
     return blocks
 
 
@@ -323,25 +387,66 @@ def budget_rows(plan: str) -> list[tuple[str, list[str]]]:
 
 
 _TOTAL_ROW = re.compile(r"(?i)\btotal\b")
-_SKIP_ROW = re.compile(r"(?i)par (?:personne|pers\b|jour|nuit)|/\s*pers|per (?:person|day|night)")
+# Per-person or per-day summary rows restate the totals; a cost line that merely mentions
+# "par personne" inside its label ("Repas (20 € par personne)") is still an item.
+_SKIP_ROW = re.compile(
+    r"(?i)^\W*(?:total\s+|soit\s+)?(?:par|per)\s+(?:personne|pers\b|jour|nuit|person|day|night)"
+    r"|^\W*(?:total\s+)?/\s*pers"
+)
 
 
 # --------------------------------------------------------------------------- rules
 
 
-def row_amount(cells: list[str], currency: str) -> tuple[float, float] | None:
+def budget_currency_declared(plan: str, currency: str) -> bool:
+    """True when the budget heading or its table header names the currency once
+    (``## Budget (en euros)``, ``| Poste | Montant (€) |``): cells may then hold bare
+    numbers."""
+    declared = re.compile(rf"(?:{currency})|\beuros?\b", re.IGNORECASE)
+    for line in plan.splitlines():
+        heading = _HEADING.match(line)
+        if heading and re.search(r"(?i)budget", heading.group(2)):
+            if declared.search(heading.group(2)):
+                return True
+            break
+    section = extract_section(plan, r"budget") or ""
+    header = next((ln for ln in section.splitlines() if ln.strip().startswith("|")), "")
+    return bool(declared.search(header))
+
+
+_BARE_AMOUNT = re.compile(
+    rf"^[*\s]*(?:environ|~|≈|ca\.)?\s*(?P<a>{_NUMBER})(?:\s*(?:[-–—]|à)\s*(?P<b>{_NUMBER}))?(?![\d%])"
+)
+
+
+def row_amount(
+    cells: list[str], currency: str, bare_numbers: bool = False
+) -> tuple[float, float] | None:
     """Amount of the first cell (after the label) that holds one, so counts in other
-    cells such as ``2 nuits`` are never glued to a price."""
+    cells such as ``2 nuits`` are never glued to a price. With ``bare_numbers``, a cell
+    starting with a number counts when the table declared its currency once."""
     for cell in cells:
         value = amount_in(cell, currency)
         if value is not None:
             return value
+        if bare_numbers:
+            match = _BARE_AMOUNT.match(cell)
+            if match:
+                low = parse_number(match.group("a"))
+                high = parse_number(match.group("b")) if match.group("b") else low
+                return low, high
     return None
 
 
 def _check_all_of(patterns: Iterable[Any], text: str) -> tuple[bool, str]:
     missing = [str(p) for p in patterns if not re.search(str(p), text)]
     return not missing, "missing: " + ", ".join(missing) if missing else "ok"
+
+
+_EXCHANGE_RATE = re.compile(
+    r"(?i)\btaux\b|exchange rate|\b1\s*(?:€|EUR|\$|USD|£|GBP)\s*(?:=|≈|~|vaut)"
+    r"|pour\s+1\s*(?:€|EUR|\$|USD|£|GBP)\b"
+)
 
 
 def _check_price_lines(rule: dict[str, Any], text: str) -> tuple[bool, str]:
@@ -353,6 +458,8 @@ def _check_price_lines(rule: dict[str, Any], text: str) -> tuple[bool, str]:
     for line in text.splitlines():
         if not currency.search(line) or not amount.search(line):
             continue
+        if _EXCHANGE_RATE.search(line):
+            continue
         if not labels.search(line):
             problems.append("unlabeled: " + line.strip())
         elif dated and re.search(DATED_LABELS, line) and not re.search(DATE_RE, line, re.I):
@@ -362,7 +469,10 @@ def _check_price_lines(rule: dict[str, Any], text: str) -> tuple[bool, str]:
 
 def _check_day_count(rule: dict[str, Any], plan: str) -> tuple[bool, str]:
     expected = int(rule["expected"])
-    blocks = day_blocks(plan)
+    start = rule.get("start_date")
+    if isinstance(start, str):
+        start = dt.date.fromisoformat(start)
+    blocks = day_blocks(plan, start if isinstance(start, dt.date) else None)
     if not blocks:
         return False, "no day-by-day blocks found"
     covered: set[int] = set()
@@ -381,10 +491,11 @@ def _check_budget_arithmetic(rule: dict[str, Any], plan: str) -> tuple[bool, str
     rows = budget_rows(plan)
     if not rows:
         return False, "no budget table"
+    bare = budget_currency_declared(plan, currency)
     low_sum = high_sum = 0.0
     totals = 0
     for first_cell, row in rows:
-        value = row_amount(row, currency)
+        value = row_amount(row, currency, bare)
         if value is None or _SKIP_ROW.search(first_cell):
             continue
         if _TOTAL_ROW.search(first_cell):
@@ -408,19 +519,32 @@ def _check_budget_within(rule: dict[str, Any], plan: str) -> tuple[bool, str]:
     rows = budget_rows(plan)
     if not rows:
         return False, "no budget table"
+    bare = budget_currency_declared(plan, currency)
+    # The plan's own last Total row is what it commits to; whether that total matches
+    # its rows is budget_arithmetic's job. Without a total, or when a row the cap
+    # excludes is in the table, sum the item rows instead (reserve rows included).
+    last_total: tuple[float, float] | None = None
+    excluded_present = False
     high = 0.0
     for first_cell, row in rows:
-        if _TOTAL_ROW.search(first_cell) or _SKIP_ROW.search(first_cell):
+        value = row_amount(row, currency, bare)
+        if _TOTAL_ROW.search(first_cell):
+            last_total = value or last_total
+            continue
+        if _SKIP_ROW.search(first_cell):
             continue
         if exclude and exclude.search(first_cell):
+            excluded_present = True
             continue
-        value = row_amount(row, currency)
         if value is not None:
             high += value[1]
+    source = "rows"
+    if last_total is not None and not excluded_present:
+        high, source = last_total[1], "total row"
     if high == 0:
         return False, "no priced budget rows"
     passed = high <= cap * (1 + tolerance)
-    return passed, f"high end {high:g} vs cap {cap:g}"
+    return passed, f"high end {high:g} ({source}) vs cap {cap:g}"
 
 
 def _check_time_order(plan: str) -> tuple[bool, str]:
@@ -433,6 +557,8 @@ def _check_time_order(plan: str) -> tuple[bool, str]:
         previous = -1
         for match in _CLOCK.finditer(text):
             minutes = int(match.group(1)) * 60 + int(match.group(2))
+            if minutes < 5 * 60 and previous >= 20 * 60:
+                minutes += 24 * 60  # 22:10 then 00:10 is the next day, not a step back
             if minutes < previous:
                 return False, f"day {first}: {match.group(0)} comes after a later time"
             previous = minutes
@@ -459,6 +585,15 @@ def _check_dated_sources(rule: dict[str, Any], plan: str) -> tuple[bool, str]:
         and re.search(r"https?://|\b[\w-]+\.(?:[a-z]{2,}|gouv\.fr)\b", line)
     ]
     dated = [line for line in entries if re.search(DATE_RE, line, re.I)]
+    # One retrieval date stated for the whole list ("Consultées le 06/12/2026") dates
+    # every entry it introduces.
+    blanket = re.search(
+        r"(?im)^(?![ \t]*(?:[-*]|\d+\.|\|)).*(?:consulté|retrieved|accessed|relevé)"
+        r"[^\n]{0,40}(?:" + DATE_RE + ")",
+        section,
+    )
+    if blanket:
+        dated = entries
     needed = int(rule.get("min", 3))
     return len(dated) >= needed, f"{len(dated)} dated of {len(entries)} source entries"
 

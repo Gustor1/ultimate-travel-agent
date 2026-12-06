@@ -1,0 +1,114 @@
+{
+  "scenario_id": "new-zealand-30-days",
+  "label": "baseline-multi",
+  "mode": "multi",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T07:34:54.954Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 58,
+  "web_fetches": 49,
+  "mcp_tools_used": [],
+  "duration_s": 20118.4,
+  "active_duration_s": 400.0,
+  "estimated_cost_usd_api_list_price": 3.58,
+  "tokens": {
+    "input_tokens": 112,
+    "output_tokens": 70867,
+    "cache_creation_input_tokens": 713960,
+    "cache_read_input_tokens": 5019092,
+    "total": 5804031,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "a5d698ea575827aee",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "New Zealand 30 days multi-agent run",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 20,
+      "output_tokens": 30099,
+      "cache_creation_input_tokens": 258219,
+      "cache_read_input_tokens": 488786
+    },
+    {
+      "agent": "a148c66beab67ae51",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Entry et sécurité NZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 36,
+      "output_tokens": 9696,
+      "cache_creation_input_tokens": 100877,
+      "cache_read_input_tokens": 1947075
+    },
+    {
+      "agent": "a38dee2b6c14cbaea",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Hébergement NZ budget",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 12,
+      "output_tokens": 5471,
+      "cache_creation_input_tokens": 79559,
+      "cache_read_input_tokens": 438265
+    },
+    {
+      "agent": "a5df767670dc46125",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Vols Paris-NZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10,
+      "output_tokens": 4313,
+      "cache_creation_input_tokens": 73895,
+      "cache_read_input_tokens": 431994
+    },
+    {
+      "agent": "ab6d36964d5dc1024",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Location voiture/van et ferry",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 9115,
+      "cache_creation_input_tokens": 88687,
+      "cache_read_input_tokens": 773077
+    },
+    {
+      "agent": "abda73504e2391751",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Activités et randonnées NZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 18,
+      "output_tokens": 12173,
+      "cache_creation_input_tokens": 112723,
+      "cache_read_input_tokens": 939895
+    }
+  ],
+  "subagents_launched": 5,
+  "max_depth": 2,
+  "handoffs_exchanged": 5,
+  "tool_calls": {
+    "Agent": 5,
+    "Bash": 1,
+    "Glob": 5,
+    "Read": 28,
+    "SubagentHandback": 6,
+    "ToolSearch": 5,
+    "WebFetch": 49,
+    "WebSearch": 58
+  },
+  "api_anything_enabled": false,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Lance les sous-agents spécialistes prévus par travel-orchestrator et multi-agent-orchestration, avec des handoffs compacts.\n- N'utilise pas le serveur MCP api-anything : cette source optionnelle est désactivée par défaut dans ce projet.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nRoad trip en Nouvelle-Zélande pendant 30 jours, du lundi 1er au mardi 30 mars 2027, à deux (adultes de nationalité française), départ de Paris. Budget moyen : 12 000 € au total pour nous deux, vols compris. Île du Nord et île du Sud, voiture ou van, randonnées à la journée, pas plus de 4 h de route par jour en moyenne.\n",
+  "prompt_note": "Usage limit hit right after the final plan was written; resumed with one message asking to hand back that plan unchanged, without new research (43 s, no tool use).",
+  "personal_data_findings": [],
+  "git_commit": "67e03c5"
+}

@@ -12,6 +12,7 @@ brief:
     pour nous deux, vols compris. Rythme équilibré. On aimerait Dakar, Gorée, et un peu
     de nature (Sine-Saloum ou Saint-Louis), avec de bons restaurants locaux.
 constraints:
+  start_date: 2027-02-13
   days: 7
   travelers: 2
   budget_max: 3600

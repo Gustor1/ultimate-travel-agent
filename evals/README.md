@@ -44,3 +44,21 @@ only at the end to check that fixes generalize.
 `tests/test_output_scenarios.py` proves each grid: a minimal synthetic plan passes, and
 each targeted defect fails exactly the check it targets. These checks are text proxies:
 a passing plan can still be a poor plan, and a strong plan can fail on phrasing.
+
+# Recorded plans and non-regression
+
+Plans are produced the way a user produces them: in a Claude Code session of the Claude
+app, a fresh agent receives the prompt printed by
+`python -m evals.ingest_app_run prompt --scenario <id> [--mode mono] [--api-anything]`
+and orchestrates the run. After it finishes:
+
+```bash
+python -m evals.ingest_app_run ingest --session-dir <~/.claude/projects/.../<session>> \
+    --agent-id <id> --scenario <id> --label baseline-multi --mode multi
+python -m evals.score_recorded --publish   # writes evals/scores.json and evals/RESULTS.md
+```
+
+`tests/test_recorded_outputs.py` re-grades every recorded plan with no LLM call and fails
+if any score falls below `evals/scores.json`, or if a recorded file holds a local path or
+a non-government email address. See `evals/RESULTS.md` for the method, the grid
+calibration log and the numbers.

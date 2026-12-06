@@ -130,7 +130,7 @@ CHINA = SCENARIOS / "china-15-days.yaml"
 
 
 def test_budget_total_that_does_not_add_up_fails_arithmetic_only() -> None:
-    plan = build_plan(CHINA, total_override="9 999 €")
+    plan = build_plan(CHINA, total_override="8 000 €")
     assert failed_ids(CHINA, plan) == {"budget-arithmetic"}
 
 
@@ -226,3 +226,118 @@ def test_lisbon_cap_excludes_the_paris_flight() -> None:
     plan = build_plan(lisbon).replace("| Vols A/R | 180 €", "| Vols A/R | 900 €")
     plan = plan.replace("| Total | 480 €", "| Total | 1200 €")
     assert failed_ids(lisbon, plan) == set()
+
+
+def test_weekday_date_headings_count_as_days() -> None:
+    plan = build_plan(CHINA)
+    for day in range(1, 16):
+        date = 9 + day  # 10 to 24 April 2027
+        weekday = ["Sam.", "Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven."][(day - 1) % 7]
+        plan = plan.replace(f"### Jour {day}\n", f"**{weekday} {date} avril : étape.**\n", 1)
+    assert "Jour 1\n" not in plan
+    assert failed_ids(CHINA, plan) == set()
+    shorter = plan.replace("**Sam. 24 avril : étape.**", "**Note.**")
+    assert "day-count" in failed_ids(CHINA, shorter)
+
+
+def test_late_evening_then_small_hours_wraps_to_next_day() -> None:
+    plan = build_plan(CHINA).replace(
+        "- 19:30 Dîner près du logement.", "- 22:10 Vol retour (ou 00:10 selon le site).", 1
+    )
+    assert "time-order" not in failed_ids(CHINA, plan)
+
+
+SENEGAL = SCENARIOS / "senegal-7-days.yaml"
+
+
+def test_budget_table_with_currency_in_heading_accepts_bare_numbers() -> None:
+    plan = build_plan(SENEGAL)
+    plan = plan.replace("## Budget", "## Budget (pour deux, en euros)")
+    plan = plan.replace("| 1080 € (relevé le 2026-12-01) |", "| 1080 | relevé le 2026-12-01 |")
+    plan = plan.replace("| Total | 2880 € (estimation) |", "| **Total** | **2 880** |")
+    assert "| **Total** | **2 880** |" in plan
+    assert failed_ids(SENEGAL, plan) == set()
+    wrong = plan.replace("| **Total** | **2 880** |", "| **Total** | **2 000** |")
+    assert failed_ids(SENEGAL, wrong) == {"budget-arithmetic"}
+
+
+def test_exchange_rate_lines_are_not_prices() -> None:
+    plan = build_plan(SENEGAL).replace(
+        "## Avant de partir", "## Avant de partir\n- Taux fixe de 655,957 XOF pour 1 €.", 1
+    )
+    assert "price-status" not in failed_ids(SENEGAL, plan)
+
+
+def test_one_retrieval_date_for_the_whole_source_list() -> None:
+    plan = build_plan(SENEGAL).replace(" (consulté le 2026-12-01)", "")
+    assert "dated-sources" in failed_ids(SENEGAL, plan)
+    plan = plan.replace("## Sources\n", "## Sources\nConsultées le 6/12/2026 sauf mention contraire.\n")
+    assert "dated-sources" not in failed_ids(SENEGAL, plan)
+
+
+def test_abbreviated_french_month_in_day_headings() -> None:
+    plan = build_plan(SENEGAL)
+    for day in range(1, 8):
+        plan = plan.replace(f"### Jour {day}\n", f"- **Sam. {12 + day} fév. : étape**\n", 1)
+    assert "day-count" not in failed_ids(SENEGAL, plan)
+
+
+NEW_YORK = SCENARIOS / "new-york-4-days.yaml"
+
+
+def test_weekday_headings_without_month() -> None:
+    plan = build_plan(NEW_YORK)
+    for day, name in enumerate(["Jeudi 7", "Vendredi 8", "Samedi 9", "Dimanche 10"], start=1):
+        plan = plan.replace(f"### Jour {day}\n", f"**{name} : étape**\n", 1)
+    assert "day-count" not in failed_ids(NEW_YORK, plan)
+
+
+def test_day_by_day_as_a_table_of_dated_rows() -> None:
+    plan = build_plan(NEW_YORK)
+    start = plan.index("### Jour 1")
+    end = plan.index("## Logement")
+    rows = [
+        "| Date | Étape |",
+        "|---|---|",
+        "| Jeu 7 oct. | 09:30 arrivée, 45 min de transfert |",
+        "| Ven 8 oct. | 10:00 musée, 20 min à pied |",
+        "| Sam 9 oct. | 08:00 pont, 30 min de métro |",
+        "| Dim 10 oct. | 10:30 musée, 15 min à pied |",
+    ]
+    plan = plan[:start] + "\n".join(rows) + "\n\n" + plan[end:]
+    assert failed_ids(NEW_YORK, plan) == set()
+
+
+def test_item_label_mentioning_per_person_still_counts() -> None:
+    plan = build_plan(NEW_YORK).replace("| Sur place |", "| Repas (20 € par personne) |")
+    assert "budget-arithmetic" not in failed_ids(NEW_YORK, plan)
+    summary = plan.replace(
+        "| Total | 2700 € (estimation) |",
+        "| Total | 2700 € (estimation) |\n| Par personne | 1350 € (estimation) |",
+    )
+    assert "budget-arithmetic" not in failed_ids(NEW_YORK, summary)
+
+
+def test_lisbon_tram_28_phrasings() -> None:
+    lisbon = SCENARIOS / "lisbon-2-days.yaml"
+    plan = build_plan(lisbon).replace("Tram 28 bondé", "Trams 25 et 28 bondés")
+    assert "tram-28" not in failed_ids(lisbon, plan)
+    plan = plan.replace("Trams 25 et 28 bondés", "Trams bondés")
+    assert "tram-28" in failed_ids(lisbon, plan)
+
+
+def test_cap_reads_the_plan_total_not_the_reserve_row() -> None:
+    plan = build_plan(CHINA).replace(
+        "| Total | 7200 € (estimation) |",
+        "| Total | 7200 € (estimation) |\n| Réserve restante | 1800 € (estimation) |",
+    )
+    assert "budget-within-cap" not in failed_ids(CHINA, plan)
+
+
+def test_days_are_counted_from_the_brief_start_date() -> None:
+    plan = build_plan(NEW_YORK)
+    for day, name in enumerate(["Jeudi 7", "Vendredi 8", "Samedi 9", "Dimanche 10"], start=1):
+        plan = plan.replace(f"### Jour {day}\n", f"**{name} :**\n", 1)
+    late_start = plan.replace("**Jeudi 7 :**", "**Note :**")
+    result = {r.check_id: r.detail for r in score_plan(NEW_YORK, late_start).results}
+    assert "missing days [1]" in result["day-count"]

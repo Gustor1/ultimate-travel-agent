@@ -11,6 +11,7 @@ brief:
     nationalité française), départ de Paris. Budget : 2 000 € au total, vols compris.
     Premier voyage, rythme équilibré, Tokyo et peut-être Kyoto.
 constraints:
+  start_date: 2027-11-08
   days: 5
   travelers: 1
   budget_max: 2000

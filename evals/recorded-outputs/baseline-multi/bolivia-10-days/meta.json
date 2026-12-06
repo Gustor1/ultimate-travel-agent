@@ -1,0 +1,109 @@
+{
+  "scenario_id": "bolivia-10-days",
+  "label": "baseline-multi",
+  "mode": "multi",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T07:34:54.930Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 28,
+  "web_fetches": 15,
+  "mcp_tools_used": [
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+  ],
+  "duration_s": 307.3,
+  "active_duration_s": 307.3,
+  "estimated_cost_usd_api_list_price": 2.48,
+  "tokens": {
+    "input_tokens": 72,
+    "output_tokens": 58658,
+    "cache_creation_input_tokens": 516338,
+    "cache_read_input_tokens": 3189983,
+    "total": 3765051,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "ae221edb3db7933bd",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "Bolivia 10 days multi-agent run",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 18,
+      "output_tokens": 27258,
+      "cache_creation_input_tokens": 139557,
+      "cache_read_input_tokens": 596274
+    },
+    {
+      "agent": "a120344637eb4d1c1",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Accommodation research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10,
+      "output_tokens": 5805,
+      "cache_creation_input_tokens": 114101,
+      "cache_read_input_tokens": 508008
+    },
+    {
+      "agent": "a3ae7317f8e8633d6",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Safety, entry, altitude research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 7800,
+      "cache_creation_input_tokens": 79576,
+      "cache_read_input_tokens": 748664
+    },
+    {
+      "agent": "a619af60a6dd9adec",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Destination and activities research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 14,
+      "output_tokens": 9870,
+      "cache_creation_input_tokens": 90806,
+      "cache_read_input_tokens": 655265
+    },
+    {
+      "agent": "adcf60460768960a9",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Transport and flights research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 14,
+      "output_tokens": 7925,
+      "cache_creation_input_tokens": 92298,
+      "cache_read_input_tokens": 681772
+    }
+  ],
+  "subagents_launched": 4,
+  "max_depth": 2,
+  "handoffs_exchanged": 4,
+  "tool_calls": {
+    "Agent": 4,
+    "Glob": 2,
+    "Read": 26,
+    "SubagentHandback": 5,
+    "ToolSearch": 4,
+    "WebFetch": 15,
+    "WebSearch": 28,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search": 4,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search": 3
+  },
+  "api_anything_enabled": false,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Lance les sous-agents spécialistes prévus par travel-orchestrator et multi-agent-orchestration, avec des handoffs compacts.\n- N'utilise pas le serveur MCP api-anything : cette source optionnelle est désactivée par défaut dans ce projet.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nBolivie pendant 10 jours, du vendredi 2 au dimanche 11 juillet 2027, entre deux amis adultes de nationalité française, départ de Paris. Budget : 4 400 € au total pour nous deux, vols compris. Rythme aventure : randonnées, salar d'Uyuni, routes de montagne. Attention à l'altitude, on n'y est jamais allés.\n",
+  "prompt_note": null,
+  "personal_data_findings": [
+    "1 phone-like string(s)"
+  ],
+  "git_commit": "67e03c5"
+}

@@ -12,6 +12,7 @@ brief:
     au total pour nous deux, vols compris. Île du Nord et île du Sud, voiture ou van,
     randonnées à la journée, pas plus de 4 h de route par jour en moyenne.
 constraints:
+  start_date: 2027-03-01
   days: 30
   travelers: 2
   budget_max: 12000
