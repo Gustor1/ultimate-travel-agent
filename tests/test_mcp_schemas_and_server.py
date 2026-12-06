@@ -6,10 +6,13 @@ import os
 import sys
 from pathlib import Path
 
-import jsonschema
 import pytest
 
-from ultimate_travel_agent.mcp_tools import list_tools
+# The MCP server is an optional extra (`pip install .[mcp]`); jsonschema only arrives with it.
+pytest.importorskip("mcp", reason="optional MCP extra is not installed")
+jsonschema = pytest.importorskip("jsonschema", reason="installed with the optional MCP extra")
+
+from ultimate_travel_agent.mcp_tools import list_tools  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
