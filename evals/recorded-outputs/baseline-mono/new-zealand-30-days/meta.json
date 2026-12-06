@@ -1,0 +1,57 @@
+{
+  "scenario_id": "new-zealand-30-days",
+  "label": "baseline-mono",
+  "mode": "mono",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T13:18:19.028Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 13,
+  "web_fetches": 2,
+  "mcp_tools_used": [],
+  "duration_s": 235.0,
+  "active_duration_s": 235.0,
+  "estimated_cost_usd_api_list_price": 0.89,
+  "tokens": {
+    "input_tokens": 24,
+    "output_tokens": 30385,
+    "cache_creation_input_tokens": 143659,
+    "cache_read_input_tokens": 928954,
+    "total": 1103022,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "a8ffea56b3c1c584d",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "New Zealand 30 days mono-agent run",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 24,
+      "output_tokens": 30385,
+      "cache_creation_input_tokens": 143659,
+      "cache_read_input_tokens": 928954
+    }
+  ],
+  "subagents_launched": 0,
+  "max_depth": 1,
+  "handoffs_exchanged": 0,
+  "tool_calls": {
+    "Glob": 1,
+    "Read": 10,
+    "SubagentHandback": 1,
+    "ToolSearch": 1,
+    "WebFetch": 2,
+    "WebSearch": 13
+  },
+  "api_anything_enabled": false,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Ne lance aucun sous-agent (pas d'outil Agent). Fais toutes les recherches et la rédaction toi-même, dans cette seule session.\n- N'utilise pas le serveur MCP api-anything : cette source optionnelle est désactivée par défaut dans ce projet.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nRoad trip en Nouvelle-Zélande pendant 30 jours, du lundi 1er au mardi 30 mars 2027, à deux (adultes de nationalité française), départ de Paris. Budget moyen : 12 000 € au total pour nous deux, vols compris. Île du Nord et île du Sud, voiture ou van, randonnées à la journée, pas plus de 4 h de route par jour en moyenne.\n",
+  "prompt_note": null,
+  "personal_data_findings": [],
+  "git_commit": "3c77611"
+}

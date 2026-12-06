@@ -1,4 +1,318 @@
 {
+  "baseline-mono": {
+    "bolivia-10-days": {
+      "passed": 15,
+      "total": 18,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          3,
+          4
+        ],
+        "feasibility": [
+          1,
+          2
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          5,
+          5
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "day-count",
+        "daily-travel-times"
+      ],
+      "mode": "mono",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T13:18:19.056Z",
+      "tokens_total": 1078757,
+      "active_duration_s": 203.4,
+      "estimated_cost_usd": 0.74,
+      "subagents_launched": 0,
+      "handoffs_exchanged": 0,
+      "web_searches": 7,
+      "mcp_tools_used": []
+    },
+    "china-15-days": {
+      "passed": 17,
+      "total": 21,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          0,
+          1
+        ],
+        "brief": [
+          4,
+          4
+        ],
+        "feasibility": [
+          2,
+          3
+        ],
+        "sources": [
+          4,
+          4
+        ],
+        "country": [
+          5,
+          6
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "budget-arithmetic",
+        "daily-travel-times",
+        "entry-visa-or-exemption"
+      ],
+      "mode": "mono",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T13:18:19.007Z",
+      "tokens_total": 2020553,
+      "active_duration_s": 322.5,
+      "estimated_cost_usd": 1.0,
+      "subagents_launched": 0,
+      "handoffs_exchanged": 0,
+      "web_searches": 19,
+      "mcp_tools_used": [
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+      ]
+    },
+    "lisbon-2-days": {
+      "passed": 14,
+      "total": 16,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          0,
+          1
+        ],
+        "brief": [
+          4,
+          4
+        ],
+        "feasibility": [
+          2,
+          2
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          3,
+          3
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "budget-arithmetic"
+      ],
+      "mode": "mono",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T13:21:57.833Z",
+      "tokens_total": 1769724,
+      "active_duration_s": 190.5,
+      "estimated_cost_usd": 0.91,
+      "subagents_launched": 0,
+      "handoffs_exchanged": 0,
+      "web_searches": 16,
+      "mcp_tools_used": [
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+      ]
+    },
+    "new-york-4-days": {
+      "passed": 13,
+      "total": 15,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          3,
+          3
+        ],
+        "feasibility": [
+          2,
+          2
+        ],
+        "sources": [
+          2,
+          3
+        ],
+        "country": [
+          3,
+          3
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "official-sources"
+      ],
+      "mode": "mono",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T13:22:25.297Z",
+      "tokens_total": 887576,
+      "active_duration_s": 130.7,
+      "estimated_cost_usd": 0.56,
+      "subagents_launched": 0,
+      "handoffs_exchanged": 0,
+      "web_searches": 4,
+      "mcp_tools_used": [
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+      ]
+    },
+    "new-zealand-30-days": {
+      "passed": 14,
+      "total": 17,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          3,
+          3
+        ],
+        "feasibility": [
+          2,
+          4
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          3,
+          3
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "daily-travel-times",
+        "driving-times"
+      ],
+      "mode": "mono",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T13:18:19.028Z",
+      "tokens_total": 1103022,
+      "active_duration_s": 235.0,
+      "estimated_cost_usd": 0.89,
+      "subagents_launched": 0,
+      "handoffs_exchanged": 0,
+      "web_searches": 13,
+      "mcp_tools_used": []
+    },
+    "senegal-7-days": {
+      "passed": 13,
+      "total": 16,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          0,
+          1
+        ],
+        "brief": [
+          3,
+          3
+        ],
+        "feasibility": [
+          1,
+          2
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          4,
+          4
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "budget-arithmetic",
+        "daily-travel-times"
+      ],
+      "mode": "mono",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T13:23:54.305Z",
+      "tokens_total": 1095996,
+      "active_duration_s": 201.7,
+      "estimated_cost_usd": 0.68,
+      "subagents_launched": 0,
+      "handoffs_exchanged": 0,
+      "web_searches": 8,
+      "mcp_tools_used": []
+    }
+  },
   "baseline-multi": {
     "bolivia-10-days": {
       "passed": 14,

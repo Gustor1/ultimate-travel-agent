@@ -17,13 +17,36 @@
   difference of one or two checks on a single scenario is within noise.
 - **Tools available to the agent.** The app session exposes the user's connectors. The
   Booking.com connector of claude.ai is allowed (it is part of a normal app session). The
-  optional api-anything MCP server is excluded by the run prompt, except in the China
-  run, which predates that rule: it made 5 api-anything calls and every data call failed
+  optional api-anything MCP server is excluded by the run prompt, except in the
+  multi-agent China run, which predates that rule: it made 5 api-anything calls and every data call failed
   (Google consent redirect, Google Flights internal error), so its plan uses no
   api-anything data.
 - **Interrupted run.** The New Zealand run hit the 5-hour usage limit right after writing
   its plan; it was resumed with one message asking for that plan unchanged (43 s, no tool
   call). Its active time excludes the pause.
+
+## Single agent vs multi-agent: what the comparison says
+
+The mono runs use the same brief, model (Sonnet 5.5), tools and run rules as the multi
+runs, plus one instruction: launch no sub-agent and do everything in one session. All six
+mono runs launched 0 sub-agents. The table generated below gives the numbers.
+
+- **Score: a tie.** 86/103 for the single agent, 85/103 for the orchestration. Per
+  scenario the gaps are one or two checks either way, within the noise of one run each.
+- **Cost: the orchestration is about 3 times dearer.** It used about 3 times the tokens
+  ($15.80 against $4.78 at API list price), mostly cache reads: every sub-agent
+  re-reads the skills and shared references.
+- **Time: the orchestration is not faster.** Its parallel sub-agents do not offset the
+  extra hand-offs (27 min 39 s of wall-clock time over six scenarios, against
+  21 min 23 s).
+- **Where each wins.** The orchestration does better on feasibility (12/15 against
+  10/15: daily travel times) and country checks. The single agent does better on the
+  brief, sources and budget arithmetic. Both fail the same price-labelling check in all
+  six scenarios.
+- **Consequence for this project.** On these briefs the multi-agent layout buys no
+  measurable quality for its cost. The step 5 fixes target the failure causes shared by
+  both layouts, and the multi-agent layout is kept as the default only where the
+  measures after step 5 justify it.
 
 ## Grid calibration (grid v1, frozen on 2026-12-06)
 

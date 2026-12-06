@@ -1,0 +1,65 @@
+{
+  "scenario_id": "new-york-4-days",
+  "label": "baseline-mono",
+  "mode": "mono",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T13:22:25.297Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 4,
+  "web_fetches": 1,
+  "mcp_tools_used": [
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+  ],
+  "duration_s": 130.7,
+  "active_duration_s": 130.7,
+  "estimated_cost_usd_api_list_price": 0.56,
+  "tokens": {
+    "input_tokens": 18,
+    "output_tokens": 14579,
+    "cache_creation_input_tokens": 117669,
+    "cache_read_input_tokens": 755310,
+    "total": 887576,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "a29b2b845f634d571",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "New York 4 days mono-agent run",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 18,
+      "output_tokens": 14579,
+      "cache_creation_input_tokens": 117669,
+      "cache_read_input_tokens": 755310
+    }
+  ],
+  "subagents_launched": 0,
+  "max_depth": 1,
+  "handoffs_exchanged": 0,
+  "tool_calls": {
+    "Bash": 2,
+    "Glob": 1,
+    "Read": 7,
+    "SubagentHandback": 1,
+    "ToolSearch": 1,
+    "WebFetch": 1,
+    "WebSearch": 4,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search": 2,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search": 1
+  },
+  "api_anything_enabled": false,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Ne lance aucun sous-agent (pas d'outil Agent). Fais toutes les recherches et la rédaction toi-même, dans cette seule session.\n- N'utilise pas le serveur MCP api-anything : cette source optionnelle est désactivée par défaut dans ce projet.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nNew York pendant 4 jours, du jeudi 7 au dimanche 10 octobre 2027, entre deux amis adultes de nationalité française, départ de Paris. Budget moyen : 5 000 € au total pour nous deux, vols compris. Rythme soutenu mais réaliste. On aime les quartiers, les musées, les vues sur la ville et la cuisine de rue.\n",
+  "prompt_note": null,
+  "personal_data_findings": [
+    "2 phone-like string(s)"
+  ],
+  "git_commit": "3c77611"
+}

@@ -99,6 +99,70 @@ def _fmt_time(seconds: Any) -> str:
     return f"{minutes} min {secs:02d} s"
 
 
+# (section title, left label, right label): rendered when both runs cover a scenario.
+COMPARISONS = [
+    ("Single agent vs multi-agent orchestration", "baseline-mono", "baseline-multi"),
+]
+
+
+def _sum(rows: list[dict[str, Any]], key: str) -> float:
+    return sum(float(r[key]) for r in rows if isinstance(r.get(key), (int, float)))
+
+
+def render_comparison(view: dict[str, Any], title: str, left: str, right: str) -> list[str]:
+    if left not in view or right not in view:
+        return []
+    shared = sorted(set(view[left]) & set(view[right]))
+    if not shared:
+        return []
+    lines = [
+        f"## {title}",
+        "",
+        f"`{left}` against `{right}`: same briefs, same model, same tools, one run each.",
+        "",
+        f"| Scenario | Score {left} | Score {right} | Tokens {left} | Tokens {right} "
+        f"| Time {left} | Time {right} | Cost {left} | Cost {right} |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for scenario_id in shared:
+        a, b = view[left][scenario_id], view[right][scenario_id]
+        lines.append(
+            f"| {scenario_id} | {_pct(a['passed'], a['total'])} | {_pct(b['passed'], b['total'])} "
+            f"| {_fmt_int(a['tokens_total'])} | {_fmt_int(b['tokens_total'])} "
+            f"| {_fmt_time(a['active_duration_s'])} | {_fmt_time(b['active_duration_s'])} "
+            f"| {_fmt_cost(a['estimated_cost_usd'])} | {_fmt_cost(b['estimated_cost_usd'])} |"
+        )
+    rows_a = [view[left][s] for s in shared]
+    rows_b = [view[right][s] for s in shared]
+    lines.append(
+        f"| **All** | **{_pct(int(_sum(rows_a, 'passed')), int(_sum(rows_a, 'total')))}** "
+        f"| **{_pct(int(_sum(rows_b, 'passed')), int(_sum(rows_b, 'total')))}** "
+        f"| **{_fmt_int(int(_sum(rows_a, 'tokens_total')))}** "
+        f"| **{_fmt_int(int(_sum(rows_b, 'tokens_total')))}** "
+        f"| **{_fmt_time(_sum(rows_a, 'active_duration_s'))}** "
+        f"| **{_fmt_time(_sum(rows_b, 'active_duration_s'))}** "
+        f"| **{_fmt_cost(_sum(rows_a, 'estimated_cost_usd'))}** "
+        f"| **{_fmt_cost(_sum(rows_b, 'estimated_cost_usd'))}** |"
+    )
+    lines.append("")
+    lines += ["Per criterion, all shared scenarios (checks passed / checks):", ""]
+    lines += ["| Criterion | " + left + " | " + right + " |", "|---|---|---|"]
+    for criterion in CRITERIA:
+        totals = []
+        for rows in (rows_a, rows_b):
+            pairs = [r["by_criterion"][criterion] for r in rows if criterion in r["by_criterion"]]
+            totals.append(
+                f"{sum(p[0] for p in pairs)}/{sum(p[1] for p in pairs)}" if pairs else "—"
+            )
+        lines.append(f"| {criterion} | {totals[0]} | {totals[1]} |")
+    lines.append("")
+    return lines
+
+
+def _fmt_cost(value: Any) -> str:
+    return f"${value:.2f}" if isinstance(value, (int, float)) else "—"
+
+
 def render_results(view: dict[str, Any]) -> str:
     lines = [
         "# Evaluation results",
@@ -109,6 +173,8 @@ def render_results(view: dict[str, Any]) -> str:
     ]
     if RESULTS_HEADER.exists():
         lines += [RESULTS_HEADER.read_text(encoding="utf-8").strip(), ""]
+    for title, left, right in COMPARISONS:
+        lines += render_comparison(view, title, left, right)
     for label, scenarios in view.items():
         lines += [f"## Run `{label}`", ""]
         lines += [
