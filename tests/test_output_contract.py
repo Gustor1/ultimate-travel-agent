@@ -19,3 +19,10 @@ def test_every_amount_carries_its_own_status_and_date() -> None:
         assert label in TEMPLATE
     assert "does not date the lines below it" in TEMPLATE
     assert "each amount carries its own label and date" in EVIDENCE
+
+
+def test_every_date_of_the_brief_gets_a_block_with_its_moves() -> None:
+    assert "one block per calendar day of the brief" in TEMPLATE
+    assert "travel days included" in TEMPLATE
+    assert "never skip a date" in TEMPLATE
+    assert "`Trajets :` line" in TEMPLATE
