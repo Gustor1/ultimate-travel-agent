@@ -242,6 +242,10 @@ class ToolDispatcher:
                     data["intent"], data["confirmation"], now=data["now"]
                 )
             return prepare_booking_handoff(data["intent"], now=data["now"])
+        if name == "budget-total":
+            from ultimate_travel_agent.budget_table import BudgetRequest, build_budget_table
+
+            return build_budget_table(cast(BudgetRequest, request))
         if name == "trip-mode":
             from ultimate_travel_agent.trip_mode import TripModeRequest, build_trip_companion
 

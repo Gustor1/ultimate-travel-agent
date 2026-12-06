@@ -14,6 +14,7 @@ from ultimate_travel_agent.adaptive import (
     AdaptiveDayRequest,
 )
 from ultimate_travel_agent.booking import BookingConfirmation, BookingHandoff, BookingIntent
+from ultimate_travel_agent.budget_table import BudgetRequest, BudgetSummary
 from ultimate_travel_agent.connectors import (
     ConnectorConfig,
     ConnectorNormalizationSpec,
@@ -354,6 +355,7 @@ INPUT_MODELS: dict[str, type[BaseModel]] = {
     "group-decide": GroupDecideInput,
     "neighborhood-score": NeighborhoodScoreInput,
     "booking-handoff": BookingHandoffInput,
+    "budget-total": BudgetRequest,
     "trip-mode": TripModeRequest,
     "notify-webhook": NotifyWebhookInput,
 }
@@ -387,6 +389,7 @@ OUTPUT_MODELS: dict[str, type[BaseModel]] = {
     "group-decide": GroupDecision,
     "neighborhood-score": NeighborhoodAssessment,
     "booking-handoff": BookingHandoff,
+    "budget-total": BudgetSummary,
     "trip-mode": TripCompanionState,
     "notify-webhook": NotificationReceipt,
 }

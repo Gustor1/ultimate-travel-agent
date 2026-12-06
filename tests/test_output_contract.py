@@ -26,3 +26,12 @@ def test_every_date_of_the_brief_gets_a_block_with_its_moves() -> None:
     assert "travel days included" in TEMPLATE
     assert "never skip a date" in TEMPLATE
     assert "`Trajets :` line" in TEMPLATE
+
+
+def test_budget_totals_come_from_the_deterministic_command() -> None:
+    assert "ultimate-travel-agent budget-total" in TEMPLATE
+    assert "never add up a total yourself" in TEMPLATE
+    tools = (ROOT / ".agents" / "shared" / "deterministic-tools.md").read_text(encoding="utf-8")
+    assert "`budget-total`" in tools
+    skill = ROOT / ".agents" / "skills" / "budget-and-booking-checker" / "SKILL.md"
+    assert "budget-total" in skill.read_text(encoding="utf-8")

@@ -384,6 +384,21 @@ TOOLS: list[Tool] = [
         ),
     ),
     Tool(
+        name="budget-total",
+        description=(
+            "Add budget rows (single amounts or low-high ranges), the reserve and the cap "
+            "check, and render the plan's budget table."
+        ),
+        inputSchema=_input("budget-total"),
+        outputSchema=_output("budget-total"),
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+    ),
+    Tool(
         name="trip-mode",
         description="Compute the current trip state from an explicit timestamp.",
         inputSchema=_input("trip-mode"),

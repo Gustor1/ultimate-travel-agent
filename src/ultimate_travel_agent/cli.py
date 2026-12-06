@@ -563,6 +563,41 @@ def booking_handoff_cmd(args: argparse.Namespace) -> None:
         raise SystemExit(1)
 
 
+def budget_total_cmd(args: argparse.Namespace) -> None:
+    """Add budget rows, reserve and cap check; print the plan's budget table."""
+    from decimal import Decimal
+
+    from ultimate_travel_agent.budget_table import (
+        BudgetRequest,
+        build_budget_table,
+        parse_line_spec,
+    )
+
+    try:
+        if args.input:
+            request = BudgetRequest.model_validate(_load_mapping(Path(args.input).resolve()))
+        else:
+            if not args.line or not args.currency:
+                raise ValueError("give an input file, or --currency and at least one --line")
+            request = BudgetRequest(
+                currency=args.currency,
+                lines=[parse_line_spec(spec) for spec in args.line],
+                reserve_percent=Decimal(str(args.reserve_percent)),
+                cap=Decimal(str(args.cap)) if args.cap is not None else None,
+                lang=args.lang,
+            )
+    except ValueError as exc:
+        print(f"budget-total: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+    result = build_budget_table(request)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # accented labels on Windows consoles
+    if args.json:
+        print(result.model_dump_json(indent=2))
+    else:
+        print(result.markdown, end="")
+
+
 def trip_mode_cmd(args: argparse.Namespace) -> None:
     """Show current item, next action, and offline readiness."""
     from ultimate_travel_agent.trip_mode import TripModeRequest, build_trip_companion
@@ -770,6 +805,24 @@ def main() -> None:
     )
     total_cost_parser.add_argument("input", help="Cost comparison JSON/YAML payload")
 
+    budget_total_parser = subparsers.add_parser(
+        "budget-total",
+        help="Add budget rows, reserve and cap check; print the plan's budget table",
+    )
+    budget_total_parser.add_argument(
+        "input", nargs="?", help="Optional JSON/YAML payload instead of --line options"
+    )
+    budget_total_parser.add_argument(
+        "--line",
+        action="append",
+        help="'label|amount or low-high|status', e.g. 'Vols|1800-2400|relevé le 06/12/2026'",
+    )
+    budget_total_parser.add_argument("--currency", help="Currency code, e.g. EUR")
+    budget_total_parser.add_argument("--reserve-percent", type=float, default=0.0)
+    budget_total_parser.add_argument("--cap", type=float, help="The user's budget cap")
+    budget_total_parser.add_argument("--lang", choices=["fr", "en"], default="fr")
+    budget_total_parser.add_argument("--json", action="store_true", help="Print JSON")
+
     price_watch_parser = subparsers.add_parser(
         "price-watch", help="Assess a sourced flight or hotel price history"
     )
@@ -888,6 +941,8 @@ def main() -> None:
         neighborhood_score_cmd(args)
     elif args.command == "booking-handoff":
         booking_handoff_cmd(args)
+    elif args.command == "budget-total":
+        budget_total_cmd(args)
     elif args.command == "trip-mode":
         trip_mode_cmd(args)
     elif args.command == "route-optimize":

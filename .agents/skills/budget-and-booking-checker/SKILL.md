@@ -17,7 +17,7 @@ Load atomic cost/claim IDs, party allocation, budget caps, risk tolerance, dated
 - Classify costs as committed, refundable, non-refundable, optional, or contingent. Keep emergency money separate from spendable budget.
 - Produce low/likely/high scenarios while preserving correlated risks such as airfare and lodging moving together. State assumptions; avoid false precision.
 - Derive reserve from volatility, refundability, destination risk, and evidence gaps. Use 10–15% only as a documented default when no better policy exists.
-- Run `compare-total-cost` for door-to-door alternatives and `revalidation-plan` for expiry tasks. Use `price-watch` only from timestamped observations; never predict a fare from repetition.
+- Run `budget-total` for the plan's budget table and cap check, `compare-total-cost` for door-to-door alternatives and `revalidation-plan` for expiry tasks. Use `price-watch` only from timestamped observations; never predict a fare from repetition.
 - Identify the smallest evidence-backed adjustments needed to meet caps without silently deleting required items.
 - A `booking-handoff` needs an item-specific HTTPS URL, unchanged total/currency, quote timestamp/expiry, source IDs, cancellation summary, and explicit user confirmation. The user performs checkout.
 

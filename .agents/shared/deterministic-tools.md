@@ -15,6 +15,7 @@ Prefer packaged commands over model-generated arithmetic or ad hoc scripts. Use 
 | Score hotel-to-anchor mobility | `hotel-mobility` |
 | Score neighborhood evidence | `neighborhood-score` |
 | Compare true door-to-door costs | `compare-total-cost` |
+| Add the plan's budget table, reserve and cap check (inline `--line`, no file) | `budget-total` |
 | Build revalidation tasks | `revalidation-plan` |
 | Assess a price watch | `price-watch` |
 | Build disruption recovery | `disruption-plan` |

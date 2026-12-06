@@ -27,7 +27,7 @@ def test_annotations_are_inline_static_boolean_literals() -> None:
         and isinstance(node.func, ast.Name)
         and node.func.id == "Tool"
     ]
-    assert len(tool_calls) == 30
+    assert len(tool_calls) == 31
     expected = {
         "readOnlyHint",
         "destructiveHint",
@@ -134,7 +134,7 @@ def test_stdio_server_initializes_lists_and_calls_tools(tmp_path: Path) -> None:
                 initialized = await session.initialize()
                 assert initialized.serverInfo.name == "ultimate-travel-agent"
                 listed = await session.list_tools()
-                assert len(listed.tools) == 30
+                assert len(listed.tools) == 31
                 result = await session.call_tool(
                     "normalize-source-url",
                     {"url": "https://example.com/a?utm_source=x&b=2&a=1"},
