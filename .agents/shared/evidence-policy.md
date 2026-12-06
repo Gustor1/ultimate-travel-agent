@@ -29,7 +29,7 @@ Use a shorter window when the publisher or event indicates faster change. An ina
 
 ## Observed versus verified
 
-A value is `verified` only when read on the responsible primary page itself. A search-engine snippet or summary, a comparison engine, or a booking connector result is `observed` (user-facing label: `relevé le <date>`), even when the snippet quotes an official domain. Observed values may support planning and budgets but never `booking_ready`. Upgrade to `verified` only after opening the primary page, and record which tool supplied the value.
+A value is `verified` only when read on the responsible primary page itself. A search-engine snippet or summary, a comparison engine, or a booking connector result is `observed` (user-facing label: `relevé le <date>`), even when the snippet quotes an official domain. Observed values may support planning and budgets but never `booking_ready`. Upgrade to `verified` only after opening the primary page, and record which tool supplied the value. In the user-facing plan, each amount carries its own label and date on its own line (see the rules of `trip-output-template.md`); a specialist's handoff keeps the retrieval date with every value so the synthesis can.
 
 ## Evidence sufficiency
 

@@ -17,5 +17,6 @@ Use this structure for the final answer in `quick` and `standard` modes, and as 
 ## Rules
 
 - Never turn an estimate into a fact: price, hours, and availability carry their status inline.
+- **Every amount, in every section, carries its status on its own line**: `(vérifié le JJ/MM/AAAA)`, `(relevé le JJ/MM/AAAA)`, `(estimation)`, or `(non coté)`. A date stated once above a list or table does not date the lines below it; repeat it. A threshold you derive ("tenable si le vol reste sous 1 100 €") is an `estimation`. Restate the user's budget only next to the labeled estimate it is compared to, never as a bare amount.
 - Put a map link for every address-bearing item when the host can produce one, so the plan stays usable offline once saved.
 - Keep it scannable: short lines, tables for comparisons, no repeated research prose.
