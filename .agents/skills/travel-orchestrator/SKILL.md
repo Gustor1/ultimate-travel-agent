@@ -19,7 +19,7 @@ Coordinate a privacy-minimal brief, depth mode, runtime capabilities, specialist
 4. Gate date-sensitive lodging and visit logistics on candidate dates. Run local discovery and activity refinement for selected areas; reuse sources.
 5. Verify only critical/stale/missing/conflicting claims, then calculate budget, construct itinerary, and perform quality control.
 6. In `exhaustive` mode require `compact-handoff/v2`, reject embedded payloads, resume only pending, expired, or invalidated cells, and run `validate-run` (plus `validate-dossier` for JSON/YAML). Report failed or unavailable checks.
-7. Render the final plan with `../../shared/trip-output-template.md`: lead with feasible experiences, blockers, the dated booking calendar, and decisions for the user. Distinguish planning readiness from booking readiness; critical blockers prevent `prêt à réserver`.
+7. Render the final plan with `../../shared/trip-output-template.md`: lead with feasible experiences, blockers, the dated booking calendar, and decisions for the user. Distinguish planning readiness from booking readiness; critical blockers prevent `prêt à réserver`. Keep each source's retrieval date from the handoffs.
 
 ## Fallback
 

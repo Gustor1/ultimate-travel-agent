@@ -35,3 +35,10 @@ def test_budget_totals_come_from_the_deterministic_command() -> None:
     assert "`budget-total`" in tools
     skill = ROOT / ".agents" / "skills" / "budget-and-booking-checker" / "SKILL.md"
     assert "budget-total" in skill.read_text(encoding="utf-8")
+
+
+def test_every_source_line_keeps_its_retrieval_date_through_synthesis() -> None:
+    assert "(consulté le JJ/MM/AAAA)" in TEMPLATE
+    assert "Every line carries its own date" in TEMPLATE
+    orchestrator = ROOT / ".agents" / "skills" / "travel-orchestrator" / "SKILL.md"
+    assert "retrieval date from the handoffs" in orchestrator.read_text(encoding="utf-8")
