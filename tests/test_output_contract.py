@@ -62,3 +62,14 @@ def test_standard_plans_run_in_one_session() -> None:
     assert "Only `exhaustive` dispatches specialists as sub-agents" in depth
     orchestrator = ROOT / ".agents" / "skills" / "travel-orchestrator" / "SKILL.md"
     assert "launch sub-agents only in `exhaustive`" in orchestrator.read_text(encoding="utf-8")
+
+
+def test_deferred_connectors_are_searched_before_web_fallback() -> None:
+    depth = (ROOT / ".agents" / "shared" / "planning-depth.md").read_text(encoding="utf-8")
+    assert "Connector tools are often deferred" in depth
+    assert "must say which sources were tried" in depth
+
+
+def test_local_practicalities_are_covered() -> None:
+    assert "official page for fares and passes" in TEMPLATE
+    assert "tipping and sales-tax customs" in TEMPLATE

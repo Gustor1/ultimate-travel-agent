@@ -28,7 +28,7 @@ In `quick` and `standard`, report readiness in plain words (`idées`, `plan à v
 
 Use the best tool the host actually exposes, in this order, and record which one supplied each critical fact:
 
-1. Connected first-party or MCP connectors that cover the need (for example lodging or attraction search, calendars, maps).
+1. Connected first-party or MCP connectors that cover the need (for example lodging or attraction search, calendars, maps). Connector tools are often deferred: before falling back to web pages, search the host's tool list (for example `ToolSearch` with `accommodation`, `hotel`, `flight`, `attraction`) and load the ones that match. A plan that names no property or fare must say which sources were tried.
 2. Official operator, venue, and government pages read directly.
 3. Web search for discovery, then the responsible page for verification.
 4. A browser for JavaScript-heavy pages when available.
