@@ -101,3 +101,36 @@ every amount, which settles those lines without loosening the check.
 
 Effect (checks passed, all six working scenarios): single agent 86 → 88/103, multi-agent
 85 → 85/103.
+
+## Step 5 results (partial run, 2026-12-07)
+
+The four fixes (commits a678993, c638fc6, 05c7025, ba82e69) were measured on **5 of the
+6 working scenarios, multi-agent layout only**. The Senegal multi run, the six
+single-agent runs and the two held-out controls were stopped to save the subscription
+quota: there is no held-out evidence yet, and the before/after table below covers the
+five shared scenarios. China, Bolivia and New Zealand hit the usage limit mid-run and
+were resumed with one message (their active time excludes the pause).
+
+- **Total: flat.** 70/87 before, 71/87 after (grid v2). One run per scenario, so this is
+  within noise.
+- **Budget: fixed.** 1/5 → 5/5. Every plan built its table with `budget-total`, so the
+  totals add up, and each plan now says when its high end goes over the cap (Bolivia,
+  China, New Zealand) instead of hiding it.
+- **Sources: fixed.** 14/16 → 16/16: every source line keeps its retrieval date.
+- **Prices: better, not solved.** The check is all-or-nothing per plan and still fails
+  5/5, but the share of amount lines without a status or date fell from 97/184 (53 %)
+  to 44/172 (26 %). What remains is mostly the summary line restating the cap overrun
+  and prices quoted in prose.
+- **Feasibility: worse, partly a template/grid mismatch.** 10/13 → 8/13. The new
+  template lets a flight day say `Trajets : en vol`, which grid v2 does not accept as a
+  travel time (New Zealand days 1–2, Bolivia day 10). Two time-order failures read
+  opening hours or a sunset time as a step back in the day. The grid was left frozen
+  during the measure; the mismatch is reported, not patched.
+- **Country: 20/20 → 18/20.** China lost the nationality wording on entry and the
+  station security check; no fix targeted these, so this is run-to-run variance.
+- **Cost: about 40 % higher** ($13.71 → $19.12, tokens 21.0M → 34.5M), driven by the
+  three long runs that launched 8 to 10 sub-agents and were resumed after the limit.
+  Lisbon and New York cost about the same as before.
+
+Not done, and left as follow-ups: the after-fix single-agent runs, the Senegal multi run,
+and the held-out controls before/after (a worktree at cfe2c73 gives the pre-fix skills).

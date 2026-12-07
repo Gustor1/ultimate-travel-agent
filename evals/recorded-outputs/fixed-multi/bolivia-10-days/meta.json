@@ -1,0 +1,154 @@
+{
+  "scenario_id": "bolivia-10-days",
+  "label": "fixed-multi",
+  "mode": "multi",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T16:52:40.249Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 42,
+  "web_fetches": 31,
+  "mcp_tools_used": [
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+  ],
+  "duration_s": 5542.0,
+  "active_duration_s": 432.8,
+  "estimated_cost_usd_api_list_price": 4.35,
+  "tokens": {
+    "input_tokens": 118,
+    "output_tokens": 93492,
+    "cache_creation_input_tokens": 994782,
+    "cache_read_input_tokens": 5121751,
+    "total": 6210143,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "a37b78207fb14879f",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "Bolivia 10 days multi run (after fixes)",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 26,
+      "output_tokens": 39700,
+      "cache_creation_input_tokens": 260721,
+      "cache_read_input_tokens": 914166
+    },
+    {
+      "agent": "a041220d8c1f21c82",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Accommodation research Bolivia",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "output_tokens": 1305,
+      "cache_creation_input_tokens": 75309,
+      "cache_read_input_tokens": 124321
+    },
+    {
+      "agent": "a1c1971ecc9a3574c",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Activities and destination research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 20,
+      "output_tokens": 9640,
+      "cache_creation_input_tokens": 103901,
+      "cache_read_input_tokens": 966575
+    },
+    {
+      "agent": "a29357ffa2d729860",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Safety, entry, altitude research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 20,
+      "output_tokens": 10563,
+      "cache_creation_input_tokens": 80868,
+      "cache_read_input_tokens": 861311
+    },
+    {
+      "agent": "a53032ba87783c626",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Safety, entry, altitude research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 6,
+      "output_tokens": 4508,
+      "cache_creation_input_tokens": 64555,
+      "cache_read_input_tokens": 224100
+    },
+    {
+      "agent": "a5d75dc783960c6cf",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Accommodation research Bolivia",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 14968,
+      "cache_creation_input_tokens": 188388,
+      "cache_read_input_tokens": 997402
+    },
+    {
+      "agent": "a7962b8021ac203f5",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Flights and transport research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 6,
+      "output_tokens": 1217,
+      "cache_creation_input_tokens": 69293,
+      "cache_read_input_tokens": 229018
+    },
+    {
+      "agent": "aae752ab3ddb35674",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Flights and transport research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 10210,
+      "cache_creation_input_tokens": 84096,
+      "cache_read_input_tokens": 679925
+    },
+    {
+      "agent": "ac37fb58616faaab6",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Activities and destination research",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4,
+      "output_tokens": 1381,
+      "cache_creation_input_tokens": 67651,
+      "cache_read_input_tokens": 124933
+    }
+  ],
+  "subagents_launched": 8,
+  "max_depth": 2,
+  "handoffs_exchanged": 5,
+  "tool_calls": {
+    "Agent": 8,
+    "Bash": 5,
+    "Grep": 2,
+    "Read": 36,
+    "SubagentHandback": 6,
+    "ToolSearch": 8,
+    "WebFetch": 31,
+    "WebSearch": 42,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search": 15,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search": 9
+  },
+  "api_anything_enabled": false,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Lance les sous-agents spécialistes prévus par travel-orchestrator et multi-agent-orchestration, avec des handoffs compacts.\n- N'utilise pas le serveur MCP api-anything : cette source optionnelle est désactivée par défaut dans ce projet.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nBolivie pendant 10 jours, du vendredi 2 au dimanche 11 juillet 2027, entre deux amis adultes de nationalité française, départ de Paris. Budget : 4 400 € au total pour nous deux, vols compris. Rythme aventure : randonnées, salar d'Uyuni, routes de montagne. Attention à l'altitude, on n'y est jamais allés.\n",
+  "prompt_note": "Hit the 5-hour usage limit mid-run; resumed with one message asking it to continue where it stopped under the same rules. Active time excludes the pause.",
+  "personal_data_findings": [
+    "2 phone-like string(s)"
+  ],
+  "git_commit": "ba82e69"
+}

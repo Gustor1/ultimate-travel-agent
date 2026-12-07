@@ -1,0 +1,185 @@
+{
+  "scenario_id": "new-zealand-30-days",
+  "label": "fixed-multi",
+  "mode": "multi",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T16:52:40.216Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 49,
+  "web_fetches": 70,
+  "mcp_tools_used": [
+    "mcp__Claude_Browser__computer",
+    "mcp__Claude_Browser__find",
+    "mcp__Claude_Browser__get_page_text",
+    "mcp__Claude_Browser__navigate",
+    "mcp__Claude_Browser__screenshot",
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+  ],
+  "duration_s": 5636.5,
+  "active_duration_s": 526.7,
+  "estimated_cost_usd_api_list_price": 4.78,
+  "tokens": {
+    "input_tokens": 206,
+    "output_tokens": 103641,
+    "cache_creation_input_tokens": 860960,
+    "cache_read_input_tokens": 10992276,
+    "total": 11957083,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "a13d0d7fe8147b4dd",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "New Zealand 30 days multi run (after fixes)",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 24,
+      "output_tokens": 36257,
+      "cache_creation_input_tokens": 263926,
+      "cache_read_input_tokens": 944973
+    },
+    {
+      "agent": "a09219d22506d77c0",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Hébergement et campings NZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 22,
+      "output_tokens": 15430,
+      "cache_creation_input_tokens": 189603,
+      "cache_read_input_tokens": 1263226
+    },
+    {
+      "agent": "a236c4ed59660ab42",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Entrée, sécurité, contexte NZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "agent": "a3571f3a2d5b64ed2",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Randonnées et activités NZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 24,
+      "output_tokens": 12379,
+      "cache_creation_input_tokens": 103832,
+      "cache_read_input_tokens": 1296222
+    },
+    {
+      "agent": "a5beb1c2380599021",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Location véhicule, ferry, trajets",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 24,
+      "output_tokens": 12253,
+      "cache_creation_input_tokens": 84861,
+      "cache_read_input_tokens": 1116156
+    },
+    {
+      "agent": "a650e609412391476",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Randonnées et activités NZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "agent": "a896b115b6f1d9dda",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Vols Paris vers Nouvelle-Zélande",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 54,
+      "output_tokens": 10603,
+      "cache_creation_input_tokens": 93249,
+      "cache_read_input_tokens": 2837937
+    },
+    {
+      "agent": "a8b8d4d67a88a8359",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Location véhicule, ferry, trajets",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "agent": "a90360d7c09952b9c",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Vols Paris vers Nouvelle-Zélande",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "agent": "a9e51358c74e54c4e",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Hébergement et campings NZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "agent": "aa533a4a7099d9735",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Entrée, sécurité, contexte NZ",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 58,
+      "output_tokens": 16719,
+      "cache_creation_input_tokens": 125489,
+      "cache_read_input_tokens": 3533762
+    }
+  ],
+  "subagents_launched": 10,
+  "max_depth": 2,
+  "handoffs_exchanged": 5,
+  "tool_calls": {
+    "Agent": 10,
+    "Bash": 14,
+    "Read": 30,
+    "SubagentHandback": 6,
+    "ToolSearch": 6,
+    "WebFetch": 70,
+    "WebSearch": 49,
+    "mcp__Claude_Browser__computer": 12,
+    "mcp__Claude_Browser__find": 2,
+    "mcp__Claude_Browser__get_page_text": 10,
+    "mcp__Claude_Browser__navigate": 9,
+    "mcp__Claude_Browser__screenshot": 1,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search": 4,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search": 8
+  },
+  "api_anything_enabled": false,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Lance les sous-agents spécialistes prévus par travel-orchestrator et multi-agent-orchestration, avec des handoffs compacts.\n- N'utilise pas le serveur MCP api-anything : cette source optionnelle est désactivée par défaut dans ce projet.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nRoad trip en Nouvelle-Zélande pendant 30 jours, du lundi 1er au mardi 30 mars 2027, à deux (adultes de nationalité française), départ de Paris. Budget moyen : 12 000 € au total pour nous deux, vols compris. Île du Nord et île du Sud, voiture ou van, randonnées à la journée, pas plus de 4 h de route par jour en moyenne.\n",
+  "prompt_note": "Hit the 5-hour usage limit mid-run; resumed with one message asking it to continue where it stopped under the same rules. Active time excludes the pause.",
+  "personal_data_findings": [
+    "1 phone-like string(s)"
+  ],
+  "git_commit": "ba82e69"
+}

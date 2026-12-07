@@ -1,6 +1,7 @@
 {
   "baseline-mono": {
     "bolivia-10-days": {
+      "role": "working",
       "passed": 16,
       "total": 18,
       "by_criterion": {
@@ -51,6 +52,7 @@
       "mcp_tools_used": []
     },
     "china-15-days": {
+      "role": "working",
       "passed": 17,
       "total": 21,
       "by_criterion": {
@@ -105,6 +107,7 @@
       ]
     },
     "lisbon-2-days": {
+      "role": "working",
       "passed": 14,
       "total": 16,
       "by_criterion": {
@@ -157,6 +160,7 @@
       ]
     },
     "new-york-4-days": {
+      "role": "working",
       "passed": 13,
       "total": 15,
       "by_criterion": {
@@ -210,6 +214,7 @@
       ]
     },
     "new-zealand-30-days": {
+      "role": "working",
       "passed": 14,
       "total": 17,
       "by_criterion": {
@@ -261,6 +266,7 @@
       "mcp_tools_used": []
     },
     "senegal-7-days": {
+      "role": "working",
       "passed": 14,
       "total": 16,
       "by_criterion": {
@@ -313,6 +319,7 @@
   },
   "baseline-multi": {
     "bolivia-10-days": {
+      "role": "working",
       "passed": 14,
       "total": 18,
       "by_criterion": {
@@ -368,6 +375,7 @@
       ]
     },
     "china-15-days": {
+      "role": "working",
       "passed": 18,
       "total": 21,
       "by_criterion": {
@@ -424,6 +432,7 @@
       ]
     },
     "lisbon-2-days": {
+      "role": "working",
       "passed": 13,
       "total": 16,
       "by_criterion": {
@@ -478,6 +487,7 @@
       ]
     },
     "new-york-4-days": {
+      "role": "working",
       "passed": 13,
       "total": 15,
       "by_criterion": {
@@ -532,6 +542,7 @@
       ]
     },
     "new-zealand-30-days": {
+      "role": "working",
       "passed": 12,
       "total": 17,
       "by_criterion": {
@@ -585,6 +596,7 @@
       "mcp_tools_used": []
     },
     "senegal-7-days": {
+      "role": "working",
       "passed": 15,
       "total": 16,
       "by_criterion": {
@@ -632,6 +644,290 @@
       "handoffs_exchanged": 5,
       "web_searches": 20,
       "mcp_tools_used": [
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+      ]
+    }
+  },
+  "fixed-multi": {
+    "bolivia-10-days": {
+      "role": "working",
+      "passed": 14,
+      "total": 18,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          2,
+          4
+        ],
+        "feasibility": [
+          1,
+          2
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          5,
+          5
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "daily-travel-times",
+        "budget-within-cap",
+        "adventure-pace"
+      ],
+      "mode": "multi",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T16:52:40.249Z",
+      "tokens_total": 6210143,
+      "active_duration_s": 432.8,
+      "estimated_cost_usd": 4.35,
+      "subagents_launched": 8,
+      "handoffs_exchanged": 5,
+      "web_searches": 42,
+      "mcp_tools_used": [
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+      ]
+    },
+    "china-15-days": {
+      "role": "working",
+      "passed": 16,
+      "total": 21,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          3,
+          4
+        ],
+        "feasibility": [
+          2,
+          3
+        ],
+        "sources": [
+          4,
+          4
+        ],
+        "country": [
+          4,
+          6
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "daily-travel-times",
+        "budget-within-cap",
+        "entry-visa-or-exemption",
+        "trains-booking"
+      ],
+      "mode": "multi",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T16:52:40.189Z",
+      "tokens_total": 7125274,
+      "active_duration_s": 375.3,
+      "estimated_cost_usd": 5.4,
+      "subagents_launched": 8,
+      "handoffs_exchanged": 5,
+      "web_searches": 60,
+      "mcp_tools_used": [
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search",
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search_headless"
+      ]
+    },
+    "lisbon-2-days": {
+      "role": "working",
+      "passed": 14,
+      "total": 16,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          4,
+          4
+        ],
+        "feasibility": [
+          1,
+          2
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          3,
+          3
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "time-order"
+      ],
+      "mode": "multi",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T18:24:33.111Z",
+      "tokens_total": 5313935,
+      "active_duration_s": 215.7,
+      "estimated_cost_usd": 2.46,
+      "subagents_launched": 4,
+      "handoffs_exchanged": 4,
+      "web_searches": 27,
+      "mcp_tools_used": [
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+      ]
+    },
+    "new-york-4-days": {
+      "role": "working",
+      "passed": 14,
+      "total": 15,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          3,
+          3
+        ],
+        "feasibility": [
+          2,
+          2
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          3,
+          3
+        ]
+      },
+      "failed_checks": [
+        "price-status"
+      ],
+      "mode": "multi",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T18:25:18.834Z",
+      "tokens_total": 3911244,
+      "active_duration_s": 200.1,
+      "estimated_cost_usd": 2.13,
+      "subagents_launched": 4,
+      "handoffs_exchanged": 4,
+      "web_searches": 21,
+      "mcp_tools_used": [
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search_headless"
+      ]
+    },
+    "new-zealand-30-days": {
+      "role": "working",
+      "passed": 13,
+      "total": 17,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          2,
+          3
+        ],
+        "feasibility": [
+          2,
+          4
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          3,
+          3
+        ]
+      },
+      "failed_checks": [
+        "price-status",
+        "time-order",
+        "daily-travel-times",
+        "budget-within-cap"
+      ],
+      "mode": "multi",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-06T16:52:40.216Z",
+      "tokens_total": 11957083,
+      "active_duration_s": 526.7,
+      "estimated_cost_usd": 4.78,
+      "subagents_launched": 10,
+      "handoffs_exchanged": 5,
+      "web_searches": 49,
+      "mcp_tools_used": [
+        "mcp__Claude_Browser__computer",
+        "mcp__Claude_Browser__find",
+        "mcp__Claude_Browser__get_page_text",
+        "mcp__Claude_Browser__navigate",
+        "mcp__Claude_Browser__screenshot",
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
         "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
       ]
     }

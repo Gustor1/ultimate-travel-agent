@@ -1,0 +1,156 @@
+{
+  "scenario_id": "china-15-days",
+  "label": "fixed-multi",
+  "mode": "multi",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T16:52:40.189Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 60,
+  "web_fetches": 36,
+  "mcp_tools_used": [
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search",
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search_headless"
+  ],
+  "duration_s": 5488.9,
+  "active_duration_s": 375.3,
+  "estimated_cost_usd_api_list_price": 5.4,
+  "tokens": {
+    "input_tokens": 142,
+    "output_tokens": 82745,
+    "cache_creation_input_tokens": 1360792,
+    "cache_read_input_tokens": 5681595,
+    "total": 7125274,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "a3912c526ad37d127",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "China 15 days multi run (after fixes)",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 18,
+      "output_tokens": 22592,
+      "cache_creation_input_tokens": 236955,
+      "cache_read_input_tokens": 512304
+    },
+    {
+      "agent": "a735cdef6276e48df",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Pratique Chine: paiement, météo",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 24,
+      "output_tokens": 9930,
+      "cache_creation_input_tokens": 133372,
+      "cache_read_input_tokens": 1206303
+    },
+    {
+      "agent": "abfdeb9d4da8083f5",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Logements quatre villes Chine",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 5542,
+      "cache_creation_input_tokens": 130081,
+      "cache_read_input_tokens": 652657
+    },
+    {
+      "agent": "ac4087ff7b643828f",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Entrée Chine et sécurité",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 12,
+      "output_tokens": 5966,
+      "cache_creation_input_tokens": 108274,
+      "cache_read_input_tokens": 498072
+    },
+    {
+      "agent": "acca673c27d0be4e4",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Vols et trains Chine",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 20,
+      "output_tokens": 10610,
+      "cache_creation_input_tokens": 127613,
+      "cache_read_input_tokens": 869366
+    },
+    {
+      "agent": "af1ecd9b8e59bc023",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Vols et trains Chine",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 6,
+      "output_tokens": 1497,
+      "cache_creation_input_tokens": 104082,
+      "cache_read_input_tokens": 186879
+    },
+    {
+      "agent": "af3e6ef850e7c065b",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Activités famille Chine",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 14,
+      "output_tokens": 2819,
+      "cache_creation_input_tokens": 124321,
+      "cache_read_input_tokens": 512094
+    },
+    {
+      "agent": "af464ec4aa4795cdb",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Logements quatre villes Chine",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 14039,
+      "cache_creation_input_tokens": 271962,
+      "cache_read_input_tokens": 719868
+    },
+    {
+      "agent": "afe2cc3813b670389",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Activités famille Chine",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 9750,
+      "cache_creation_input_tokens": 124132,
+      "cache_read_input_tokens": 524052
+    }
+  ],
+  "subagents_launched": 8,
+  "max_depth": 2,
+  "handoffs_exchanged": 5,
+  "tool_calls": {
+    "Agent": 8,
+    "Bash": 5,
+    "Glob": 1,
+    "Read": 53,
+    "SubagentHandback": 6,
+    "ToolSearch": 8,
+    "WebFetch": 36,
+    "WebSearch": 60,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search": 12,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search": 4,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search_headless": 5
+  },
+  "api_anything_enabled": false,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Lance les sous-agents spécialistes prévus par travel-orchestrator et multi-agent-orchestration, avec des handoffs compacts.\n- N'utilise pas le serveur MCP api-anything : cette source optionnelle est désactivée par défaut dans ce projet.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nChine pendant 15 jours, du samedi 10 au samedi 24 avril 2027 : Pékin, Xi'an, Chengdu et Shanghai. Famille de nationalité française : deux adultes et un enfant de 8 ans, départ de Paris. Budget : 9 000 € au total pour nous trois, vols compris. Rythme équilibré, adapté à un enfant. Premier voyage en Chine.\n",
+  "prompt_note": "Hit the 5-hour usage limit mid-run; resumed with one message asking it to continue where it stopped under the same rules. Active time excludes the pause.",
+  "personal_data_findings": [
+    "3 phone-like string(s)"
+  ],
+  "git_commit": "ba82e69"
+}

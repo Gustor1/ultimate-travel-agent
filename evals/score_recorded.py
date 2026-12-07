@@ -51,9 +51,11 @@ def collect() -> dict[str, dict[str, dict[str, Any]]]:
         meta_path = plan_path.with_name("meta.json")
         meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
         score = score_plan(paths[scenario_id], plan_path.read_text(encoding="utf-8"))
+        raw = yaml.safe_load(paths[scenario_id].read_text(encoding="utf-8"))
         runs.setdefault(label, {})[scenario_id] = {
             "score": score.to_dict(),
             "meta": meta,
+            "role": raw.get("role", "working"),
         }
     return runs
 
@@ -66,6 +68,7 @@ def published_view(runs: dict[str, dict[str, dict[str, Any]]]) -> dict[str, Any]
             score = record["score"]
             meta = record["meta"]
             view[label][scenario_id] = {
+                "role": record.get("role", "working"),
                 "passed": score["passed"],
                 "total": score["total"],
                 "by_criterion": score["by_criterion"],
@@ -101,7 +104,18 @@ def _fmt_time(seconds: Any) -> str:
 
 # (section title, left label, right label): rendered when both runs cover a scenario.
 COMPARISONS = [
-    ("Single agent vs multi-agent orchestration", "baseline-mono", "baseline-multi"),
+    (
+        "Before / after the step 5 fixes (multi-agent, default layout)",
+        "baseline-multi",
+        "fixed-multi",
+    ),
+    ("Before / after the step 5 fixes (single agent)", "baseline-mono", "fixed-mono"),
+    ("Single agent vs multi-agent orchestration, after the fixes", "fixed-mono", "fixed-multi"),
+    (
+        "Single agent vs multi-agent orchestration, before the fixes",
+        "baseline-mono",
+        "baseline-multi",
+    ),
 ]
 
 
@@ -118,7 +132,26 @@ def render_comparison(view: dict[str, Any], title: str, left: str, right: str) -
     lines = [
         f"## {title}",
         "",
-        f"`{left}` against `{right}`: same briefs, same model, same tools, one run each.",
+        f"`{left}` against `{right}`: same briefs, same model, one run each.",
+        "",
+    ]
+    roles = [
+        ("working", "Working scenarios"),
+        ("control", "Held-out controls (never read during the fixes)"),
+    ]
+    for role, heading in roles:
+        ids = [s for s in shared if view[left][s].get("role", "working") == role]
+        if not ids:
+            continue
+        lines += _comparison_tables(view, heading, left, right, ids)
+    return lines
+
+
+def _comparison_tables(
+    view: dict[str, Any], heading: str, left: str, right: str, shared: list[str]
+) -> list[str]:
+    lines = [
+        f"### {heading}",
         "",
         f"| Scenario | Score {left} | Score {right} | Tokens {left} | Tokens {right} "
         f"| Time {left} | Time {right} | Cost {left} | Cost {right} |",
@@ -145,7 +178,7 @@ def render_comparison(view: dict[str, Any], title: str, left: str, right: str) -
         f"| **{_fmt_cost(_sum(rows_b, 'estimated_cost_usd'))}** |"
     )
     lines.append("")
-    lines += ["Per criterion, all shared scenarios (checks passed / checks):", ""]
+    lines += ["Per criterion (checks passed / checks):", ""]
     lines += ["| Criterion | " + left + " | " + right + " |", "|---|---|---|"]
     for criterion in CRITERIA:
         totals = []
@@ -208,7 +241,9 @@ def render_results(view: dict[str, Any]) -> str:
         failed = {s: r["failed_checks"] for s, r in scenarios.items() if r["failed_checks"]}
         if failed:
             lines += ["Failed checks:", ""]
-            lines += [f"- `{s}`: {', '.join(f'`{c}`' for c in checks)}" for s, checks in failed.items()]
+            lines += [
+                f"- `{s}`: {', '.join(f'`{c}`' for c in checks)}" for s, checks in failed.items()
+            ]
             lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -225,7 +260,9 @@ def main() -> None:
         RESULTS.write_text(render_results(view), encoding="utf-8")
     for label, scenarios in view.items():
         for scenario_id, row in scenarios.items():
-            print(f"{label}/{scenario_id}: {row['passed']}/{row['total']} failed={row['failed_checks']}")
+            print(
+                f"{label}/{scenario_id}: {row['passed']}/{row['total']} failed={row['failed_checks']}"
+            )
 
 
 if __name__ == "__main__":

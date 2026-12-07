@@ -107,9 +107,71 @@ every amount, which settles those lines without loosening the check.
 Effect (checks passed, all six working scenarios): single agent 86 → 88/103, multi-agent
 85 → 85/103.
 
-## Single agent vs multi-agent orchestration
+## Step 5 results (partial run, 2026-12-07)
 
-`baseline-mono` against `baseline-multi`: same briefs, same model, same tools, one run each.
+The four fixes (commits a678993, c638fc6, 05c7025, ba82e69) were measured on **5 of the
+6 working scenarios, multi-agent layout only**. The Senegal multi run, the six
+single-agent runs and the two held-out controls were stopped to save the subscription
+quota: there is no held-out evidence yet, and the before/after table below covers the
+five shared scenarios. China, Bolivia and New Zealand hit the usage limit mid-run and
+were resumed with one message (their active time excludes the pause).
+
+- **Total: flat.** 70/87 before, 71/87 after (grid v2). One run per scenario, so this is
+  within noise.
+- **Budget: fixed.** 1/5 → 5/5. Every plan built its table with `budget-total`, so the
+  totals add up, and each plan now says when its high end goes over the cap (Bolivia,
+  China, New Zealand) instead of hiding it.
+- **Sources: fixed.** 14/16 → 16/16: every source line keeps its retrieval date.
+- **Prices: better, not solved.** The check is all-or-nothing per plan and still fails
+  5/5, but the share of amount lines without a status or date fell from 97/184 (53 %)
+  to 44/172 (26 %). What remains is mostly the summary line restating the cap overrun
+  and prices quoted in prose.
+- **Feasibility: worse, partly a template/grid mismatch.** 10/13 → 8/13. The new
+  template lets a flight day say `Trajets : en vol`, which grid v2 does not accept as a
+  travel time (New Zealand days 1–2, Bolivia day 10). Two time-order failures read
+  opening hours or a sunset time as a step back in the day. The grid was left frozen
+  during the measure; the mismatch is reported, not patched.
+- **Country: 20/20 → 18/20.** China lost the nationality wording on entry and the
+  station security check; no fix targeted these, so this is run-to-run variance.
+- **Cost: about 40 % higher** ($13.71 → $19.12, tokens 21.0M → 34.5M), driven by the
+  three long runs that launched 8 to 10 sub-agents and were resumed after the limit.
+  Lisbon and New York cost about the same as before.
+
+Not done, and left as follow-ups: the after-fix single-agent runs, the Senegal multi run,
+and the held-out controls before/after (a worktree at cfe2c73 gives the pre-fix skills).
+
+## Before / after the step 5 fixes (multi-agent, default layout)
+
+`baseline-multi` against `fixed-multi`: same briefs, same model, one run each.
+
+### Working scenarios
+
+| Scenario | Score baseline-multi | Score fixed-multi | Tokens baseline-multi | Tokens fixed-multi | Time baseline-multi | Time fixed-multi | Cost baseline-multi | Cost fixed-multi |
+|---|---|---|---|---|---|---|---|---|
+| bolivia-10-days | 14/18 (78 %) | 14/18 (78 %) | 3 765 051 | 6 210 143 | 5 min 07 s | 7 min 12 s | $2.48 | $4.35 |
+| china-15-days | 18/21 (86 %) | 16/21 (76 %) | 3 649 165 | 7 125 274 | 4 min 27 s | 6 min 15 s | $3.00 | $5.40 |
+| lisbon-2-days | 13/16 (81 %) | 14/16 (88 %) | 3 967 537 | 5 313 935 | 4 min 00 s | 3 min 35 s | $2.30 | $2.46 |
+| new-york-4-days | 13/15 (87 %) | 14/15 (93 %) | 3 842 065 | 3 911 244 | 3 min 57 s | 3 min 20 s | $2.35 | $2.13 |
+| new-zealand-30-days | 12/17 (71 %) | 13/17 (76 %) | 5 804 031 | 11 957 083 | 6 min 40 s | 8 min 46 s | $3.58 | $4.78 |
+| **All** | **70/87 (80 %)** | **71/87 (82 %)** | **21 027 849** | **34 517 679** | **24 min 12 s** | **29 min 10 s** | **$13.71** | **$19.12** |
+
+Per criterion (checks passed / checks):
+
+| Criterion | baseline-multi | fixed-multi |
+|---|---|---|
+| structure | 10/10 | 10/10 |
+| sources | 14/16 | 16/16 |
+| prices | 0/5 | 0/5 |
+| budget | 1/5 | 5/5 |
+| feasibility | 10/13 | 8/13 |
+| brief | 15/18 | 14/18 |
+| country | 20/20 | 18/20 |
+
+## Single agent vs multi-agent orchestration, before the fixes
+
+`baseline-mono` against `baseline-multi`: same briefs, same model, one run each.
+
+### Working scenarios
 
 | Scenario | Score baseline-mono | Score baseline-multi | Tokens baseline-mono | Tokens baseline-multi | Time baseline-mono | Time baseline-multi | Cost baseline-mono | Cost baseline-multi |
 |---|---|---|---|---|---|---|---|---|
@@ -121,7 +183,7 @@ Effect (checks passed, all six working scenarios): single agent 86 → 88/103, m
 | senegal-7-days | 14/16 (88 %) | 15/16 (94 %) | 1 095 996 | 2 944 816 | 3 min 21 s | 3 min 27 s | $0.68 | $2.09 |
 | **All** | **88/103 (85 %)** | **85/103 (83 %)** | **7 955 628** | **23 972 665** | **21 min 23 s** | **27 min 39 s** | **$4.78** | **$15.80** |
 
-Per criterion, all shared scenarios (checks passed / checks):
+Per criterion (checks passed / checks):
 
 | Criterion | baseline-mono | baseline-multi |
 |---|---|---|
@@ -196,3 +258,32 @@ Failed checks:
 - `new-york-4-days`: `price-status`, `budget-arithmetic`
 - `new-zealand-30-days`: `price-status`, `budget-arithmetic`, `day-count`, `daily-travel-times`, `budget-within-cap`
 - `senegal-7-days`: `price-status`
+
+## Run `fixed-multi`
+
+| Scenario | Score | Tokens | Active time | Est. cost (API list price) | Sub-agents | Web searches |
+|---|---|---|---|---|---|---|
+| bolivia-10-days | 14/18 (78 %) | 6 210 143 | 7 min 12 s | $4.35 | 8 | 42 |
+| china-15-days | 16/21 (76 %) | 7 125 274 | 6 min 15 s | $5.40 | 8 | 60 |
+| lisbon-2-days | 14/16 (88 %) | 5 313 935 | 3 min 35 s | $2.46 | 4 | 27 |
+| new-york-4-days | 14/15 (93 %) | 3 911 244 | 3 min 20 s | $2.13 | 4 | 21 |
+| new-zealand-30-days | 13/17 (76 %) | 11 957 083 | 8 min 46 s | $4.78 | 10 | 49 |
+| **All** | **71/87 (82 %)** | | | | | |
+
+Per criterion (checks passed / checks):
+
+| Scenario | structure | sources | prices | budget | feasibility | brief | country |
+|---|---|---|---|---|---|---|---|
+| bolivia-10-days | 2/2 | 3/3 | 0/1 | 1/1 | 1/2 | 2/4 | 5/5 |
+| china-15-days | 2/2 | 4/4 | 0/1 | 1/1 | 2/3 | 3/4 | 4/6 |
+| lisbon-2-days | 2/2 | 3/3 | 0/1 | 1/1 | 1/2 | 4/4 | 3/3 |
+| new-york-4-days | 2/2 | 3/3 | 0/1 | 1/1 | 2/2 | 3/3 | 3/3 |
+| new-zealand-30-days | 2/2 | 3/3 | 0/1 | 1/1 | 2/4 | 2/3 | 3/3 |
+
+Failed checks:
+
+- `bolivia-10-days`: `price-status`, `daily-travel-times`, `budget-within-cap`, `adventure-pace`
+- `china-15-days`: `price-status`, `daily-travel-times`, `budget-within-cap`, `entry-visa-or-exemption`, `trains-booking`
+- `lisbon-2-days`: `price-status`, `time-order`
+- `new-york-4-days`: `price-status`
+- `new-zealand-30-days`: `price-status`, `time-order`, `daily-travel-times`, `budget-within-cap`

@@ -1,0 +1,110 @@
+{
+  "scenario_id": "lisbon-2-days",
+  "label": "fixed-multi",
+  "mode": "multi",
+  "runtime": "claude-app (Claude Code desktop, fresh general-purpose agent)",
+  "recorded_at": "2026-12-06T18:24:33.111Z",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "orchestrator_model": "claude-sonnet-5-5",
+  "web_searches": 27,
+  "web_fetches": 36,
+  "mcp_tools_used": [
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+  ],
+  "duration_s": 215.7,
+  "active_duration_s": 215.7,
+  "estimated_cost_usd_api_list_price": 2.46,
+  "tokens": {
+    "input_tokens": 98,
+    "output_tokens": 48183,
+    "cache_creation_input_tokens": 490427,
+    "cache_read_input_tokens": 4775227,
+    "total": 5313935,
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    }
+  },
+  "tokens_by_agent": [
+    {
+      "agent": "a514c3c3054569c95",
+      "depth": 1,
+      "type": "general-purpose",
+      "description": "Lisbon 2 days multi run (after fixes)",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 16,
+      "output_tokens": 12632,
+      "cache_creation_input_tokens": 94474,
+      "cache_read_input_tokens": 627026
+    },
+    {
+      "agent": "a473b48aad40a07a5",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Lodging research Lisbon",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 18,
+      "output_tokens": 8559,
+      "cache_creation_input_tokens": 128830,
+      "cache_read_input_tokens": 943923
+    },
+    {
+      "agent": "a486e694b68cb74c7",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Local transport Lisbon",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 28,
+      "output_tokens": 9802,
+      "cache_creation_input_tokens": 91477,
+      "cache_read_input_tokens": 1463276
+    },
+    {
+      "agent": "a4e7ed703d92d8787",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Safety and entry check",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 22,
+      "output_tokens": 9200,
+      "cache_creation_input_tokens": 85139,
+      "cache_read_input_tokens": 1089148
+    },
+    {
+      "agent": "adfac609c71511992",
+      "depth": 2,
+      "type": "general-purpose",
+      "description": "Activities and local discovery",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 14,
+      "output_tokens": 7990,
+      "cache_creation_input_tokens": 90507,
+      "cache_read_input_tokens": 651854
+    }
+  ],
+  "subagents_launched": 4,
+  "max_depth": 2,
+  "handoffs_exchanged": 4,
+  "tool_calls": {
+    "Agent": 4,
+    "Bash": 10,
+    "Glob": 2,
+    "Read": 22,
+    "SubagentHandback": 5,
+    "ToolSearch": 4,
+    "WebFetch": 36,
+    "WebSearch": 27,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search": 4,
+    "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search": 4
+  },
+  "api_anything_enabled": false,
+  "prompt": "Tu es l'agent hôte d'un utilisateur dans le dépôt ultimate-travel-agent (dossier de\ntravail courant). Traite sa demande de voyage comme dans une vraie session : suis\nCLAUDE.md et AGENTS.md, commence par .agents/skills/travel-orchestrator/SKILL.md et\ncharge seulement les skills et références qu'il sélectionne. Fais tes recherches web.\n\nRègles de cette exécution :\n- Mode non interactif : personne ne répondra. Si une information manque, pose une\n  hypothèse raisonnable et note-la dans le plan.\n- Ne lis rien dans evals/, tests/, docs/, examples/ ni src/ (hors commande CLI\n  déterministe demandée par un skill). N'écris ni ne modifie aucun fichier.\n- Lance les sous-agents spécialistes prévus par travel-orchestrator et multi-agent-orchestration, avec des handoffs compacts.\n- N'utilise pas le serveur MCP api-anything : cette source optionnelle est désactivée par défaut dans ce projet.\n- Ta réponse finale (hand-back) est le plan complet destiné à l'utilisateur, en\n  français, et rien d'autre.\n\nDemande de l'utilisateur :\nWeek-end en amoureux à Lisbonne, 2 jours (samedi 15 et dimanche 16 mai 2027), deux adultes de nationalité française au départ de Paris. Petit budget : 600 € pour nous deux, hors trajet Paris–Lisbonne. Rythme tranquille. On aime les points de vue, les quartiers anciens et manger simple et bon.\n",
+  "prompt_note": null,
+  "personal_data_findings": [
+    "1 phone-like string(s)"
+  ],
+  "git_commit": "ba82e69"
+}
