@@ -18,5 +18,6 @@ Load only references whose condition is present:
 - Mainland China/Hong Kong connection: [region-china.md](region-china.md)
 - London: [region-london.md](region-london.md)
 - Portugal: [region-portugal.md](region-portugal.md)
+- Optional api-anything source turned on for the run (flight, lodging, and local-discovery research only): [source-api-anything.md](source-api-anything.md)
 
 Record triggered scenario IDs in the run manifest and send each reference only to specialists that own an affected claim. Do not infer sensitive constraints or load unrelated scenario or regional files.

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "api-anything": {
+      "command": "npx",
+      "args": ["-y", "api-anything@0.6.1", "mcp", "--no-learn"],
+      "env": {
+        "API_ANYTHING_LOCAL_ONLY": "1"
+      }
+    }
+  }
+}

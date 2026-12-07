@@ -32,6 +32,7 @@ EXPECTED_SHARED_ASSETS = {
     "shared/scenario-self-drive.md",
     "shared/scenario-separate-tickets.md",
     "shared/scenario-sustainable-travel.md",
+    "shared/source-api-anything.md",
     "shared/planning-depth.md",
     "shared/trip-output-template.md",
 }

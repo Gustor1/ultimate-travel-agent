@@ -31,6 +31,7 @@
     {"name": "scenario-self-drive", "path": "shared/scenario-self-drive.md"},
     {"name": "scenario-separate-tickets", "path": "shared/scenario-separate-tickets.md"},
     {"name": "scenario-sustainable-travel", "path": "shared/scenario-sustainable-travel.md"},
+    {"name": "source-api-anything", "path": "shared/source-api-anything.md"},
     {"name": "trip-output-template", "path": "shared/trip-output-template.md"}
   ],
   "skills": [
