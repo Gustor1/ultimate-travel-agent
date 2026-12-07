@@ -182,6 +182,86 @@ plan to pass every check, with three named hotels from the Booking connector, at
 It also found that New York Comic Con falls on the trip dates and moved the base away
 from Midtown West. One run on one scenario: a sign, not a measure.
 
+## With the optional api-anything source (step 6, 2026-12-07)
+
+The api-anything MCP server (pinned 0.6.1, local-only, read-only, off by default; see
+`docs/api-anything.md`) was turned on for one run each of New York and Senegal, same
+briefs, same model, default mode (commit a263d63). Compared with the latest run of each
+scenario without it:
+
+| | New York without → with | Senegal without → with |
+|---|---|---|
+| Score | 15/15 → 15/15 | 15/16 → 16/16 |
+| Flight fares in the plan | none (`non coté`, "tarifs 2027 illisibles") → real fares per leg (Air France direct 538 USD, Aer Lingus via Dublin 429 USD, return 362 USD) | an Air France "dès 462 EUR" teaser for other dates → real fares for the exact dates (Vueling via Barcelona 241 USD, ITA return 423 USD, Air Senegal direct 592 USD) |
+| Active time | 4 min 38 s → 4 min 18 s | 2 min 35 s → 5 min 52 s |
+| Tokens | 2.37M → 3.47M | 1.46M → 3.68M |
+| Est. cost (API list price) | $1.07 → $1.24 | $0.70 → $1.44 |
+| api-anything calls | 0 → 7 | 0 → 10 |
+
+What it changed: both plans now price the flights for the exact dates from Google
+Flights, so the budget's largest line moved from an estimate to an observed value, and
+Senegal stayed under the cap (the run without it overshot, `budget-within-cap`). The
+Senegal run also used Google Maps for restaurant candidates. Booking rates still came
+from the first-party Booking connector, which the routing puts first.
+
+What it cost: about 1.2 to 2 times the tokens, mostly from reading operation lists and
+results. Both runs also read the ECB exchange rate through api-anything, a site the
+source note does not list; harmless (public reference rate), but outside the documented
+scope. The plans label the fares `relevé le` rather than the longer
+`observé le … via api-anything` wording, and name the source in the source list.
+
+Caveats: one run per scenario; the Senegal run without the source predates the
+connector fix (commit eb043db against 7a9c177), so part of its gain may come from that
+fix. The score grid does not check whether a fare is for the exact dates, so the main
+gain shows in the plans, not in the score. The two phone-like strings the ingest flags
+in the Senegal plan are a date in a Google Flights URL and public map coordinates.
+
+## With the optional api-anything source (New York, default mode)
+
+`optimized-v2` against `api-anything`: same briefs, same model, one run each.
+
+### Working scenarios
+
+| Scenario | Score optimized-v2 | Score api-anything | Tokens optimized-v2 | Tokens api-anything | Time optimized-v2 | Time api-anything | Cost optimized-v2 | Cost api-anything |
+|---|---|---|---|---|---|---|---|---|
+| new-york-4-days | 15/15 (100 %) | 15/15 (100 %) | 2 373 424 | 3 469 553 | 4 min 38 s | 4 min 18 s | $1.07 | $1.24 |
+| **All** | **15/15 (100 %)** | **15/15 (100 %)** | **2 373 424** | **3 469 553** | **4 min 38 s** | **4 min 18 s** | **$1.07** | **$1.24** |
+
+Per criterion (checks passed / checks):
+
+| Criterion | optimized-v2 | api-anything |
+|---|---|---|
+| structure | 2/2 | 2/2 |
+| sources | 3/3 | 3/3 |
+| prices | 1/1 | 1/1 |
+| budget | 1/1 | 1/1 |
+| feasibility | 2/2 | 2/2 |
+| brief | 3/3 | 3/3 |
+| country | 3/3 | 3/3 |
+
+## With the optional api-anything source (Senegal, default mode)
+
+`optimized` against `api-anything`: same briefs, same model, one run each.
+
+### Working scenarios
+
+| Scenario | Score optimized | Score api-anything | Tokens optimized | Tokens api-anything | Time optimized | Time api-anything | Cost optimized | Cost api-anything |
+|---|---|---|---|---|---|---|---|---|
+| senegal-7-days | 15/16 (94 %) | 16/16 (100 %) | 1 461 851 | 3 682 033 | 2 min 35 s | 5 min 52 s | $0.70 | $1.44 |
+| **All** | **15/16 (94 %)** | **16/16 (100 %)** | **1 461 851** | **3 682 033** | **2 min 35 s** | **5 min 52 s** | **$0.70** | **$1.44** |
+
+Per criterion (checks passed / checks):
+
+| Criterion | optimized | api-anything |
+|---|---|---|
+| structure | 2/2 | 2/2 |
+| sources | 3/3 | 3/3 |
+| prices | 1/1 | 1/1 |
+| budget | 1/1 | 1/1 |
+| feasibility | 2/2 | 2/2 |
+| brief | 2/3 | 3/3 |
+| country | 4/4 | 4/4 |
+
 ## Optimized default after the connector and practicalities fix (New York)
 
 `optimized` against `optimized-v2`: same briefs, same model, one run each.
@@ -307,6 +387,21 @@ Per criterion (checks passed / checks):
 | feasibility | 10/15 | 12/15 |
 | brief | 21/21 | 18/21 |
 | country | 23/24 | 24/24 |
+
+## Run `api-anything`
+
+| Scenario | Score | Tokens | Active time | Est. cost (API list price) | Sub-agents | Web searches |
+|---|---|---|---|---|---|---|
+| new-york-4-days | 15/15 (100 %) | 3 469 553 | 4 min 18 s | $1.24 | 0 | 9 |
+| senegal-7-days | 16/16 (100 %) | 3 682 033 | 5 min 52 s | $1.44 | 0 | 10 |
+| **All** | **31/31 (100 %)** | | | | | |
+
+Per criterion (checks passed / checks):
+
+| Scenario | structure | sources | prices | budget | feasibility | brief | country |
+|---|---|---|---|---|---|---|---|
+| new-york-4-days | 2/2 | 3/3 | 1/1 | 1/1 | 2/2 | 3/3 | 3/3 |
+| senegal-7-days | 2/2 | 3/3 | 1/1 | 1/1 | 2/2 | 3/3 | 4/4 |
 
 ## Run `baseline-mono`
 

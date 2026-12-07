@@ -102,8 +102,21 @@ def _fmt_time(seconds: Any) -> str:
     return f"{minutes} min {secs:02d} s"
 
 
-# (section title, left label, right label): rendered when both runs cover a scenario.
-COMPARISONS = [
+# (section title, left label, right label[, scenarios]): rendered when both runs cover a
+# scenario; the optional list keeps only those scenarios.
+COMPARISONS: list[tuple[str, ...]] = [
+    (
+        "With the optional api-anything source (New York, default mode)",
+        "optimized-v2",
+        "api-anything",
+        "new-york-4-days",
+    ),
+    (
+        "With the optional api-anything source (Senegal, default mode)",
+        "optimized",
+        "api-anything",
+        "senegal-7-days",
+    ),
     (
         "Optimized default after the connector and practicalities fix (New York)",
         "optimized",
@@ -134,10 +147,12 @@ def _sum(rows: list[dict[str, Any]], key: str) -> float:
     return sum(float(r[key]) for r in rows if isinstance(r.get(key), (int, float)))
 
 
-def render_comparison(view: dict[str, Any], title: str, left: str, right: str) -> list[str]:
+def render_comparison(
+    view: dict[str, Any], title: str, left: str, right: str, *only: str
+) -> list[str]:
     if left not in view or right not in view:
         return []
-    shared = sorted(set(view[left]) & set(view[right]))
+    shared = sorted(set(view[left]) & set(view[right]) & (set(only) or set(view[left])))
     if not shared:
         return []
     lines = [
@@ -217,8 +232,8 @@ def render_results(view: dict[str, Any]) -> str:
     ]
     if RESULTS_HEADER.exists():
         lines += [RESULTS_HEADER.read_text(encoding="utf-8").strip(), ""]
-    for title, left, right in COMPARISONS:
-        lines += render_comparison(view, title, left, right)
+    for title, left, right, *only in COMPARISONS:
+        lines += render_comparison(view, title, left, right, *only)
     for label, scenarios in view.items():
         lines += [f"## Run `{label}`", ""]
         lines += [
