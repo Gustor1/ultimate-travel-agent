@@ -169,6 +169,42 @@ partly by construction. The evidence that does not depend on it is the cost and 
 scenario-specific checks, which moved down by two on this small sample. Two runs are
 not enough to claim a quality gain; they show the cost cut holds without a score loss.
 
+### Follow-up fix: deferred connectors and local practicalities (commit 7a9c177)
+
+The New York run above named no hotel and lost the tipping and official-transit checks.
+Two general causes were fixed: tool routing now says to search the host's tool list for
+deferred connectors before falling back to web pages, and the template asks for the
+transit operator's official fare page and for payment, tipping and sales-tax customs.
+
+One New York re-run (`optimized-v2`, one session, 0 sub-agents): **15/15**, the first
+plan to pass every check, with three named hotels from the Booking connector, at $1.07
+(against $0.74 for the first optimized run and $2.35 for the multi-agent baseline).
+It also found that New York Comic Con falls on the trip dates and moved the base away
+from Midtown West. One run on one scenario: a sign, not a measure.
+
+## Optimized default after the connector and practicalities fix (New York)
+
+`optimized` against `optimized-v2`: same briefs, same model, one run each.
+
+### Working scenarios
+
+| Scenario | Score optimized | Score optimized-v2 | Tokens optimized | Tokens optimized-v2 | Time optimized | Time optimized-v2 | Cost optimized | Cost optimized-v2 |
+|---|---|---|---|---|---|---|---|---|
+| new-york-4-days | 13/15 (87 %) | 15/15 (100 %) | 1 611 736 | 2 373 424 | 2 min 58 s | 4 min 38 s | $0.74 | $1.07 |
+| **All** | **13/15 (87 %)** | **15/15 (100 %)** | **1 611 736** | **2 373 424** | **2 min 58 s** | **4 min 38 s** | **$0.74** | **$1.07** |
+
+Per criterion (checks passed / checks):
+
+| Criterion | optimized | optimized-v2 |
+|---|---|---|
+| structure | 2/2 | 2/2 |
+| sources | 2/3 | 3/3 |
+| prices | 1/1 | 1/1 |
+| budget | 1/1 | 1/1 |
+| feasibility | 2/2 | 2/2 |
+| brief | 3/3 | 3/3 |
+| country | 2/3 | 3/3 |
+
 ## Optimized default (single session + plan-check) vs the original multi-agent baseline
 
 `baseline-multi` against `optimized`: same briefs, same model, one run each.
@@ -384,3 +420,16 @@ Failed checks:
 
 - `new-york-4-days`: `taxes-and-tips`, `official-sources`
 - `senegal-7-days`: `budget-within-cap`
+
+## Run `optimized-v2`
+
+| Scenario | Score | Tokens | Active time | Est. cost (API list price) | Sub-agents | Web searches |
+|---|---|---|---|---|---|---|
+| new-york-4-days | 15/15 (100 %) | 2 373 424 | 4 min 38 s | $1.07 | 0 | 12 |
+| **All** | **15/15 (100 %)** | | | | | |
+
+Per criterion (checks passed / checks):
+
+| Scenario | structure | sources | prices | budget | feasibility | brief | country |
+|---|---|---|---|---|---|---|---|
+| new-york-4-days | 2/2 | 3/3 | 1/1 | 1/1 | 2/2 | 3/3 | 3/3 |

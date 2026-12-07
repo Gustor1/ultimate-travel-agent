@@ -105,6 +105,11 @@ def _fmt_time(seconds: Any) -> str:
 # (section title, left label, right label): rendered when both runs cover a scenario.
 COMPARISONS = [
     (
+        "Optimized default after the connector and practicalities fix (New York)",
+        "optimized",
+        "optimized-v2",
+    ),
+    (
         "Optimized default (single session + plan-check) vs the original multi-agent baseline",
         "baseline-multi",
         "optimized",

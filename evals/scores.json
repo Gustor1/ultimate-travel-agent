@@ -1034,5 +1034,58 @@
       "web_searches": 8,
       "mcp_tools_used": []
     }
+  },
+  "optimized-v2": {
+    "new-york-4-days": {
+      "role": "working",
+      "passed": 15,
+      "total": 15,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          1,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          3,
+          3
+        ],
+        "feasibility": [
+          2,
+          2
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          3,
+          3
+        ]
+      },
+      "failed_checks": [],
+      "mode": "default",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-07T18:16:36.935Z",
+      "tokens_total": 2373424,
+      "active_duration_s": 278.5,
+      "estimated_cost_usd": 1.07,
+      "subagents_launched": 0,
+      "handoffs_exchanged": 0,
+      "web_searches": 12,
+      "mcp_tools_used": [
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_room_search",
+        "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
+      ]
+    }
   }
 }
