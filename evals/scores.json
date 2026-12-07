@@ -931,5 +931,108 @@
         "mcp__d1cc5384-43b4-4ac6-a5a7-edaee0184d6e__accommodations_search"
       ]
     }
+  },
+  "optimized": {
+    "new-york-4-days": {
+      "role": "working",
+      "passed": 13,
+      "total": 15,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          1,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          3,
+          3
+        ],
+        "feasibility": [
+          2,
+          2
+        ],
+        "sources": [
+          2,
+          3
+        ],
+        "country": [
+          2,
+          3
+        ]
+      },
+      "failed_checks": [
+        "taxes-and-tips",
+        "official-sources"
+      ],
+      "mode": "default",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-07T18:09:41.187Z",
+      "tokens_total": 1611736,
+      "active_duration_s": 178.5,
+      "estimated_cost_usd": 0.74,
+      "subagents_launched": 0,
+      "handoffs_exchanged": 0,
+      "web_searches": 6,
+      "mcp_tools_used": []
+    },
+    "senegal-7-days": {
+      "role": "working",
+      "passed": 15,
+      "total": 16,
+      "by_criterion": {
+        "structure": [
+          2,
+          2
+        ],
+        "prices": [
+          1,
+          1
+        ],
+        "budget": [
+          1,
+          1
+        ],
+        "brief": [
+          2,
+          3
+        ],
+        "feasibility": [
+          2,
+          2
+        ],
+        "sources": [
+          3,
+          3
+        ],
+        "country": [
+          4,
+          4
+        ]
+      },
+      "failed_checks": [
+        "budget-within-cap"
+      ],
+      "mode": "default",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "recorded_at": "2026-12-07T18:09:41.207Z",
+      "tokens_total": 1461851,
+      "active_duration_s": 155.8,
+      "estimated_cost_usd": 0.7,
+      "subagents_launched": 0,
+      "handoffs_exchanged": 0,
+      "web_searches": 8,
+      "mcp_tools_used": []
+    }
   }
 }

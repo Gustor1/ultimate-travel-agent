@@ -134,3 +134,32 @@ were resumed with one message (their active time excludes the pause).
 
 Not done, and left as follow-ups: the after-fix single-agent runs, the Senegal multi run,
 and the held-out controls before/after (a worktree at cfe2c73 gives the pre-fix skills).
+
+## Optimizations (2026-12-07): single session by default + plan-check
+
+Three changes, decided from the measures above:
+
+1. `quick` and `standard` plans run in one session; only `exhaustive` launches
+   sub-agents (commit eb043db).
+2. `plan-check` (commit 2ab81c3): the agent runs the grid's common checks on its own
+   draft and fixes what they list before handing back. The checks moved into the
+   package and the grid imports them, so recorded scores did not change.
+3. Flight days give a flight time instead of `en vol` alone (same commit).
+
+Measured on two scenarios only (New York, Senegal), one run each, with the run prompt
+leaving the single-session or sub-agent choice to the pack (`--mode default`; both
+runs chose one session, 0 sub-agents, and called `budget-total` and `plan-check`):
+
+- **Score:** 28/31, the same as the multi-agent baseline (28/31) and one check above the
+  single-agent baseline (27/31).
+- **Cost:** $1.44 against $4.44 for the multi-agent baseline (about 3 times less) and
+  $1.24 for the single-agent baseline; tokens 3.1M against 6.8M.
+- **Where it moved:** prices 0/2 → 2/2 and budget 1/2 → 2/2 (the first plans to pass the
+  price check), but New York lost two country checks (tips, an official transit
+  source) and retained no named hotel because the booking pages it tried were
+  unreadable and it did not use the Booking connector.
+
+Caveat: `plan-check` runs the same common checks that grade the plan, so their rise is
+partly by construction. The evidence that does not depend on it is the cost and the
+scenario-specific checks, which moved down by two on this small sample. Two runs are
+not enough to claim a quality gain; they show the cost cut holds without a score loss.

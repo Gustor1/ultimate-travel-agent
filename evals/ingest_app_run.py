@@ -74,6 +74,11 @@ MODE_RULES = {
         "- Ne lance aucun sous-agent (pas d'outil Agent). Fais toutes les recherches et "
         "la rédaction toi-même, dans cette seule session."
     ),
+    # The pack decides: quick/standard in one session, exhaustive with sub-agents.
+    "default": (
+        "- Choisis entre une seule session et des sous-agents comme le prévoient "
+        "travel-orchestrator et planning-depth."
+    ),
 }
 
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")

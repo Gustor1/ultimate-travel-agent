@@ -105,6 +105,12 @@ def _fmt_time(seconds: Any) -> str:
 # (section title, left label, right label): rendered when both runs cover a scenario.
 COMPARISONS = [
     (
+        "Optimized default (single session + plan-check) vs the original multi-agent baseline",
+        "baseline-multi",
+        "optimized",
+    ),
+    ("Optimized default vs the original single-agent baseline", "baseline-mono", "optimized"),
+    (
         "Before / after the step 5 fixes (multi-agent, default layout)",
         "baseline-multi",
         "fixed-multi",
