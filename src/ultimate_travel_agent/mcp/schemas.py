@@ -64,6 +64,7 @@ from ultimate_travel_agent.notifications import (
     NotificationReceipt,
     WebhookNotificationConfig,
 )
+from ultimate_travel_agent.plan_checks import PlanCheckReport, PlanCheckRequest
 from ultimate_travel_agent.profiles import TravelerProfile
 from ultimate_travel_agent.route_optimizer import (
     OptimizedRoute,
@@ -356,6 +357,7 @@ INPUT_MODELS: dict[str, type[BaseModel]] = {
     "neighborhood-score": NeighborhoodScoreInput,
     "booking-handoff": BookingHandoffInput,
     "budget-total": BudgetRequest,
+    "plan-check": PlanCheckRequest,
     "trip-mode": TripModeRequest,
     "notify-webhook": NotifyWebhookInput,
 }
@@ -390,6 +392,7 @@ OUTPUT_MODELS: dict[str, type[BaseModel]] = {
     "neighborhood-score": NeighborhoodAssessment,
     "booking-handoff": BookingHandoff,
     "budget-total": BudgetSummary,
+    "plan-check": PlanCheckReport,
     "trip-mode": TripCompanionState,
     "notify-webhook": NotificationReceipt,
 }

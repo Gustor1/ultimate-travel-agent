@@ -399,6 +399,22 @@ TOOLS: list[Tool] = [
         ),
     ),
     Tool(
+        name="plan-check",
+        description=(
+            "Check a draft trip plan against the template rules (price statuses, one "
+            "block per day with travel times, budget arithmetic and cap, dated sources) "
+            "and list what to fix before handing it back."
+        ),
+        inputSchema=_input("plan-check"),
+        outputSchema=_output("plan-check"),
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+    ),
+    Tool(
         name="trip-mode",
         description="Compute the current trip state from an explicit timestamp.",
         inputSchema=_input("trip-mode"),

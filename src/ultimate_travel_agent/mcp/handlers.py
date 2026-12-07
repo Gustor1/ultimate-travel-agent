@@ -246,6 +246,10 @@ class ToolDispatcher:
             from ultimate_travel_agent.budget_table import BudgetRequest, build_budget_table
 
             return build_budget_table(cast(BudgetRequest, request))
+        if name == "plan-check":
+            from ultimate_travel_agent.plan_checks import PlanCheckRequest, run_plan_check
+
+            return run_plan_check(cast(PlanCheckRequest, request))
         if name == "trip-mode":
             from ultimate_travel_agent.trip_mode import TripModeRequest, build_trip_companion
 

@@ -598,6 +598,44 @@ def budget_total_cmd(args: argparse.Namespace) -> None:
         print(result.markdown, end="")
 
 
+def plan_check_cmd(args: argparse.Namespace) -> None:
+    """Run the plan template checks on a draft read from a file or stdin."""
+    import datetime as dt
+
+    from ultimate_travel_agent.plan_checks import PlanCheckRequest, run_plan_check
+
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    text = (
+        sys.stdin.read()
+        if args.plan in (None, "-")
+        else Path(args.plan).resolve().read_text(encoding="utf-8")
+    )
+    try:
+        request = PlanCheckRequest(
+            plan=text,
+            days=args.days,
+            start_date=dt.date.fromisoformat(args.start_date) if args.start_date else None,
+            budget_max=args.cap,
+            currency=args.currency,
+            budget_exclude_rows=args.exclude_rows,
+        )
+    except ValueError as exc:
+        print(f"plan-check: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+    report = run_plan_check(request)
+    if args.json:
+        print(report.model_dump_json(indent=2))
+    else:
+        for failure in report.failures:
+            print(f"[FIX] {failure.check_id}: {failure.detail}")
+        print(f"{report.passed}/{report.total} plan checks passed")
+    if report.failures:
+        raise SystemExit(1)
+
+
 def trip_mode_cmd(args: argparse.Namespace) -> None:
     """Show current item, next action, and offline readiness."""
     from ultimate_travel_agent.trip_mode import TripModeRequest, build_trip_companion
@@ -823,6 +861,22 @@ def main() -> None:
     budget_total_parser.add_argument("--lang", choices=["fr", "en"], default="fr")
     budget_total_parser.add_argument("--json", action="store_true", help="Print JSON")
 
+    plan_check_parser = subparsers.add_parser(
+        "plan-check",
+        help="Check a draft plan against the template rules before handing it back",
+    )
+    plan_check_parser.add_argument(
+        "plan", nargs="?", help="Plan Markdown file; omit or '-' to read stdin"
+    )
+    plan_check_parser.add_argument("--days", type=int, required=True)
+    plan_check_parser.add_argument("--start-date", help="First day of the brief, YYYY-MM-DD")
+    plan_check_parser.add_argument("--cap", type=float, help="The user's budget cap")
+    plan_check_parser.add_argument("--currency", default="EUR")
+    plan_check_parser.add_argument(
+        "--exclude-rows", help="Regex of budget rows the cap excludes, e.g. 'vols?'"
+    )
+    plan_check_parser.add_argument("--json", action="store_true")
+
     price_watch_parser = subparsers.add_parser(
         "price-watch", help="Assess a sourced flight or hotel price history"
     )
@@ -943,6 +997,8 @@ def main() -> None:
         booking_handoff_cmd(args)
     elif args.command == "budget-total":
         budget_total_cmd(args)
+    elif args.command == "plan-check":
+        plan_check_cmd(args)
     elif args.command == "trip-mode":
         trip_mode_cmd(args)
     elif args.command == "route-optimize":

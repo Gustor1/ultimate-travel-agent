@@ -1,6 +1,6 @@
 # MCP tools, schemas, and safety annotations
 
-The optional stdio server exposes 31 tools. Every declaration in
+The optional stdio server exposes 32 tools. Every declaration in
 `src/ultimate_travel_agent/mcp_tools.py` contains all four MCP safety hints as inline
 boolean literals so static analysers do not need to resolve helper functions.
 
@@ -15,7 +15,7 @@ The hints are advisory metadata, not an authorization boundary:
 
 | Tools | Read-only | Destructive | Idempotent | Open world |
 |---|---:|---:|---:|---:|
-| `list-skills`, `validate-skills`, `validate-dossier`, `validate-handoff`, `prompt-audit`, `normalize-source-url`, `profile-show`, `revalidation-plan`, `price-watch`, `flight-search-coverage`, `hotel-search-coverage`, `hotel-compare`, `hotel-mobility`, `compare-total-cost`, `budget-total`, `disruption-plan`, `adaptive-day`, `route-optimize`, `group-decide`, `neighborhood-score`, `booking-handoff`, `trip-mode` | true | false | true | false |
+| `list-skills`, `validate-skills`, `validate-dossier`, `validate-handoff`, `prompt-audit`, `normalize-source-url`, `profile-show`, `revalidation-plan`, `price-watch`, `flight-search-coverage`, `hotel-search-coverage`, `hotel-compare`, `hotel-mobility`, `compare-total-cost`, `budget-total`, `plan-check`, `disruption-plan`, `adaptive-day`, `route-optimize`, `group-decide`, `neighborhood-score`, `booking-handoff`, `trip-mode` | true | false | true | false |
 | `install-skills`, `profile-save`, `export-dossier`, `flight-search-plan`, `hotel-search-plan` | false | false | true | false |
 | `uninstall-skills` | false | true | true | false |
 | `connector-read` | true | false | true | true |
@@ -31,7 +31,7 @@ declared read-only. New integrations that only retrieve JSON should use
 
 ## Schemas
 
-All 31 tools have non-generic `inputSchema` and `outputSchema` values generated from
+All 32 tools have non-generic `inputSchema` and `outputSchema` values generated from
 Pydantic models in `mcp/schemas.py`. Request envelope models forbid unknown top-level
 fields. Nested business contracts reuse the existing domain models, including their
 enums, numeric limits, formats, regexes, required fields, and cross-field validators.

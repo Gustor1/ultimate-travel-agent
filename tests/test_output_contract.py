@@ -42,3 +42,15 @@ def test_every_source_line_keeps_its_retrieval_date_through_synthesis() -> None:
     assert "Every line carries its own date" in TEMPLATE
     orchestrator = ROOT / ".agents" / "skills" / "travel-orchestrator" / "SKILL.md"
     assert "retrieval date from the handoffs" in orchestrator.read_text(encoding="utf-8")
+
+
+def test_flight_days_give_a_duration() -> None:
+    assert "never `en vol` alone" in TEMPLATE
+
+
+def test_the_draft_is_checked_before_hand_back() -> None:
+    assert "ultimate-travel-agent plan-check --days" in TEMPLATE
+    tools = (ROOT / ".agents" / "shared" / "deterministic-tools.md").read_text(encoding="utf-8")
+    assert "`plan-check`" in tools
+    orchestrator = ROOT / ".agents" / "skills" / "travel-orchestrator" / "SKILL.md"
+    assert "Run `plan-check` on the draft" in orchestrator.read_text(encoding="utf-8")

@@ -46,6 +46,7 @@ EXPECTED_TOOL_NAMES: frozenset[str] = frozenset(
         "neighborhood-score",
         "booking-handoff",
         "budget-total",
+        "plan-check",
         "trip-mode",
         "notify-webhook",
     }
