@@ -12,6 +12,8 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from ultimate_travel_agent import __version__
 
 MANIFEST_FILE_NAME = ".ultimate-travel-agent-install.json"
@@ -148,8 +150,36 @@ def get_manifest(pack_root: Path | None = None) -> dict[str, Any]:
     return manifest
 
 
+def _skill_description(skill_file: Path) -> str:
+    """Return the ``description`` from a SKILL.md YAML frontmatter, or an empty string."""
+
+    text = skill_file.read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        return ""
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return ""
+    try:
+        frontmatter = yaml.safe_load(parts[1])
+    except yaml.YAMLError:
+        return ""
+    if not isinstance(frontmatter, dict):
+        return ""
+    return " ".join(str(frontmatter.get("description", "")).split())
+
+
 def list_available_skills(pack_root: Path | None = None) -> list[dict[str, Any]]:
-    return list(get_manifest(pack_root).get("skills", []))
+    """List bundled skills with the description read from each SKILL.md frontmatter."""
+
+    root = (pack_root or find_pack_root()).resolve()
+    base = root if (root / "manifest.json").exists() else root / ".agents"
+    skills = []
+    for entry in get_manifest(pack_root).get("skills", []):
+        skill = dict(entry)
+        if not skill.get("description"):
+            skill["description"] = _skill_description(_safe_join(base, str(entry["path"])))
+        skills.append(skill)
+    return skills
 
 
 def _backup_existing_file(

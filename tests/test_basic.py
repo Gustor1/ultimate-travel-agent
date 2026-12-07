@@ -77,3 +77,14 @@ def test_cli_list_skills():
     assert "source-verification" in result.stdout
     assert "travel-quality-control" in result.stdout
     assert "flight-search" in result.stdout
+    skill_lines = [line for line in result.stdout.splitlines() if line.startswith("  - ")]
+    assert len(skill_lines) == 15
+    assert all(line.split(": ", 1)[1].strip() for line in skill_lines), "empty description"
+
+
+def test_list_available_skills_reads_frontmatter_descriptions():
+    from ultimate_travel_agent.skills import list_available_skills
+
+    skills = {skill["name"]: skill for skill in list_available_skills()}
+    assert skills["flight-search"]["description"].startswith("Use for live flight comparison")
+    assert all(len(skill["description"]) > 20 for skill in skills.values())
