@@ -54,3 +54,11 @@ def test_the_draft_is_checked_before_hand_back() -> None:
     assert "`plan-check`" in tools
     orchestrator = ROOT / ".agents" / "skills" / "travel-orchestrator" / "SKILL.md"
     assert "Run `plan-check` on the draft" in orchestrator.read_text(encoding="utf-8")
+
+
+def test_standard_plans_run_in_one_session() -> None:
+    depth = (ROOT / ".agents" / "shared" / "planning-depth.md").read_text(encoding="utf-8")
+    assert "`quick` and `standard` run in one session" in depth
+    assert "Only `exhaustive` dispatches specialists as sub-agents" in depth
+    orchestrator = ROOT / ".agents" / "skills" / "travel-orchestrator" / "SKILL.md"
+    assert "launch sub-agents only in `exhaustive`" in orchestrator.read_text(encoding="utf-8")

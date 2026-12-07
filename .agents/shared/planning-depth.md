@@ -8,6 +8,8 @@ Choose one mode per run before discovery and record it in the brief. The mode bo
 | `standard` (default) | A real trip of up to ~2 weeks, one or two countries | Optional; keep claims and sources inline in the final answer | Bounded discovery plus primary verification of critical claims |
 | `exhaustive` | Multi-country, separate tickets, groups, high-stakes or user asks for an audit | Full `.travel-agent/runs/<run_id>/` protocol and `compact-handoff/v2` | Complete matrices from each specialist skill |
 
+**Agents.** `quick` and `standard` run in one session: the orchestrator reads each selected specialist skill and does its work itself, without launching sub-agents. Only `exhaustive` dispatches specialists as sub-agents through `multi-agent-orchestration`. On the measured briefs, one session matched the multi-agent score at about a third of the tokens and cost (`evals/RESULTS.md`).
+
 Escalate to `exhaustive` automatically for separate-ticket connections, multi-border routes, minors travelling with one parent, high altitude, or medical constraints. Tell the user which mode is active in one line and offer the other modes.
 
 ## Standard-mode bounds

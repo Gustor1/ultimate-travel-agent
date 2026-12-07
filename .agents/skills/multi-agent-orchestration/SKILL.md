@@ -1,6 +1,6 @@
 ---
 name: multi-agent-orchestration
-description: Use when multiple travel specialists must coordinate, fan in evidence, recover, or resume; do not use for a single self-contained research task.
+description: Use in `exhaustive` mode when multiple travel specialists must run as sub-agents, fan in evidence, recover, or resume; not for `quick` or `standard` plans, which run in one session, nor for a single self-contained research task.
 ---
 
 # Multi-Agent Orchestration
