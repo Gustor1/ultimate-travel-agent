@@ -15,7 +15,12 @@ EVIDENCE = (ROOT / ".agents" / "shared" / "evidence-policy.md").read_text(encodi
 
 def test_every_amount_carries_its_own_status_and_date() -> None:
     assert "Every amount, in every section, carries its status on its own line" in TEMPLATE
-    for label in ("(vérifié le JJ/MM/AAAA)", "(relevé le JJ/MM/AAAA)", "(estimation)", "(non coté)"):
+    for label in (
+        "(vérifié le JJ/MM/AAAA)",
+        "(relevé le JJ/MM/AAAA)",
+        "(estimation)",
+        "(non coté)",
+    ):
         assert label in TEMPLATE
     assert "does not date the lines below it" in TEMPLATE
     assert "each amount carries its own label and date" in EVIDENCE

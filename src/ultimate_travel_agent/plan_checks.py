@@ -234,9 +234,7 @@ def _dated_day_blocks(
     ``**Jeudi 7 :**``), numbered so that day 1 is the brief's first day."""
     markers: list[tuple[re.Match[str], int, int]] = []
     # (month, day) of the last heading; a month-less first heading takes the brief's month.
-    previous: tuple[int, int] | None = (
-        (start_date.month, start_date.day) if start_date else None
-    )
+    previous: tuple[int, int] | None = (start_date.month, start_date.day) if start_date else None
     for marker in _DATED_DAY_MARKER.finditer(section):
         day_of_month = int(marker.group(1))
         month = _month_of(marker.group(2))
@@ -264,16 +262,12 @@ def _dated_day_blocks(
                     last_ordinal += 365
         except ValueError:
             continue
-        previous = (month, day_of_month) if end_day is None else (
-            end_month or month, end_day
-        )
+        previous = (month, day_of_month) if end_day is None else (end_month or month, end_day)
         markers.append((marker, ordinal, last_ordinal))
     if not markers:
         return []
     start = (
-        dt.date(2001, start_date.month, start_date.day).toordinal()
-        if start_date
-        else markers[0][1]
+        dt.date(2001, start_date.month, start_date.day).toordinal() if start_date else markers[0][1]
     )
     blocks: list[tuple[int, int, str]] = []
     for index, (marker, ordinal, last_ordinal) in enumerate(markers):
@@ -321,7 +315,11 @@ def amount_in(text: str, currency: str) -> tuple[float, float] | None:
     for pattern in patterns:
         for match in re.finditer(pattern, text):
             low = parse_number(match.group("a"))
-            high = parse_number(match.group("b")) if "b" in match.groupdict() and match.group("b") else low
+            high = (
+                parse_number(match.group("b"))
+                if "b" in match.groupdict() and match.group("b")
+                else low
+            )
             if best is None or match.start() < best[0]:
                 best = (match.start(), low, high)
             break
@@ -479,9 +477,7 @@ def _check_budget_arithmetic(rule: dict[str, Any], plan: str) -> tuple[bool, str
         low_sum += value[0]
         high_sum += value[1]
         stated = _CENTRAL.search(" ".join(row))
-        central_sum += (
-            parse_number(stated.group(1)) if stated else (value[0] + value[1]) / 2
-        )
+        central_sum += parse_number(stated.group(1)) if stated else (value[0] + value[1]) / 2
     if totals == 0:
         return False, "budget table has no Total row"
     return True, f"{totals} total row(s) consistent"
@@ -581,7 +577,9 @@ def _run_check(check: dict[str, Any], plan: str) -> CheckResult:
     if check.get("section"):
         found = extract_section(plan, str(check["section"]))
         if found is None:
-            return CheckResult(check_id, False, f"section {check['section']!r} not found", criterion)
+            return CheckResult(
+                check_id, False, f"section {check['section']!r} not found", criterion
+            )
         text = found
 
     if isinstance(check.get("all_of"), list):

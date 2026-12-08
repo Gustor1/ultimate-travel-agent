@@ -96,8 +96,7 @@ def build_trip_companion(request: TripModeRequest) -> TripCompanionState:
             next_action = f"Leave now for {upcoming.title}: {upcoming.local_address}"
         else:
             next_action = (
-                f"Leave for {upcoming.title} at {depart_at.isoformat()}: "
-                f"{upcoming.local_address}"
+                f"Leave for {upcoming.title} at {depart_at.isoformat()}: {upcoming.local_address}"
             )
     else:
         next_action = "No remaining itinerary item"

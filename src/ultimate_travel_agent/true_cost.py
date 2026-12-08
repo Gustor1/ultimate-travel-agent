@@ -122,9 +122,7 @@ def compare_door_to_door_costs(
         missing = [category for category in required_categories if category not in categories]
         direct = sum((component.total for component in option.components), Decimal("0"))
         time_cost = (
-            Decimal(option.door_to_door_minutes)
-            / Decimal("60")
-            * value_of_time_per_hour
+            Decimal(option.door_to_door_minutes) / Decimal("60") * value_of_time_per_hour
         ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         risk_percent = (
             separate_ticket_reserve_percent

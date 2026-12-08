@@ -86,6 +86,4 @@ def test_webhook_requires_secret_and_blocks_cross_host_redirect() -> None:
 
 def test_webhook_endpoint_cannot_embed_credentials_or_be_generic() -> None:
     with pytest.raises(ValidationError, match="specific HTTPS"):
-        WebhookNotificationConfig(
-            notification_id="bad", endpoint="https://alerts.example"
-        )
+        WebhookNotificationConfig(notification_id="bad", endpoint="https://alerts.example")

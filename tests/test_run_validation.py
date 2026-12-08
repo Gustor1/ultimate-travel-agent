@@ -18,7 +18,9 @@ def _write_run(root: Path, *, ready: bool = True) -> None:
         "decisions": ["decisions/route.jsonl"],
         "checks": ["checks/quality.jsonl"],
     }
-    for name in (path for value in paths.values() for path in ([value] if isinstance(value, str) else value)):
+    for name in (
+        path for value in paths.values() for path in ([value] if isinstance(value, str) else value)
+    ):
         target = root / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("evidence\n", encoding="utf-8")
@@ -35,9 +37,7 @@ def _write_run(root: Path, *, ready: bool = True) -> None:
         "blockers": [],
         "artifacts": paths,
     }
-    (root / "manifest.yaml").write_text(
-        yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8"
-    )
+    (root / "manifest.yaml").write_text(yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8")
 
 
 def test_validate_run_accepts_consistent_manifest_and_artifacts(tmp_path: Path) -> None:

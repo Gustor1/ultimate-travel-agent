@@ -76,7 +76,9 @@ def test_compact_handoff_validator_returns_actionable_issues() -> None:
 
 def test_compact_handoff_json_schema_is_packaged_and_current() -> None:
     root = Path(__file__).resolve().parents[1]
-    schema_path = root / "src" / "ultimate_travel_agent" / "schemas" / "compact_handoff_v2.schema.json"
+    schema_path = (
+        root / "src" / "ultimate_travel_agent" / "schemas" / "compact_handoff_v2.schema.json"
+    )
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     assert schema["$id"].endswith("compact-handoff-v2.schema.json")
     assert schema["properties"]["schema"]["const"] == "compact-handoff/v2"

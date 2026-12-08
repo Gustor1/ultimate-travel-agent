@@ -103,8 +103,26 @@ def test_profile_corpus_and_atomic_round_trip(tmp_path: Path) -> None:
 
 def test_scoring_is_stable_explainable_and_exact() -> None:
     options = [
-        OptionMetrics(option_id="train", cost=70, duration=80, fatigue=90, reliability=85, flexibility=75, safety=95, carbon=100),
-        OptionMetrics(option_id="flight", cost=80, duration=95, fatigue=45, reliability=70, flexibility=50, safety=95, carbon=10),
+        OptionMetrics(
+            option_id="train",
+            cost=70,
+            duration=80,
+            fatigue=90,
+            reliability=85,
+            flexibility=75,
+            safety=95,
+            carbon=100,
+        ),
+        OptionMetrics(
+            option_id="flight",
+            cost=80,
+            duration=95,
+            fatigue=45,
+            reliability=70,
+            flexibility=50,
+            safety=95,
+            carbon=10,
+        ),
     ]
     ranked = score_options(options)
     assert ranked[0].option_id == "train"
@@ -118,7 +136,11 @@ def test_uncertainty_detects_conflicts_and_critical_gaps() -> None:
     dossier.claims[0].confidence = 0
     dossier.claims.append(
         dossier.claims[0].model_copy(
-            update={"claim_id": "metro.closed", "conflicts_with": ["metro.hours"], "critical": False}
+            update={
+                "claim_id": "metro.closed",
+                "conflicts_with": ["metro.hours"],
+                "critical": False,
+            }
         )
     )
     dossier.claims[0].conflicts_with = ["metro.closed"]
@@ -130,16 +152,47 @@ def test_uncertainty_detects_conflicts_and_critical_gaps() -> None:
 
 
 def test_geography_time_and_profile_limits() -> None:
-    lisbon = Place(place_id="lis", name="Lisbon", latitude=38.7223, longitude=-9.1393, timezone="Europe/Lisbon")
-    sintra = Place(place_id="sin", name="Sintra", latitude=38.8029, longitude=-9.3817, timezone="Europe/Lisbon")
-    cascais = Place(place_id="cas", name="Cascais", latitude=38.6979, longitude=-9.4215, timezone="Europe/Lisbon")
+    lisbon = Place(
+        place_id="lis", name="Lisbon", latitude=38.7223, longitude=-9.1393, timezone="Europe/Lisbon"
+    )
+    sintra = Place(
+        place_id="sin", name="Sintra", latitude=38.8029, longitude=-9.3817, timezone="Europe/Lisbon"
+    )
+    cascais = Place(
+        place_id="cas",
+        name="Cascais",
+        latitude=38.6979,
+        longitude=-9.4215,
+        timezone="Europe/Lisbon",
+    )
     stops = [
-        PlannedStop(stop_id="a", place=lisbon, start=datetime(2027, 4, 15, 9, tzinfo=timezone.utc), end=datetime(2027, 4, 15, 11, tzinfo=timezone.utc), walking_km="3"),
-        PlannedStop(stop_id="b", place=sintra, start=datetime(2027, 4, 15, 11, tzinfo=timezone.utc), end=datetime(2027, 4, 15, 15, tzinfo=timezone.utc), walking_km="4"),
-        PlannedStop(stop_id="c", place=cascais, start=datetime(2027, 4, 15, 16, tzinfo=timezone.utc), end=datetime(2027, 4, 15, 19, tzinfo=timezone.utc), walking_km="3"),
+        PlannedStop(
+            stop_id="a",
+            place=lisbon,
+            start=datetime(2027, 4, 15, 9, tzinfo=timezone.utc),
+            end=datetime(2027, 4, 15, 11, tzinfo=timezone.utc),
+            walking_km="3",
+        ),
+        PlannedStop(
+            stop_id="b",
+            place=sintra,
+            start=datetime(2027, 4, 15, 11, tzinfo=timezone.utc),
+            end=datetime(2027, 4, 15, 15, tzinfo=timezone.utc),
+            walking_km="4",
+        ),
+        PlannedStop(
+            stop_id="c",
+            place=cascais,
+            start=datetime(2027, 4, 15, 16, tzinfo=timezone.utc),
+            end=datetime(2027, 4, 15, 19, tzinfo=timezone.utc),
+            walking_km="3",
+        ),
     ]
     assert len(optimize_stop_order(stops)) == 3
-    analysis = analyze_route(stops, TravelerProfile(profile_id="slow", daily_walking_km="5", max_daily_activity_hours="7"))
+    analysis = analyze_route(
+        stops,
+        TravelerProfile(profile_id="slow", daily_walking_km="5", max_daily_activity_hours="7"),
+    )
     assert len(analysis.issues) >= 2
     assert connection_is_safe(stops[0].end, stops[1].start, 0)
     assert jet_lag_recovery_days("Europe/Paris", "Asia/Tokyo", date(2027, 4, 15)) == 3
@@ -157,22 +210,59 @@ def test_progressive_research_gates() -> None:
 
 def test_budget_scenarios_and_decisions() -> None:
     estimates = [
-        CostEstimate(item_id="hotel", category="lodging", currency="EUR", low="400", likely="500", high="650"),
-        CostEstimate(item_id="train", category="transport", currency="GBP", low="80", likely="100", high="140"),
+        CostEstimate(
+            item_id="hotel", category="lodging", currency="EUR", low="400", likely="500", high="650"
+        ),
+        CostEstimate(
+            item_id="train",
+            category="transport",
+            currency="GBP",
+            low="80",
+            likely="100",
+            high="140",
+        ),
     ]
-    rate = ExchangeRate(from_currency="GBP", to_currency="EUR", rate="1.20", observed_at="2026-09-19T10:00:00Z", source="ECB")
+    rate = ExchangeRate(
+        from_currency="GBP",
+        to_currency="EUR",
+        rate="1.20",
+        observed_at="2026-09-19T10:00:00Z",
+        source="ECB",
+    )
     summary = calculate_budget(estimates, "EUR", [rate], category_caps={"lodging": Decimal("450")})
     assert summary.likely == Decimal("620.00")
     assert summary.likely_with_reserve == Decimal("713.00")
     assert summary.issues
     rows = compare_scenarios(
         [
-            PlanScenario(scenario_id="comfort", style="comfort", option_ids=["hotel"], cost="900", duration_hours="5", fatigue=20, quality=95),
-            PlanScenario(scenario_id="economy", style="economy", option_ids=["hostel"], cost="300", duration_hours="7", fatigue=60, quality=60),
+            PlanScenario(
+                scenario_id="comfort",
+                style="comfort",
+                option_ids=["hotel"],
+                cost="900",
+                duration_hours="5",
+                fatigue=20,
+                quality=95,
+            ),
+            PlanScenario(
+                scenario_id="economy",
+                style="economy",
+                option_ids=["hostel"],
+                cost="300",
+                duration_hours="7",
+                fatigue=60,
+                quality=60,
+            ),
         ]
     )
     assert [row["scenario_id"] for row in rows] == ["economy", "comfort"]
-    decision = DecisionRecord(decision_id="lodging", topic="Hotel", chosen="A", reasons=["quiet"], decided_at="2026-09-19T10:00:00Z")
+    decision = DecisionRecord(
+        decision_id="lodging",
+        topic="Hotel",
+        chosen="A",
+        reasons=["quiet"],
+        decided_at="2026-09-19T10:00:00Z",
+    )
     assert upsert_decision([], decision) == [decision]
 
 
@@ -232,9 +322,7 @@ def test_price_watch_detects_target_drop_and_stale_data() -> None:
 
 
 def test_price_watch_rejects_mixed_or_future_observations() -> None:
-    watch = PriceWatch(
-        watch_id="hotel-paris", subject="hotel", currency="EUR", target_price="400"
-    )
+    watch = PriceWatch(watch_id="hotel-paris", subject="hotel", currency="EUR", target_price="400")
     wrong = PriceObservation(
         watch_id="other",
         amount="450",
@@ -243,9 +331,7 @@ def test_price_watch_rejects_mixed_or_future_observations() -> None:
         source_id="hotel-source",
     )
     with pytest.raises(ValueError, match="must match"):
-        assess_price_watch(
-            watch, [wrong], now=datetime(2026, 9, 19, 11, tzinfo=timezone.utc)
-        )
+        assess_price_watch(watch, [wrong], now=datetime(2026, 9, 19, 11, tzinfo=timezone.utc))
 
 
 def test_price_alert_scheduler_deduplicates_with_cooldown() -> None:

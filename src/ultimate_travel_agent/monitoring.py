@@ -54,9 +54,7 @@ def build_revalidation_plan(
                 claim_id=claim.claim_id,
             )
         )
-    recurring: tuple[
-        tuple[Literal["formalities", "weather", "disruptions"], int, str], ...
-    ] = (
+    recurring: tuple[tuple[Literal["formalities", "weather", "disruptions"], int, str], ...] = (
         ("formalities", 30, "Recheck entry, health, and document rules"),
         ("weather", 3, "Refresh forecast and packing advice"),
         ("disruptions", 1, "Check transport and local disruptions"),
@@ -181,8 +179,7 @@ def assess_price_watch(
     if current_time.tzinfo is None:
         raise ValueError("now must be timezone-aware")
     if any(
-        item.watch_id != watch.watch_id or item.currency != watch.currency
-        for item in observations
+        item.watch_id != watch.watch_id or item.currency != watch.currency for item in observations
     ):
         raise ValueError("all observations must match watch_id and currency")
     if not observations:
@@ -198,9 +195,7 @@ def assess_price_watch(
     age = current_time - latest.observed_at
     threshold = watch.change_threshold_percent
     if age > timedelta(hours=watch.maximum_age_hours):
-        status: Literal["target_reached", "price_drop", "price_rise", "monitor", "stale"] = (
-            "stale"
-        )
+        status: Literal["target_reached", "price_drop", "price_rise", "monitor", "stale"] = "stale"
         message = "latest price is stale; refresh before making a decision"
     elif latest.amount <= watch.target_price:
         status = "target_reached"
@@ -244,8 +239,7 @@ def schedule_price_watch(
     alert: PriceAlertEvent | None = None
     cooldown_passed = (
         previous.last_notified_at is None
-        or current_time - previous.last_notified_at
-        >= timedelta(hours=active_policy.cooldown_hours)
+        or current_time - previous.last_notified_at >= timedelta(hours=active_policy.cooldown_hours)
     )
     should_notify = assessment.status in active_policy.notify_on and (
         assessment.status != previous.last_status or cooldown_passed

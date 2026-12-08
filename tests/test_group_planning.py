@@ -18,12 +18,8 @@ def test_group_ranking_balances_average_and_worst_experience() -> None:
     result = rank_group_options(
         _options(),
         [
-            ParticipantBallot(
-                participant_id="alice", scores={"beach": 100, "city": 75}
-            ),
-            ParticipantBallot(
-                participant_id="bob", scores={"beach": 20, "city": 75}
-            ),
+            ParticipantBallot(participant_id="alice", scores={"beach": 100, "city": 75}),
+            ParticipantBallot(participant_id="bob", scores={"beach": 20, "city": 75}),
         ],
     )
     assert result.preferred_option_id == "city"
@@ -35,9 +31,7 @@ def test_hard_veto_cannot_be_overridden_by_majority() -> None:
     result = rank_group_options(
         _options(),
         [
-            ParticipantBallot(
-                participant_id="alice", scores={"beach": 100, "city": 60}
-            ),
+            ParticipantBallot(participant_id="alice", scores={"beach": 100, "city": 60}),
             ParticipantBallot(
                 participant_id="bob",
                 scores={"beach": 100, "city": 60},
@@ -55,8 +49,6 @@ def test_group_ballots_must_be_complete_and_unique() -> None:
             _options(),
             [ParticipantBallot(participant_id="alice", scores={"beach": 90})],
         )
-    ballot = ParticipantBallot(
-        participant_id="alice", scores={"beach": 90, "city": 80}
-    )
+    ballot = ParticipantBallot(participant_id="alice", scores={"beach": 90, "city": 80})
     with pytest.raises(ValueError, match="participant_id"):
         rank_group_options(_options(), [ballot, ballot])

@@ -19,10 +19,7 @@ ROOT_ENVIRONMENT_VARIABLE = "ULTIMATE_TRAVEL_AGENT_MCP_ROOT"
 
 
 def create_server(root: Path | None = None) -> Server:
-    active_root = (
-        root
-        or Path(os.environ.get(ROOT_ENVIRONMENT_VARIABLE, os.getcwd()))
-    ).resolve()
+    active_root = (root or Path(os.environ.get(ROOT_ENVIRONMENT_VARIABLE, os.getcwd()))).resolve()
     dispatcher = ToolDispatcher(active_root)
     server = Server(
         "ultimate-travel-agent",

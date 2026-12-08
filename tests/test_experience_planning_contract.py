@@ -11,13 +11,16 @@ def _skill(name: str) -> str:
 
 def test_full_trip_can_progress_without_live_airfare() -> None:
     orchestrator = _skill("travel-orchestrator")
-    workflow = (AGENTS / "workflows" / "plan-complete-trip.md").read_text(
-        encoding="utf-8"
-    )
+    workflow = (AGENTS / "workflows" / "plan-complete-trip.md").read_text(encoding="utf-8")
 
-    assert "Use `flight-search` when the user requests fares or flight choice controls dates/route" in orchestrator
+    assert (
+        "Use `flight-search` when the user requests fares or flight choice controls dates/route"
+        in orchestrator
+    )
     assert "keep air costs and schedules unverified" in orchestrator
-    assert "candidate dates, which may come from the user's brief without `flight-search`" in workflow
+    assert (
+        "candidate dates, which may come from the user's brief without `flight-search`" in workflow
+    )
     assert "keep booking readiness false" in workflow
 
 

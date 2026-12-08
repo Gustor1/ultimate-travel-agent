@@ -13,7 +13,13 @@ from ultimate_travel_agent.contracts import TravelDossierV1
 
 
 def _ics_escape(value: object) -> str:
-    return str(value).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    return (
+        str(value)
+        .replace("\\", "\\\\")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+        .replace("\n", "\\n")
+    )
 
 
 def _ics_datetime(value: object) -> str:
@@ -102,21 +108,29 @@ def export_offline_bundle(dossier: TravelDossierV1) -> dict[str, Any]:
 def export_mobile_html(dossier: TravelDossierV1) -> str:
     """Create a self-contained responsive summary with safe direct links."""
 
-    itinerary = "".join(
-        f"<li><strong>{escape(str(item.get('title', 'Plan item')))}</strong>"
-        f"<br><small>{escape(str(item.get('start', '')))} — "
-        f"{escape(str(item.get('end', '')))}</small></li>"
-        for item in dossier.itinerary
-    ) or "<li>No itinerary items</li>"
-    links = "".join(
-        f'<li><a href="{escape(str(source.url), quote=True)}">'
-        f"{escape(source.name)}</a></li>"
-        for source in dossier.sources
-    ) or "<li>No source links</li>"
-    checks = "".join(
-        f"<li>☐ {escape(item)}</li>"
-        for item in [*dossier.verification_required, *dossier.readiness.blockers]
-    ) or "<li>☑ No unresolved checks</li>"
+    itinerary = (
+        "".join(
+            f"<li><strong>{escape(str(item.get('title', 'Plan item')))}</strong>"
+            f"<br><small>{escape(str(item.get('start', '')))} — "
+            f"{escape(str(item.get('end', '')))}</small></li>"
+            for item in dossier.itinerary
+        )
+        or "<li>No itinerary items</li>"
+    )
+    links = (
+        "".join(
+            f'<li><a href="{escape(str(source.url), quote=True)}">{escape(source.name)}</a></li>'
+            for source in dossier.sources
+        )
+        or "<li>No source links</li>"
+    )
+    checks = (
+        "".join(
+            f"<li>☐ {escape(item)}</li>"
+            for item in [*dossier.verification_required, *dossier.readiness.blockers]
+        )
+        or "<li>☑ No unresolved checks</li>"
+    )
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Travel plan</title><style>body{{font:16px system-ui;max-width:48rem;margin:auto;padding:1rem;line-height:1.5}}li{{margin:.6rem 0}}a{{overflow-wrap:anywhere}}@media(prefers-color-scheme:dark){{body{{background:#111;color:#eee}}a{{color:#8cc8ff}}}}</style>
@@ -131,7 +145,9 @@ def export_pdf(dossier: TravelDossierV1) -> bytes:
     """Produce a dependency-free, text-only PDF summary."""
 
     raw_lines = [dossier.summary, "", *dossier.recommendations, "", *dossier.risks]
-    lines = [re.sub(r"\s+", " ", str(line)).strip()[:100] for line in raw_lines if str(line).strip()]
+    lines = [
+        re.sub(r"\s+", " ", str(line)).strip()[:100] for line in raw_lines if str(line).strip()
+    ]
     commands = ["BT", "/F1 11 Tf", "50 790 Td"]
     for index, line in enumerate(lines[:42]):
         if index:

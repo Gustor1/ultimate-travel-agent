@@ -50,9 +50,7 @@ def test_trip_mode_warns_when_departure_buffer_started() -> None:
     state = build_trip_companion(
         TripModeRequest(
             now="2027-05-10T13:45:00+09:00",
-            items=[
-                _item("train", "2027-05-10T14:00:00+09:00", "2027-05-10T15:00:00+09:00")
-            ],
+            items=[_item("train", "2027-05-10T14:00:00+09:00", "2027-05-10T15:00:00+09:00")],
             emergency_contacts=[_contact()],
             offline_map_available=True,
             offline_documents_available=True,

@@ -165,7 +165,9 @@ def build_budget_table(request: BudgetRequest) -> BudgetSummary:
             )
         elif total_low > request.cap:
             verdict = labels["over_low"].format(
-                cap=format_amount(request.cap), cur=cur, excess=format_amount(total_low - request.cap)
+                cap=format_amount(request.cap),
+                cur=cur,
+                excess=format_amount(total_low - request.cap),
             )
         else:
             verdict = labels["over"].format(

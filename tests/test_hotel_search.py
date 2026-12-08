@@ -329,9 +329,7 @@ def test_hotel_mobility_scores_real_weighted_destinations() -> None:
             weight="3",
             needed_departure_local="06:00",
         ),
-        MobilityAnchor(
-            anchor_id="museum", name="Museum", category="activity", weight="1"
-        ),
+        MobilityAnchor(anchor_id="museum", name="Museum", category="activity", weight="1"),
     ]
     assessment = assess_hotel_mobility(
         anchors,
@@ -365,9 +363,7 @@ def test_hotel_mobility_blocks_uncovered_hours_and_accessibility() -> None:
 
 
 def test_hotel_mobility_flags_missing_required_anchor() -> None:
-    anchor = MobilityAnchor(
-        anchor_id="center", name="Center", category="city_center"
-    )
+    anchor = MobilityAnchor(anchor_id="center", name="Center", category="city_center")
     assessment = assess_hotel_mobility([anchor], [])
     assert not assessment.complete
     assert assessment.score == 0

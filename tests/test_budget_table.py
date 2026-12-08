@@ -25,7 +25,12 @@ def _request(**overrides: object) -> BudgetRequest:
     data: dict[str, object] = {
         "currency": "EUR",
         "lines": [
-            BudgetLine(label="Vols", low=Decimal("1800"), high=Decimal("2400"), status="relevé le 06/12/2026"),
+            BudgetLine(
+                label="Vols",
+                low=Decimal("1800"),
+                high=Decimal("2400"),
+                status="relevé le 06/12/2026",
+            ),
             BudgetLine(label="Hôtels", low=Decimal("350"), status="estimation"),
             BudgetLine(label="Métro", low=Decimal("8.6"), status="estimation"),
         ],

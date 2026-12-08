@@ -283,9 +283,7 @@ def calculate_budget(
 ) -> BudgetSummary:
     """Consolidate low/likely/high costs with dated FX rates and reserve."""
 
-    rate_map = {
-        (rate.from_currency, rate.to_currency): rate.rate for rate in exchange_rates or []
-    }
+    rate_map = {(rate.from_currency, rate.to_currency): rate.rate for rate in exchange_rates or []}
     totals = {"low": Decimal("0"), "likely": Decimal("0"), "high": Decimal("0")}
     categories: dict[str, Decimal] = {}
     issues: list[str] = []
@@ -302,7 +300,9 @@ def calculate_budget(
         for field in totals:
             totals[field] += getattr(estimate, field) * rate
         converted_likely = estimate.likely * rate
-        categories[estimate.category] = categories.get(estimate.category, Decimal("0")) + converted_likely
+        categories[estimate.category] = (
+            categories.get(estimate.category, Decimal("0")) + converted_likely
+        )
     for category, cap in (category_caps or {}).items():
         if categories.get(category, Decimal("0")) > cap:
             issues.append(f"category {category} exceeds cap {cap} {target_currency}")

@@ -271,7 +271,9 @@ def test_exchange_rate_lines_are_not_prices() -> None:
 def test_one_retrieval_date_for_the_whole_source_list() -> None:
     plan = build_plan(SENEGAL).replace(" (consulté le 2026-12-01)", "")
     assert "dated-sources" in failed_ids(SENEGAL, plan)
-    plan = plan.replace("## Sources\n", "## Sources\nConsultées le 6/12/2026 sauf mention contraire.\n")
+    plan = plan.replace(
+        "## Sources\n", "## Sources\nConsultées le 6/12/2026 sauf mention contraire.\n"
+    )
     assert "dated-sources" not in failed_ids(SENEGAL, plan)
 
 

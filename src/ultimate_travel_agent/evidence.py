@@ -27,7 +27,9 @@ def canonicalize_source_url(url: str) -> str:
         port = parsed.port
     except ValueError as exc:
         raise ValueError("source URL contains an invalid port") from exc
-    if port is not None and not ((scheme == "https" and port == 443) or (scheme == "http" and port == 80)):
+    if port is not None and not (
+        (scheme == "https" and port == 443) or (scheme == "http" and port == 80)
+    ):
         host = f"{host}:{port}"
 
     semantic_pairs = {

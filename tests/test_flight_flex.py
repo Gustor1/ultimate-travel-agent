@@ -22,17 +22,14 @@ from ultimate_travel_agent.flight_flex import (
 
 
 def _load_request(name: str) -> FlightSearchRequest:
-    data = yaml.safe_load(
-        Path(f"examples/flight-search/{name}.yaml").read_text(encoding="utf-8")
-    )
+    data = yaml.safe_load(Path(f"examples/flight-search/{name}.yaml").read_text(encoding="utf-8"))
     return FlightSearchRequest.model_validate(data)
 
 
 def test_hong_kong_generates_complete_four_pass_matrix() -> None:
     plan = generate_flight_search_plan(_load_request("hong-kong-flexible"))
     counts = {
-        number: sum(cell.pass_number == number for cell in plan.cells)
-        for number in range(1, 5)
+        number: sum(cell.pass_number == number for cell in plan.cells) for number in range(1, 5)
     }
     assert counts == {1: 1, 2: 2, 3: 48, 4: 96}
     assert len(plan.cells) == len({cell.cell_id for cell in plan.cells}) == 147
@@ -42,9 +39,7 @@ def test_hong_kong_generates_complete_four_pass_matrix() -> None:
     }
     assert all(cell.cross_border for cell in plan.cells if cell.pass_number in {2, 4})
     assert max(abs(cell.outbound_shift_days) for cell in plan.cells) == 3
-    assert max(
-        abs(cell.return_shift_days or 0) for cell in plan.cells
-    ) == 3
+    assert max(abs(cell.return_shift_days or 0) for cell in plan.cells) == 3
 
 
 def test_shanghai_gateways_use_real_airport_codes_and_full_grid() -> None:
@@ -243,9 +238,7 @@ def test_offer_arithmetic_ranking_and_self_transfer_risks() -> None:
     assert ranked[0].retained
     assert "baggage reclaim and recheck required" in ranked[0].reasons
     with pytest.raises(ValidationError, match="below the minimum"):
-        alternative.model_copy(
-            update={"connection_minutes": 60}
-        ).__class__.model_validate(
+        alternative.model_copy(update={"connection_minutes": 60}).__class__.model_validate(
             {**alternative.model_dump(), "connection_minutes": 60}
         )
 

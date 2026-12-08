@@ -142,8 +142,7 @@ def optimize_route_with_windows(
                 best = candidate
     if best is None:
         issues = [
-            f"missing travel time: {from_id} -> {to_id}"
-            for from_id, to_id in sorted(missing_legs)
+            f"missing travel time: {from_id} -> {to_id}" for from_id, to_id in sorted(missing_legs)
         ]
         if not issues:
             issues.append("no route satisfies all visit windows and fixed appointments")

@@ -115,9 +115,7 @@ class FlightSearchRequest(BaseModel):
         if not self.arrival_airports_flexible and self.alternative_gateways:
             raise ValueError("alternative gateways require arrival_airports_flexible=true")
         if not self.departure_airports_flexible and self.alternative_origin_airports:
-            raise ValueError(
-                "alternative origins require departure_airports_flexible=true"
-            )
+            raise ValueError("alternative origins require departure_airports_flexible=true")
         codes = [gateway.airport_code for gateway in self.alternative_gateways]
         if self.principal_airport in codes:
             raise ValueError("principal airport cannot also be an alternative gateway")
@@ -203,9 +201,7 @@ def _cell(
     )
     return_text = returning.isoformat() if returning else "one-way"
     return FlightSearchCell(
-        cell_id=(
-            f"p{pass_number}-{origin}-{arrival}-{outbound.isoformat()}-{return_text}"
-        ),
+        cell_id=(f"p{pass_number}-{origin}-{arrival}-{outbound.isoformat()}-{return_text}"),
         pass_number=pass_number,
         origin_airport=origin,
         arrival_airport=arrival,
@@ -481,9 +477,7 @@ def evaluate_flight_offers(
     evaluated: list[EvaluatedFlightOffer] = []
     for offer in offers:
         assert offer.door_to_door_total is not None
-        saving = (baseline.door_to_door_total - offer.door_to_door_total).quantize(
-            Decimal("0.01")
-        )
+        saving = (baseline.door_to_door_total - offer.door_to_door_total).quantize(Decimal("0.01"))
         percent = (
             saving / baseline.door_to_door_total * Decimal("100")
             if baseline.door_to_door_total

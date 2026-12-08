@@ -168,9 +168,7 @@ OpenUrl = Callable[[Request, int], HttpResponse]
 
 
 def _same_host(first: str, second: str) -> bool:
-    return (urlparse(first).hostname or "").lower() == (
-        urlparse(second).hostname or ""
-    ).lower()
+    return (urlparse(first).hostname or "").lower() == (urlparse(second).hostname or "").lower()
 
 
 def _build_url(config: ConnectorConfig, request: ConnectorRequest, secret: str | None) -> str:
@@ -182,7 +180,10 @@ def _build_url(config: ConnectorConfig, request: ConnectorRequest, secret: str |
         raise ValueError("connector request cannot change host")
     parsed = urlparse(url)
     query = list(parse_qsl(parsed.query, keep_blank_values=True))
-    query.extend((key, str(value).lower() if isinstance(value, bool) else str(value)) for key, value in request.query.items())
+    query.extend(
+        (key, str(value).lower() if isinstance(value, bool) else str(value))
+        for key, value in request.query.items()
+    )
     if config.auth_mode == "query_env" and secret is not None:
         query.append((config.auth_query_parameter, secret))
     return urlunparse(parsed._replace(query=urlencode(query)))
@@ -212,7 +213,9 @@ def execute_json_connector(
     env = environment if environment is not None else os.environ
     secret = env.get(config.credential_env, "") if config.credential_env else None
     if config.auth_mode != "none" and not secret:
-        raise ValueError(f"missing connector credential environment variable: {config.credential_env}")
+        raise ValueError(
+            f"missing connector credential environment variable: {config.credential_env}"
+        )
     url = _build_url(config, request, secret)
     headers = {"Accept": "application/json", "User-Agent": "ultimate-travel-agent/1"}
     headers.update(request.headers)
@@ -313,14 +316,10 @@ def normalize_connector_result(
         for mapping in spec.mappings:
             try:
                 raw_value = _read_path(raw_record, mapping.source_path)
-                normalized[mapping.target_field] = _normalize_value(
-                    raw_value, mapping.data_type
-                )
+                normalized[mapping.target_field] = _normalize_value(raw_value, mapping.data_type)
             except (KeyError, ValueError) as exc:
                 if mapping.required:
-                    issues.append(
-                        f"record {index} field {mapping.target_field}: {exc}"
-                    )
+                    issues.append(f"record {index} field {mapping.target_field}: {exc}")
                 else:
                     normalized[mapping.target_field] = None
         if not any(issue.startswith(f"record {index} ") for issue in issues):

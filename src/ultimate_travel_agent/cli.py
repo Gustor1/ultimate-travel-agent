@@ -228,9 +228,7 @@ def export_dossier_cmd(args: argparse.Namespace) -> None:
     from ultimate_travel_agent.contracts import validate_travel_dossier
     from ultimate_travel_agent.exports import serialize_export
 
-    passed, issues, dossier = validate_travel_dossier(
-        _load_mapping(Path(args.input).resolve())
-    )
+    passed, issues, dossier = validate_travel_dossier(_load_mapping(Path(args.input).resolve()))
     if dossier is None or not passed:
         raise ValueError(f"invalid dossier: {'; '.join(issues)}")
     output = Path(args.output).resolve()
@@ -246,9 +244,7 @@ def revalidation_plan_cmd(args: argparse.Namespace) -> None:
     from ultimate_travel_agent.contracts import validate_travel_dossier
     from ultimate_travel_agent.monitoring import build_revalidation_plan
 
-    passed, issues, dossier = validate_travel_dossier(
-        _load_mapping(Path(args.input).resolve())
-    )
+    passed, issues, dossier = validate_travel_dossier(_load_mapping(Path(args.input).resolve()))
     if dossier is None or not passed:
         raise ValueError(f"invalid dossier: {'; '.join(issues)}")
     tasks = build_revalidation_plan(dossier, date.fromisoformat(args.departure))
@@ -262,16 +258,13 @@ def flight_search_plan_cmd(args: argparse.Namespace) -> None:
         generate_flight_search_plan,
     )
 
-    request = FlightSearchRequest.model_validate(
-        _load_mapping(Path(args.input).resolve())
-    )
+    request = FlightSearchRequest.model_validate(_load_mapping(Path(args.input).resolve()))
     plan = generate_flight_search_plan(request)
     output = Path(args.output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(plan.model_dump_json(indent=2), encoding="utf-8")
     counts = {
-        number: sum(cell.pass_number == number for cell in plan.cells)
-        for number in range(1, 5)
+        number: sum(cell.pass_number == number for cell in plan.cells) for number in range(1, 5)
     }
     print(f"Flight search plan saved: {output}; cells by pass: {counts}")
 
@@ -284,9 +277,7 @@ def flight_search_coverage_cmd(args: argparse.Namespace) -> None:
     )
 
     plan = FlightSearchPlan.model_validate(_load_mapping(Path(args.input).resolve()))
-    report = assess_search_coverage(
-        plan, require_booking_evidence=args.booking_ready
-    )
+    report = assess_search_coverage(plan, require_booking_evidence=args.booking_ready)
     print(report.model_dump_json(indent=2))
     if not report.complete or (args.booking_ready and not report.booking_ready):
         raise SystemExit(1)
@@ -376,9 +367,7 @@ def compare_total_cost_cmd(args: argparse.Namespace) -> None:
 
     data = _load_mapping(Path(args.input).resolve())
     options = TypeAdapter(list[DoorToDoorOption]).validate_python(data.get("options"))
-    categories = TypeAdapter(list[CostCategory]).validate_python(
-        data.get("required_categories")
-    )
+    categories = TypeAdapter(list[CostCategory]).validate_python(data.get("required_categories"))
     result = compare_door_to_door_costs(
         options,
         required_categories=categories,
@@ -407,9 +396,7 @@ def price_watch_cmd(args: argparse.Namespace) -> None:
 
     data = _load_mapping(Path(args.input).resolve())
     watch = PriceWatch.model_validate(data.get("watch"))
-    observations = TypeAdapter(list[PriceObservation]).validate_python(
-        data.get("observations")
-    )
+    observations = TypeAdapter(list[PriceObservation]).validate_python(data.get("observations"))
     if "policy" in data or "state" in data:
         policy = PriceAlertPolicy.model_validate(data.get("policy", {}))
         state = PriceAlertState.model_validate(data.get("state", {}))
@@ -658,9 +645,7 @@ def route_optimize_cmd(args: argparse.Namespace) -> None:
 
     data = _load_mapping(Path(args.input).resolve())
     visits = TypeAdapter(list[RouteVisit]).validate_python(data.get("visits"))
-    travel_times = TypeAdapter(list[SourcedTravelTime]).validate_python(
-        data.get("travel_times")
-    )
+    travel_times = TypeAdapter(list[SourcedTravelTime]).validate_python(data.get("travel_times"))
     origin_id = data.get("origin_id")
     day_start = data.get("day_start")
     day_end = data.get("day_end")
@@ -775,9 +760,7 @@ def main() -> None:
     )
     profile_show_parser.add_argument("path", help="Profile JSON path")
 
-    export_parser = subparsers.add_parser(
-        "export-dossier", help="Export a valid dossier"
-    )
+    export_parser = subparsers.add_parser("export-dossier", help="Export a valid dossier")
     export_parser.add_argument("input", help="Input JSON/YAML dossier")
     export_parser.add_argument("output", help="Output artifact path")
     export_parser.add_argument(
@@ -833,9 +816,7 @@ def main() -> None:
         "hotel-mobility", help="Score hotel transit to real trip anchors"
     )
     hotel_mobility_parser.add_argument("input", help="Mobility JSON/YAML payload")
-    hotel_mobility_parser.add_argument(
-        "--maximum-walking-minutes", type=int, default=15
-    )
+    hotel_mobility_parser.add_argument("--maximum-walking-minutes", type=int, default=15)
     hotel_mobility_parser.add_argument("--step-free-required", action="store_true")
 
     total_cost_parser = subparsers.add_parser(
@@ -907,9 +888,7 @@ def main() -> None:
     )
     adaptive_parser.add_argument("input", help="Adaptive day JSON/YAML payload")
 
-    group_parser = subparsers.add_parser(
-        "group-decide", help="Rank group options with hard vetoes"
-    )
+    group_parser = subparsers.add_parser("group-decide", help="Rank group options with hard vetoes")
     group_parser.add_argument("input", help="Group decision JSON/YAML payload")
 
     neighborhood_parser = subparsers.add_parser(

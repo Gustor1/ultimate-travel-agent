@@ -34,9 +34,7 @@ _STATUS_CONFIDENCE = {
 }
 
 
-def assess_uncertainty(
-    dossier: TravelDossierV1, today: date | None = None
-) -> UncertaintyReport:
+def assess_uncertainty(dossier: TravelDossierV1, today: date | None = None) -> UncertaintyReport:
     """Produce deterministic claim confidence and unresolved contradiction gates."""
 
     current = today or date.today()
@@ -48,9 +46,7 @@ def assess_uncertainty(
     for claim in dossier.claims:
         issues: list[str] = []
         confidence = (
-            claim.confidence
-            if claim.confidence is not None
-            else _STATUS_CONFIDENCE[claim.status]
+            claim.confidence if claim.confidence is not None else _STATUS_CONFIDENCE[claim.status]
         )
         if not claim.source_ids:
             issues.append("missing evidence")
@@ -85,9 +81,7 @@ def assess_uncertainty(
     for first, second in sorted(pairs):
         blockers.append(f"contradiction unresolved: {first} vs {second}")
     overall = (
-        round(sum(item.confidence for item in assessments) / len(assessments))
-        if assessments
-        else 0
+        round(sum(item.confidence for item in assessments) / len(assessments)) if assessments else 0
     )
     return UncertaintyReport(
         overall_confidence=overall,

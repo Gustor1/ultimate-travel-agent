@@ -201,9 +201,7 @@ class ToolDispatcher:
             if data["normalization"] is not None:
                 return {
                     "normalized": True,
-                    "result": normalize_connector_result(
-                        connector_result, data["normalization"]
-                    ),
+                    "result": normalize_connector_result(connector_result, data["normalization"]),
                 }
             return {"normalized": False, "result": connector_result}
         if name == "adaptive-day":
@@ -228,9 +226,7 @@ class ToolDispatcher:
         if name == "neighborhood-score":
             from ultimate_travel_agent.neighborhood import assess_neighborhood
 
-            return assess_neighborhood(
-                data["profile"], data["requirements"], as_of=data["as_of"]
-            )
+            return assess_neighborhood(data["profile"], data["requirements"], as_of=data["as_of"])
         if name == "booking-handoff":
             from ultimate_travel_agent.booking import (
                 confirm_booking_handoff,
@@ -262,10 +258,7 @@ class ToolDispatcher:
 
 
 def _normalize_paths(result: dict[str, object]) -> dict[str, object]:
-    return {
-        key: str(value) if isinstance(value, Path) else value
-        for key, value in result.items()
-    }
+    return {key: str(value) if isinstance(value, Path) else value for key, value in result.items()}
 
 
 __all__ = ["ToolDispatcher"]

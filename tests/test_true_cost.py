@@ -73,9 +73,7 @@ def test_separate_ticket_adds_explicit_risk_reserve() -> None:
 def test_incomplete_cheaper_option_cannot_win() -> None:
     incomplete = _option("incomplete", "50", "10", 200)
     incomplete.components = [
-        component
-        for component in incomplete.components
-        if component.category != "airport_transfer"
+        component for component in incomplete.components if component.category != "airport_transfer"
     ]
     complete = _option("complete", "100", "20", 300)
     result = compare_door_to_door_costs(
@@ -107,9 +105,7 @@ def test_verified_component_requires_evidence_and_floats_are_rejected() -> None:
 
 def test_cross_currency_comparison_is_rejected() -> None:
     euro = _option("euro", "100", "20", 300)
-    dollar = _option("dollar", "100", "20", 300).model_copy(
-        update={"currency": "USD"}
-    )
+    dollar = _option("dollar", "100", "20", 300).model_copy(update={"currency": "USD"})
     with pytest.raises(ValueError, match="same comparison currency"):
         compare_door_to_door_costs(
             [euro, dollar],

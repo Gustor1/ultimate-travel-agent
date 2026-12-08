@@ -18,9 +18,7 @@ from pydantic import (
 
 HotelProvider = Literal["official", "google_hotels", "booking", "agoda", "trip_com"]
 TaskStatus = Literal["pending", "searched", "unavailable", "skipped"]
-TransitMode = Literal[
-    "metro", "tram", "commuter_rail", "bus", "ferry", "shuttle", "other"
-]
+TransitMode = Literal["metro", "tram", "commuter_rail", "bus", "ferry", "shuttle", "other"]
 
 PROVIDERS: tuple[HotelProvider, ...] = (
     "google_hotels",
@@ -167,15 +165,10 @@ def assess_hotel_research_coverage(plan: HotelResearchPlan) -> HotelCoverageRepo
         for task in plan.tasks
     )
     discovery_count = sum(
-        task.phase == "price_discovery" and task.status == "searched"
-        for task in plan.tasks
+        task.phase == "price_discovery" and task.status == "searched" for task in plan.tasks
     )
     booking_ready = (
-        complete
-        and not issues
-        and official_verified
-        and transit_verified
-        and discovery_count >= 2
+        complete and not issues and official_verified and transit_verified and discovery_count >= 2
     )
     return HotelCoverageReport(
         expected=len(plan.tasks),
@@ -487,9 +480,7 @@ class HotelRateQuote(BaseModel):
         if self.provider in expected_domains:
             expected_domain = expected_domains[self.provider]
             if hostname != expected_domain and not hostname.endswith(f".{expected_domain}"):
-                raise ValueError(
-                    f"{self.provider} quote URL must use {expected_domain}"
-                )
+                raise ValueError(f"{self.provider} quote URL must use {expected_domain}")
             if not path:
                 raise ValueError("comparison quote requires a property-specific URL")
         elif any(
@@ -557,10 +548,7 @@ def compare_hotel_property(
         and quote.guests == request.guests
         and quote.currency == request.currency
         and (not request.breakfast_required or quote.breakfast_included)
-        and (
-            not request.free_cancellation_required
-            or quote.cancellation.refundable
-        )
+        and (not request.free_cancellation_required or quote.cancellation.refundable)
     ]
     providers = {quote.provider for quote in candidates}
     if "google_hotels" not in providers:

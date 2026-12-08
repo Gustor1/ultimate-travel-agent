@@ -10,11 +10,7 @@ def test_edge_case_catalog_covers_critical_travel_failures() -> None:
     identifiers = [scenario["scenario_id"] for scenario in scenarios]
     assert len(scenarios) >= 8
     assert len(identifiers) == len(set(identifiers))
-    covered = {
-        control
-        for scenario in scenarios
-        for control in scenario["required_controls"]
-    }
+    covered = {control for scenario in scenarios for control in scenario["required_controls"]}
     assert covered >= {
         "flexible_airports",
         "hotel_mobility",

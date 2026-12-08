@@ -83,9 +83,7 @@ class BookingConfirmation(BaseModel):
         return self
 
 
-def prepare_booking_handoff(
-    intent: BookingIntent, *, now: datetime
-) -> BookingHandoff:
+def prepare_booking_handoff(intent: BookingIntent, *, now: datetime) -> BookingHandoff:
     """Prepare a safe checkout handoff without storing traveler or payment data."""
 
     if now.tzinfo is None:

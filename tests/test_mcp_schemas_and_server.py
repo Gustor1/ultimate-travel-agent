@@ -23,9 +23,7 @@ def test_annotations_are_inline_static_boolean_literals() -> None:
     tool_calls = [
         node
         for node in ast.walk(tree)
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id == "Tool"
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Tool"
     ]
     assert len(tool_calls) == 32
     expected = {
@@ -140,9 +138,7 @@ def test_stdio_server_initializes_lists_and_calls_tools(tmp_path: Path) -> None:
                     {"url": "https://example.com/a?utm_source=x&b=2&a=1"},
                 )
                 assert result.isError is False
-                assert result.structuredContent == {
-                    "url": "https://example.com/a?a=1&b=2"
-                }
+                assert result.structuredContent == {"url": "https://example.com/a?a=1&b=2"}
                 rejected = await session.call_tool(
                     "connector-read",
                     {

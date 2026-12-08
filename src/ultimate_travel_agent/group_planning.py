@@ -84,18 +84,21 @@ def rank_group_options(
     rankings: list[GroupOptionRanking] = []
     issues: list[str] = []
     for option_id in option_ids:
-        weighted = sum(
-            (Decimal(ballot.scores[option_id]) * ballot.weight for ballot in ballots),
-            Decimal("0"),
-        ) / total_weight
+        weighted = (
+            sum(
+                (Decimal(ballot.scores[option_id]) * ballot.weight for ballot in ballots),
+                Decimal("0"),
+            )
+            / total_weight
+        )
         average = weighted.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         lowest = min(ballot.scores[option_id] for ballot in ballots)
         vetoed_by = sorted(
             ballot.participant_id for ballot in ballots if option_id in ballot.vetoes
         )
-        consensus = (
-            average * Decimal("0.70") + Decimal(lowest) * Decimal("0.30")
-        ).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        consensus = (average * Decimal("0.70") + Decimal(lowest) * Decimal("0.30")).quantize(
+            Decimal("0.01"), rounding=ROUND_HALF_UP
+        )
         if vetoed_by:
             issues.append(f"{option_id} vetoed by {', '.join(vetoed_by)}")
         rankings.append(

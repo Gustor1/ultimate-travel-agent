@@ -381,8 +381,12 @@ def validate_travel_dossier(
                     issues.append(
                         f"Critical claim {claim.claim_id} uses expired source {source_id}"
                     )
-            linked_sources = [source_map[source_id] for source_id in claim.source_ids if source_id in source_map]
-            if linked_sources and not any(source.authority == "primary" for source in linked_sources):
+            linked_sources = [
+                source_map[source_id] for source_id in claim.source_ids if source_id in source_map
+            ]
+            if linked_sources and not any(
+                source.authority == "primary" for source in linked_sources
+            ):
                 issues.append(f"Critical claim {claim.claim_id} has no primary evidence")
             if claim.status == "cross_checked":
                 independence_groups = {

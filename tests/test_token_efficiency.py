@@ -85,12 +85,9 @@ def test_prompt_audit_reports_reproducible_corpus_costs() -> None:
     assert report["agents"]["files"] == 12
     assert report["workflows"]["files"] == 9
     assert report["skills"]["characters"] == sum(
-        len(path.read_text(encoding="utf-8"))
-        for path in (AGENTS / "skills").glob("*/SKILL.md")
+        len(path.read_text(encoding="utf-8")) for path in (AGENTS / "skills").glob("*/SKILL.md")
     )
-    assert report["skills"]["estimated_tokens"] == (
-        report["skills"]["characters"] + 3
-    ) // 4
+    assert report["skills"]["estimated_tokens"] == (report["skills"]["characters"] + 3) // 4
 
 
 def test_shared_protocol_preserves_research_coverage_and_precision() -> None:
@@ -138,11 +135,7 @@ def test_skills_reference_one_shared_contract_instead_of_repeating_it() -> None:
 def test_installed_handoff_schema_matches_python_package_schema() -> None:
     shared_schema = AGENTS / "shared" / "compact-handoff-v2.schema.json"
     package_schema = (
-        ROOT
-        / "src"
-        / "ultimate_travel_agent"
-        / "schemas"
-        / "compact_handoff_v2.schema.json"
+        ROOT / "src" / "ultimate_travel_agent" / "schemas" / "compact_handoff_v2.schema.json"
     )
     assert json.loads(shared_schema.read_text(encoding="utf-8")) == json.loads(
         package_schema.read_text(encoding="utf-8")
@@ -189,9 +182,7 @@ def test_agents_return_deltas_instead_of_full_dossier_fragments() -> None:
 
 
 def test_complete_trip_workflow_isolates_context_and_keeps_artifacts() -> None:
-    workflow = (AGENTS / "workflows" / "plan-complete-trip.md").read_text(
-        encoding="utf-8"
-    )
+    workflow = (AGENTS / "workflows" / "plan-complete-trip.md").read_text(encoding="utf-8")
 
     assert "isolated context" in workflow
     assert "full conversation history" in workflow
@@ -215,27 +206,17 @@ def test_optional_capabilities_are_small_and_conditionally_routed() -> None:
         assert len(reference.read_text(encoding="utf-8")) <= 2_000
         assert filename in routing
         for owner in owners:
-            content = (AGENTS / "skills" / owner / "SKILL.md").read_text(
-                encoding="utf-8"
-            )
+            content = (AGENTS / "skills" / owner / "SKILL.md").read_text(encoding="utf-8")
             assert "scenario-routing.md" in content, owner
 
     assert "load unrelated scenario" in routing
 
 
 def test_workflows_use_dynamic_claim_owned_v2_methods() -> None:
-    complete = (AGENTS / "workflows" / "plan-complete-trip.md").read_text(
-        encoding="utf-8"
-    )
-    accommodation = (AGENTS / "workflows" / "find-accommodation.md").read_text(
-        encoding="utf-8"
-    )
-    itinerary = (AGENTS / "workflows" / "build-itinerary.md").read_text(
-        encoding="utf-8"
-    )
-    quality = (AGENTS / "workflows" / "validate-trip.md").read_text(
-        encoding="utf-8"
-    )
+    complete = (AGENTS / "workflows" / "plan-complete-trip.md").read_text(encoding="utf-8")
+    accommodation = (AGENTS / "workflows" / "find-accommodation.md").read_text(encoding="utf-8")
+    itinerary = (AGENTS / "workflows" / "build-itinerary.md").read_text(encoding="utf-8")
+    quality = (AGENTS / "workflows" / "validate-trip.md").read_text(encoding="utf-8")
 
     assert "dynamic dependency graph" in complete
     assert "one owner" in complete

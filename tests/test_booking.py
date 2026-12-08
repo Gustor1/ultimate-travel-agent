@@ -46,9 +46,7 @@ def test_booking_requires_exact_explicit_confirmation_then_user_checkout() -> No
 
 
 def test_booking_blocks_expired_or_changed_price() -> None:
-    expired = prepare_booking_handoff(
-        _intent(), now=datetime(2026, 9, 20, 13, tzinfo=timezone.utc)
-    )
+    expired = prepare_booking_handoff(_intent(), now=datetime(2026, 9, 20, 13, tzinfo=timezone.utc))
     assert expired.status == "blocked"
     confirmation = BookingConfirmation(
         booking_id="hotel-paris",

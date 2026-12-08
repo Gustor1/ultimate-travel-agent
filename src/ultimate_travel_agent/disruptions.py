@@ -127,14 +127,15 @@ def build_recovery_plan(
             and option.available
             and option.verified
             and not any(
-                other.fixed and _overlaps(option.start, option.end, other)
-                for other in unaffected
+                other.fixed and _overlaps(option.start, option.end, other) for other in unaffected
             )
         ]
         if not candidates:
             blockers.append(f"no verified conflict-free recovery for {item_id}")
             continue
-        chosen = min(candidates, key=lambda option: (option.extra_cost, option.start, option.option_id))
+        chosen = min(
+            candidates, key=lambda option: (option.extra_cost, option.start, option.option_id)
+        )
         selections.append(RecoverySelection(replaced_item_id=item_id, option=chosen))
     return RecoveryPlan(
         disruption_id=disruption.disruption_id,
@@ -203,9 +204,7 @@ def build_cascading_recovery_plan(
                 if option.replaces_item_id == item.item_id
                 and option.available
                 and option.verified
-                and not any(
-                    _overlaps(option.start, option.end, fixed) for fixed in unrelated_fixed
-                )
+                and not any(_overlaps(option.start, option.end, fixed) for fixed in unrelated_fixed)
             ]
             if not candidates:
                 continue
