@@ -3,4 +3,4 @@
 A generic, privacy-first, multi-agent travel planning system.
 """
 
-__version__ = "1.9.1"
+__version__ = "1.9.2"

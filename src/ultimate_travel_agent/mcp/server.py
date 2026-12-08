@@ -26,7 +26,7 @@ def create_server(root: Path | None = None) -> Server:
     dispatcher = ToolDispatcher(active_root)
     server = Server(
         "ultimate-travel-agent",
-        version="1.9.1",
+        version="1.9.2",
         instructions=(
             "Local-first travel planning tools. Network and filesystem effects are "
             "declared per tool; no tool performs purchases or arbitrary command execution."

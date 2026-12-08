@@ -253,6 +253,7 @@ def test_documentation_guides_exist():
         assert doc_path.exists(), f"Missing documentation file: {doc}"
         assert doc_path.stat().st_size > 200, f"Doc too brief: {doc}"
 
+
 def test_mcp_is_local_adapter_without_web_or_deployment_stack():
     """Keep the stdio MCP adapter while excluding retired cloud deployment surfaces."""
     base_dir = get_base_dir()
@@ -315,3 +316,28 @@ def test_no_secrets_and_personal_paths():
                     ), f"Potential exposed secret in {path}"
             except UnicodeDecodeError:
                 pass
+
+
+def test_find_pack_root_prefers_installed_bundle_over_cwd(tmp_path, monkeypatch):
+    """An installed tool run inside another project uses its own bundle, not that project's."""
+    from ultimate_travel_agent import skills
+
+    installed = tmp_path / "site-packages" / "bundle"
+    installed.mkdir(parents=True)
+    (installed / "manifest.json").write_text("{}", encoding="utf-8")
+    project = tmp_path / "other-project"
+    (project / ".agents").mkdir(parents=True)
+    (project / ".agents" / "manifest.json").write_text("{}", encoding="utf-8")
+
+    monkeypatch.setattr(
+        skills, "__file__", str(tmp_path / "pkg" / "ultimate_travel_agent" / "skills.py")
+    )
+    monkeypatch.setattr(skills, "files", lambda _name: installed)
+    monkeypatch.chdir(project)
+    assert skills.find_pack_root() == installed.resolve()
+
+    def _missing(_name):
+        raise ModuleNotFoundError("ultimate_travel_agent.bundle")
+
+    monkeypatch.setattr(skills, "files", _missing)
+    assert skills.find_pack_root() == project / ".agents"

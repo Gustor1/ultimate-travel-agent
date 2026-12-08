@@ -103,24 +103,29 @@ def save_install_manifest(target_dir: Path, manifest_data: dict[str, Any]) -> Pa
 
 
 def find_pack_root() -> Path:
-    """Find canonical assets in a checkout or in the installed wheel."""
+    """Find canonical assets: the source checkout, then the installed wheel.
+
+    A ``.agents/`` folder in the current directory is only a last resort, so running
+    the installed tool inside another project (or an older checkout) never picks up
+    that project's pack instead of the one shipped with this version.
+    """
 
     repository_root = Path(__file__).resolve().parent.parent.parent
     repository_bundle = repository_root / ".agents"
     if (repository_bundle / "manifest.json").exists():
         return repository_bundle
 
+    try:
+        installed_bundle: Path | None = Path(str(files("ultimate_travel_agent.bundle"))).resolve()
+    except (ImportError, ModuleNotFoundError, TypeError):
+        installed_bundle = None
+    if installed_bundle is not None and (installed_bundle / "manifest.json").exists():
+        return installed_bundle
+
     working_bundle = Path.cwd() / ".agents"
     if (working_bundle / "manifest.json").exists():
         return working_bundle
-
-    try:
-        installed_bundle = Path(str(files("ultimate_travel_agent.bundle"))).resolve()
-    except (ImportError, ModuleNotFoundError, TypeError) as exc:
-        raise FileNotFoundError("Could not locate bundled travel assets") from exc
-    if not (installed_bundle / "manifest.json").exists():
-        raise FileNotFoundError("Installed travel bundle is missing manifest.json")
-    return installed_bundle
+    raise FileNotFoundError("Could not locate bundled travel assets (manifest.json)")
 
 
 def get_manifest(pack_root: Path | None = None) -> dict[str, Any]:
