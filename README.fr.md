@@ -130,6 +130,7 @@ Le workflow complet suit généralement cette séquence : brief et contraintes �
 python -m pip install -e ".[dev,mcp]"
 pytest -q
 ruff check src tests
+ruff format --check src tests
 mypy src/ultimate_travel_agent
 python -m evals.run_skill_evals
 ```

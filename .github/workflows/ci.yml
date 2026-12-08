@@ -37,6 +37,12 @@ jobs:
       - name: Lint
         run: ruff check src tests
 
+      - name: Format check
+        # Pinned: the formatter's style can change between ruff releases.
+        run: |
+          pip install "ruff==0.16.8"
+          ruff format --check src tests
+
       - name: Type check
         run: mypy src/ultimate_travel_agent
 

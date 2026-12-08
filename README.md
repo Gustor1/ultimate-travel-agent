@@ -153,6 +153,7 @@ Run the printed prompt in a fresh agent, then record it with `python -m evals.in
 python -m pip install -e ".[dev,mcp]"
 pytest -q
 ruff check src tests
+ruff format --check src tests
 mypy src/ultimate_travel_agent
 python -m evals.run_skill_evals
 ```
